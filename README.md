@@ -9,6 +9,7 @@ An open archive of public statements about AI. Trace the clock back to the origi
 - [Концепция и методика](docs/concept.md) — что измеряем, кому полезен архив и как защищаем выборку.
 - [Roadmap и команды](planning/README.md) — граф зависимостей, следующий шаг и проверка планов.
 - [План MVP](docs/mvp.md) — от первого файла до публикации сайта, тестов и отката.
+- [Публикация через IPFS](docs/publication.md) — домены, Geesome, общий Kubo Gateway, DNSLink, проверка и откат.
 - [Правила работы в репозитории](AGENTS.md) — границы автоматизации и проверка изменений.
 
 ## Три модуля

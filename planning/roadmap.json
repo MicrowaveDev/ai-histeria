@@ -218,7 +218,7 @@
       "id": "E3",
       "milestone": "E",
       "module": "tools",
-      "title": "Выгрузка api/v1",
+      "title": "Выгрузка data/v1",
       "dependsOn": [
         "E2",
         "D3",
@@ -294,7 +294,7 @@
       "id": "H1",
       "milestone": "H",
       "module": "website",
-      "title": "Сборка и атомарная публикация",
+      "title": "Сборка и проверка сайта в IPFS",
       "dependsOn": [
         "F3"
       ],
@@ -304,7 +304,7 @@
       "id": "H2",
       "milestone": "H",
       "module": "tools",
-      "title": "Обновление после принятия и откат",
+      "title": "Обновление DNSLink и откат",
       "dependsOn": [
         "H1",
         "G3"
