@@ -1,8 +1,8 @@
-# Data · архив событий v1
+# Data · Event archive v1
 
-Спецификация для реализации. [Tools](../tools/README.md) проверяет архив и собирает выгрузки. Синтетические примеры ниже не являются данными для публикации.
+[Tools](../tools/README.md) will validate this archive and build exports. All examples are synthetic and excluded from publication.
 
-## Раскладка
+## Layout
 
 ```text
 data/
@@ -24,7 +24,7 @@ data/
 │               ├── resolutions/
 │               │   └── agi-timeline.json
 │               └── translations/
-│                   └── ru/agi-timeline.json
+│                   └── en/jobs.json
 ├── people/
 ├── organizations/
 ├── sources/
@@ -35,20 +35,20 @@ data/
 └── schemas/
 ```
 
-Событие объединяет одно выступление, интервью, пост или публикацию. Расшифровка и перепечатки относятся к тому же событию. Новая самостоятельная реплика на следующий день получает собственное событие со ссылкой через relatedEventIds. Один источник (канал, блог) выпускает много документов. Один документ может подтверждать несколько реплик разных людей.
+An event groups a single speech, interview, post or publication with its transcripts and reprints. A separate response the next day gets its own event linked via `relatedEventIds`. A source such as a channel or blog produces many documents. One document can support statements by several people.
 
-## Адреса и даты
+## Addresses and dates
 
-- JSON в UTF-8, версия структуры — целое число 1. Запрещены дубли ключей, неизвестные поля и пустые обязательные строки. Схемы и примеры ошибок появятся на этапе A. Версии методики и формата независимы.
-- Справочники именуются по глобальному ID. Имена сущностей состоят из строчных латинских букв, цифр и одиночных дефисов между частями. ID события глобально уникален, при создании формируется как YYYY-MM-DD-slug. При совпадении добавить различающий суффикс.
-- Каталог года и месяц (01-january … 12-december) определяет date события. Используем дату произнесения в UTC при известном времени, иначе подтверждённую календарную дату. Если она неизвестна, берём первую подтверждённую публикацию и ставим dateBasis = publication. Дата добавления в Git на расчёт не влияет.
-- Имя каталога события совпадает с его ID. При исправлении даты перемещаем каталог в нужный месяц, сохраняя первоначальный ID с прежним префиксом. Инструменты находят путь по реестру ID. Пересчитываем оба периода.
-- Локальные ID документов и реплик уникальны внутри своего типа и события, совпадают с именем файла без расширения. Стабильный адрес реплики — eventId/statementId, документа — eventId/documents/documentId. Локальные ссылки разрешаются внутри события. Перестановка, исправление текста и перевод не меняют ID.
-- Сначала валидируем отдельные файлы, затем весь граф ссылок. Отклоняем отсутствующие справочники, неизвестных участников, ссылки на чужие документы, несовместимые версии и повторные ID. Дубликаты цитат ищем отдельно от коллизий ID.
+- Use UTF-8 JSON with integer version 1. Reject duplicate keys, unknown fields and empty required strings. Stage A adds schemas and error examples. Version the methodology independently.
+- Name registry files by global ID. Use lowercase Latin letters, digits and single hyphens between parts. Create globally unique `YYYY-MM-DD-slug` event IDs with a distinguishing suffix for collisions.
+- Derive the year and month (`01-january` through `12-december`) from the event date. Use the UTC date of delivery when the time is known, otherwise the confirmed calendar date. If unknown, use the earliest confirmed publication with `dateBasis = publication`. Ignore Git submission dates.
+- The directory name equals the event ID. A date correction moves the directory to the correct month while retaining the original ID and prefix. Resolve paths through the ID registry and recalculate both periods.
+- Document and statement IDs match file stems and are unique within each type and event. Use stable keys `eventId/statementId` and `eventId/documents/documentId`. Resolve local references inside the event. Reordering, corrections and translations preserve IDs.
+- Validate files, then the reference graph. Reject missing registry entries, unknown participants, cross-event document references, incompatible versions and duplicate IDs. Check duplicate quotations separately.
 
-## Пример связанной записи
+## Linked example
 
-Для краткости показан один путь по дереву. Справочники example-host, example-guest, example-podcast и agi считаются заданными в тестовой среде.
+This example follows one branch of the tree and assumes fixture entries for example-host, example-guest, example-podcast and agi.
 
 ### event.json
 
@@ -82,7 +82,7 @@ data/
 }
 ```
 
-Документ хранит метаданные и ссылку. Не копируем статью или расшифровку целиком. Для вторичного документа задаём primary = false. Дата публикации документа может отличаться от даты события.
+Store metadata and a link. Avoid copying entire articles or transcripts. Set `primary = false` for secondary documents. Publication and event dates may differ.
 
 ### statements/agi-timeline.json
 
@@ -100,21 +100,27 @@ data/
 }
 ```
 
-Сохраняем оригинал с оговорками. speakerId входит в participants. Нужна хотя бы одна ссылка. Для записи времени используем секунды от начала, 0 ≤ start < end. Для текста допустим локатор вида `{"type":"paragraph","number":3}` с нумерацией от единицы. Перед публикацией редакция подтверждает хотя бы один первоисточник. Теги события и реплики объединяются при чтении.
+Keep the original wording and qualifications. The speaker must appear in participants. Require at least one reference. Use seconds from the start with 0 ≤ start < end, or a one-based locator such as `{"type":"paragraph","number":3}`. Editors verify at least one primary source before publication. Combine event and statement tags on read.
 
-## Связанные данные редакции
+## Translations
 
-| Расположение в событии | Привязка и обязательное содержание |
+Follow the [language policy](../README.md#language-policy). Record the original language on events and documents. When a passage differs from its document, identify the language at statement level. Keep `quote` verbatim and write `context` in English. Use English editorial titles. If reproducing a non-English source title, keep it alongside its English translation.
+
+For each non-English quotation, submit `statements/{statementId}.json` and `translations/en/{statementId}.json` together. In the tree, jobs is a non-English statement. The English agi-timeline example needs no companion file. Bind each translation to the original revision by hash. A source change requires a fresh check. A translation shares the statement ID and never adds a vote, event or prediction.
+
+## Editorial records
+
+| Event-relative path | Required content |
 | --- | --- |
-| assessments/{statementId}.json | version, statementId, activeRevisionId и revisions. Ревизия хранит ID, хеш входа, версии методики, промпта и модели, дату, PR, направление, шесть баллов, их обоснования и вычисленную сумму |
-| predictions/{statementId}.json | version, statementId и список прогнозов с постоянными локальными ID, модальностью, горизонтом, критерием, источником и датой проверки либо причиной непроверяемости |
-| resolutions/{statementId}.json | version, statementId и результаты по ID прогноза с датой, доказательствами, вердиктом и ссылкой на редакторскую проверку |
-| translations/{language}/{statementId}.json | version, statementId, язык, хеш исходной реплики и перевод с сохранённой модальностью |
+| assessments/{statementId}.json | version, statementId, activeRevisionId and revisions. Each revision records ID, input hash, methodology, prompt and model versions, date, PR, direction, six scores with reasons and computed total |
+| predictions/{statementId}.json | version, statementId and predictions with stable local IDs, modality, horizon, criterion, source and review date or reason the claim cannot be tested |
+| resolutions/{statementId}.json | version, statementId and outcomes by prediction ID with dates, evidence, verdicts and editorial review links |
+| translations/en/{statementId}.json | version, statementId, target language `en`, original statement hash and faithful English translation preserving modality |
 
-Оценки добавляются новыми ревизиями. Выбор активной ревизии явный. Если вход изменился, старый разбор остаётся доступен для аудита и исключается из актуального расчёта до повторной проверки. Состояние «нет оценки» отличается от нулевого балла.
+Append assessment revisions and explicitly select the active one. Retain stale assessments for audit and exclude them from current calculations pending review. Distinguish missing scores from zero.
 
-## Справочники и выборка
+## Registries and sampling
 
-В people храним имена и роли с периодами и ссылками на organizations. В sources — издателя, канал, допустимые адреса и типы материалов. В topics — устойчивые ID тем и их подписи. В methodology — версии формулы и шкал. В panels — версионный состав спикеров, источников, период и расписание. В runs — дата, версия панели, результат каждого обхода и глобальные ключи подтверждённых реплик. Повторный обход не создаёт вторую реплику.
+Store names, dated roles and organization references in `people`. Record publishers, channels, allowed URLs and material types in `sources`. Keep stable topic IDs and labels in `topics` and versioned formulas and scales in `methodology`. Version panel membership, sources, periods and schedules in `panels`. Record dates, panel versions, each crawl outcome and verified statement keys in `runs`. Repeat crawls reuse the same statement.
 
-Участник не задаёт принадлежность к выборке и баллы. Редакция может привязать уже принятую находку к обходу. [Методика](../docs/concept.md) определяет влияние на часы, [план](../docs/mvp.md#review) — допустимые изменения в PR.
+Contributors cannot assign scores or panel membership. Editors can link an accepted contribution to a run. See the [methodology](../docs/concept.md) and [PR rules](../docs/mvp.md#review).

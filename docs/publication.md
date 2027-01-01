@@ -1,79 +1,79 @@
-# Публикация AI Hysteria через IPFS
+# Publishing AI Hysteria through IPFS
 
-Статус — архитектурное решение для [этапов H1 и H2](mvp.md#work). Сценарий проверен частями на синтетических данных. Публичный сайт, автоматический деплой и DNS ещё не проверены в рабочей среде.
+Architecture decision for [H1 and H2](mvp.md#work). Partial checks used synthetic data. Production DNS, the public site and automated deployment remain unverified.
 
-[Схема](#architecture) · [Почему этот вариант](#choice) · [Подключение домена](#setup) · [Выпуск и откат](#release) · [Доказательства и открытые вопросы](#checks)
+[Architecture](#architecture) · [Alternatives](#choice) · [Domain setup](#setup) · [Release and rollback](#release) · [Evidence and open questions](#checks)
 
 <a id="architecture"></a>
-## Схема
+## Architecture
 
-Основной адрес — **aihysteria.org**. Второй зарегистрированный домен **aihysteria.fyi** перенаправляет на тот же путь и сохраняет параметры запроса. Для обеих зон нужен HTTPS. Пример проверки — переход с `https://aihysteria.fyi/people/demo/?year=2026` на `https://aihysteria.org/people/demo/?year=2026` без цикла. Все канонические URL и адреса в sitemap используют .org.
+Use **aihysteria.org** as the canonical domain for links and the sitemap. Redirect **aihysteria.fyi** to the same path and query over HTTPS. Test `https://aihysteria.fyi/people/demo/?year=2026` → `https://aihysteria.org/people/demo/?year=2026` without loops. Both zones require HTTPS.
 
 ```text
-Git main + дата среза UTC
-  → Tools → статический снимок data/v1/ → Website → dist/
-  → ZIP → Geesome API → закреплённая директория IPFS → проверка CID
-  → обновление TXT _dnslink.aihysteria.org → проверка публичного сайта
+Git main + UTC snapshot date
+  → Tools → static data/v1/ snapshot → Website → dist/
+  → ZIP → Geesome API → pinned IPFS directory → CID verification
+  → TXT update at _dnslink.aihysteria.org → public site checks
 
-Посетитель → aihysteria.org → Cloudflare → общий HTTPS-вход или Tunnel
-  → Kubo Gateway с Host aihysteria.org → DNSLink → /ipfs/<CID>/
+Visitor → aihysteria.org → Cloudflare → shared HTTPS entry point or Tunnel
+  → Kubo Gateway with Host aihysteria.org → DNSLink → /ipfs/<CID>/
 ```
 
-[Data](../data/README.md) хранит факты и решения редакции в Git. [Tools](../tools/README.md) собирает данные и управляет выпуском. [Website](../website/README.md) выпускает статические HTML, CSS, JS и файлы данных. Браузер читает, например, `/data/v1/clock.json`. Клиентам не нужен работающий сервер приложения. Вложенные страницы должны иметь собственный index.html.
+[Data](../data/README.md) keeps facts and editorial decisions in Git. [Tools](../tools/README.md) builds snapshots and manages releases. [Website](../website/README.md) emits static HTML, CSS, JS and data files. Browsers read files such as `/data/v1/clock.json` without an application server. Each nested page needs its own index.html.
 
-MCP можно позже добавить как отдельный интерфейс Tools для агентов — поиск, история часов, прогнозы и источники. Начать можно с локального stdio. Для браузера достаточно статических данных. Постоянно работающий MCP-сервер в IPFS не размещается.
+A future MCP interface to Tools could expose search, clock history, predictions and sources to agents, starting with local stdio. Browsers only need static files. A persistent MCP server would run separately from IPFS.
 
 <a id="choice"></a>
-## Почему этот вариант
+## Alternatives
 
-| Вариант | Что даёт | Решение |
+| Option | Benefit | Decision |
 | --- | --- | --- |
-| Прямое добавление dist в IPFS | Один CID дерева и независимые реплики | Возможная замена загрузчика. Не передавать CI административный доступ к Kubo RPC |
-| Geesome как хранилище + Kubo Gateway | Уже есть авторизованная загрузка ZIP и распаковка в директорию | Базовый путь MVP при подтверждении удержания pin и изоляции доменов |
-| Geesome Site Composition | Лента группы, проверка локального дерева и pin, транзакционная смена привязки | Оставить для проектов, которым нужна группа. AI Hysteria уже генерирует весь сайт |
-| Внешний шлюз Cloudflare DNSLink | Доставка без настройки собственного HTTPS-входа | Запасной вариант при проблемах с собственным шлюзом. Доступность блоков по-прежнему нужно обеспечивать |
-| IPNS за постоянным DNSLink | Обновление версии без изменения DNS | Отложить до оценки хранения ключей, обновления записей и задержек разрешения |
+| Add dist directly to IPFS | One tree CID and independent replicas | Possible uploader replacement. Keep administrative Kubo RPC access out of CI |
+| Geesome storage + Kubo Gateway | Authenticated ZIP upload and directory extraction | MVP default subject to pin retention and domain isolation checks |
+| Geesome Site Composition | Group feed, local tree and pin checks, transactional binding switch | Reserve for projects needing a group. AI Hysteria already generates the whole site |
+| External Cloudflare DNSLink gateway | Delivery without maintaining HTTPS ingress | Fallback if our gateway fails. Block availability remains our responsibility |
+| IPNS behind stable DNSLink | Version updates without DNS changes | Defer pending evaluation of key custody, record refresh and resolution latency |
 
-У [Site Composition](https://github.com/galtproject/geesome-node/blob/73fbf71e/app/modules/staticSiteGenerator/index.ts#L1069-L1094) изменяется корень из-за добавленной ленты. Для собственного кода требуется [разрешение на конкретный итоговый CID](https://github.com/galtproject/geesome-node/blob/73fbf71e/docs/isolated-site.md#approving-an-owner-authored-directory). Между сменой корня и одобрением могут перестать загружаться скрипты. Режим managed относится к публикациям редактора Geesome. Ограничения owner site включают 4096 записей с каталогами, 128 МиБ суммарно без ленты, 8 МиБ на файл, 1 МиБ на корневой index.html и [список разрешённых путей](https://github.com/galtproject/geesome-node/blob/73fbf71e/app/modules/staticSiteGenerator/ownerSite.ts#L2-L12). JSON и каталог _astro в него не входят.
+[Site Composition](https://github.com/galtproject/geesome-node/blob/73fbf71e/app/modules/staticSiteGenerator/index.ts#L1069-L1094) adds a feed, changing the root. Custom code requires [approval for the exact final CID](https://github.com/galtproject/geesome-node/blob/73fbf71e/docs/isolated-site.md#approving-an-owner-authored-directory). Scripts may stop loading between root replacement and approval. Managed mode serves Geesome editor publications. Owner sites allow 4096 entries including directories, 128 MiB excluding the feed, 8 MiB per file and 1 MiB for root index.html. The [path allowlist](https://github.com/galtproject/geesome-node/blob/73fbf71e/app/modules/staticSiteGenerator/ownerSite.ts#L2-L12) excludes JSON and `_astro`.
 
-Для выбранного пути не нужны группа, /feed/, вызовы генерации и approve-owner. Не планируем менять эти ограничения, добавлять поддержку конкретных фреймворков в Geesome или писать там CLI проекта. Лимиты самого загрузчика и прокси проверить отдельно.
+The selected path needs no group, `/feed/`, generation calls or approve-owner. Leave these restrictions intact. Keep framework support and the project CLI in AI Hysteria. Check proxy and uploader limits separately.
 
 <a id="setup"></a>
-## Подключение домена
+## Domain setup
 
-В [Compose Geesome](https://github.com/galtproject/geesome-node/blob/73fbf71e/docker-compose.yml#L132-L151) Kubo 0.42.0 публикует HTTP-шлюз на 8080. [Типовой nginx](https://github.com/galtproject/geesome-node/blob/73fbf71e/bash/nginx.conf#L88-L111) направляет трафик на другой процесс — Express на 2082. Его [обработчик TXT](https://github.com/galtproject/geesome-node/blob/73fbf71e/app/modules/gateway/helpers.ts#L6-L9) запрашивает сам хост, а [политика обычного HTML](https://github.com/galtproject/geesome-node/blob/73fbf71e/app/modules/content/index.ts#L259-L266) ограничивает выполнение скриптов. Не ослаблять защиту общего шлюза.
+[Geesome Compose](https://github.com/galtproject/geesome-node/blob/73fbf71e/docker-compose.yml#L132-L151) exposes the Kubo 0.42.0 HTTP gateway on 8080. [Example nginx](https://github.com/galtproject/geesome-node/blob/73fbf71e/bash/nginx.conf#L88-L111) routes to Express on 2082. Its [TXT handler](https://github.com/galtproject/geesome-node/blob/73fbf71e/app/modules/gateway/helpers.ts#L6-L9) queries the host itself and its [ordinary HTML policy](https://github.com/galtproject/geesome-node/blob/73fbf71e/app/modules/content/index.ts#L259-L266) restricts scripts. Preserve shared gateway protections.
 
-**Один раз на инфраструктуру.** Уточнить реальные адреса, настройки Kubo, доступность DNS и существующий HTTPS-вход. Если он передаёт нужный Host и изолирует сайты, использовать его. Иначе рассмотреть один [удалённо управляемый Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/concepts/routing/) с cloudflared как службой хоста вне Compose. Для службы на этом же хосте возможная цель — `http://127.0.0.1:8080`. Новые сайты должны подключаться без индивидуальных правок Docker, перезапуска Geesome или изменения nginx.
+**Once per infrastructure deployment.** Check actual addresses, Kubo settings, DNS access and HTTPS ingress. Reuse ingress if it preserves Host and isolates sites. Otherwise consider one [remotely managed Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/concepts/routing/) with cloudflared as a host service outside Compose. A possible same-host target is `http://127.0.0.1:8080`. Adding sites should require no per-site Docker edits, Geesome restarts or nginx changes.
 
-**Для каждого домена.** Добавить явный маршрут в Cloudflare на общий шлюз, передавать точный [HTTP Host](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/origin-parameters/#httphostheader). Создать TXT `_dnslink.aihysteria.org` со значением `dnslink=/ipfs/<CID>`. Для .fyi настроить отдельный редирект. [DNSLink](https://docs.ipfs.tech/concepts/dnslink/) сопоставляет имя с версией. Одна TXT-запись не обеспечивает HTTPS и маршрутизацию трафика. При выпуске меняется только указатель версии.
+**Per domain.** Add an explicit Cloudflare route to the shared gateway preserving the exact [HTTP Host](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/origin-parameters/#httphostheader). Set TXT `_dnslink.aihysteria.org` to `dnslink=/ipfs/<CID>`. Configure the .fyi redirect separately. [DNSLink](https://docs.ipfs.tech/concepts/dnslink/) maps a name to a version. HTTPS and traffic routing require separate setup. Only the version pointer changes on release.
 
-**Условие запуска.** Проверить, что под доменом приложения доступны только ресурсы его дерева. Исключить произвольные /ipfs/ и /ipns/, служебные маршруты, RPC и обход фильтрации через прямой доступ к порту. Проверить ответы для неизвестного Host. Учитывать существующих клиентов общего узла. Не менять глобально NoFetch или NoDNSLink ради одного проекта. Если политика узла требует индивидуальной настройки каждого имени или защиты на входе недостаточно, остановить подключение и выбрать изолированный вход либо выделенный DNSLink-шлюз. [Руководство Kubo](https://docs.ipfs.tech/how-to/websites-on-ipfs/dnslink-gateway/) описывает ограничения для выделенного шлюза.
+**Launch condition.** Verify that the application domain serves only its own tree. Block arbitrary `/ipfs/` and `/ipns/` content, service routes, RPC and direct port bypasses. Check unknown Host responses. Protect existing clients. Avoid global NoFetch or NoDNSLink changes for one site. If node policy needs per-host configuration or ingress protection is inadequate, pause onboarding and select isolated ingress or a dedicated DNSLink gateway. See [Kubo guidance](https://docs.ipfs.tech/how-to/websites-on-ipfs/dnslink-gateway/).
 
 <a id="release"></a>
-## Выпуск и откат
+## Release and rollback
 
-1. Доверенный процесс AI Hysteria запускается после изменения main или суточного пересчёта UTC. Проверки PR работают без ключей публикации. Сборку и загрузку разделить. Ключ Geesome ограничить необходимыми правами, права DNS — нужной зоной, при необходимости использовать отдельного посредника для одной TXT-записи.
-2. Собрать чистый dist из фиксированных Git SHA, даты и версий методики и панели. Проверить manifest.json, контрольные суммы, ссылки, отсутствие секретов, тестовых записей и лишних файлов. Упаковать содержимое, чтобы index.html находился в корне ZIP.
-3. Передать ZIP через Bearer POST `/v1/user/save-file` как multipart с полями `file` и `driver=archive`. [Сервер](https://github.com/galtproject/geesome-node/blob/73fbf71e/app/modules/content/index.ts#L1233-L1255) распаковывает архив и сохраняет дерево. Для синхронного запроса опустить async. Для асинхронного использовать async=true и опрашивать POST `/v1/user/get-async-operation/:id` по asyncOperationId. Ограничить срок ожидания. При неизвестном результате сначала сверить операцию. Метод save-directory читает путь на сервере и не подходит для загрузки из внешнего CI.
-4. Убедиться, что возвращён Content типа directory. Для DNS нужен **content.storageId** — CID директории. Числовой content.id, CID ZIP и manifestStorageId для этого не подходят. Проверить рекурсивное закрепление, локальную читаемость полного дерева, HTML, скрипты, JSON и ссылки по CID до смены домена. При ошибке оставить прежнюю версию.
-5. Сериализовать публикации для домена. Перед переключением сверить актуальность сборки и ожидаемый предыдущий CID. Запоздалое задание не должно заменять новый релиз. Повтор с тем же CID не меняет DNS. Записать во внешний журнал ID выпуска, SHA, дату среза, версии правил, текущий и предыдущий CID, статус и результаты. Итоговый CID не включать в дерево, которое его определяет.
-6. Обновить TXT. Проверить разрешение имени, HTTPS, вложенные пути, MIME, работу JavaScript в браузере и версию данных на .org. Проверить переход с .fyi. Учитывать TTL и кеши резолверов, CDN и браузера. Для HTML и JSON на стабильных путях нужна повторная проверка свежести. Для ресурсов с хешами сохранить совместимость со старой страницей на период переключения. Не обещать одновременную смену версии у всех клиентов.
-7. При подтверждённой ошибке после переключения сверить, что не вышел более новый релиз. Вернуть TXT на прежний проверенный и закреплённый CID, повторить публичные проверки, записать итог и уведомить сопровождающего. При первом запуске заранее зафиксировать способ отключения маршрута.
+1. Run a trusted AI Hysteria job after main changes or daily UTC recalculation. Keep publication keys out of PR checks. Separate build and upload. Limit Geesome permissions and scope DNS access to the zone, using a single-record intermediary if needed.
+2. Build clean dist from fixed Git SHA, date, methodology and panel versions. Check manifest.json, checksums and links. Exclude secrets, test records and unexpected files. ZIP the contents with index.html at the root.
+3. Upload with Bearer authentication via multipart POST `/v1/user/save-file` with `file` and `driver=archive`. The [server](https://github.com/galtproject/geesome-node/blob/73fbf71e/app/modules/content/index.ts#L1233-L1255) extracts and saves the tree. Omit async for synchronous requests. For `async=true` poll POST `/v1/user/get-async-operation/:id` using asyncOperationId with a deadline. Reconcile unknown outcomes before retrying. The save-directory method reads a server-local path and cannot accept a remote CI upload.
+4. Require Content of type directory. Use **content.storageId**, the directory CID, for DNS. Reject a numeric content.id, ZIP CID or manifestStorageId as substitutes. Verify recursive pinning, local readability of the entire tree, HTML, scripts, JSON and links by CID before switching. Keep the previous version on failure.
+5. Serialize releases per domain. Verify freshness and the expected previous CID immediately before switching. Prevent older jobs from overwriting newer releases. Skip DNS writes for identical CIDs. Log release ID, SHA, snapshot date, rule versions, current and previous CID, status and results externally. Keep the final CID outside the tree that defines it.
+6. Update TXT. Verify resolution, HTTPS, nested paths, MIME, browser JavaScript and data version on .org. Check the .fyi redirect. Account for TTL and resolver, CDN and browser caches. Revalidate stable HTML and JSON paths. Keep hashed assets compatible with older pages during transition. Clients may switch at different times.
+7. For confirmed failures after switching, first rule out a newer release. Restore TXT to the previous verified pinned CID, repeat public checks, log the outcome and notify the maintainer. Define a route shutdown procedure before first launch.
 
-[Клиент geesome-libs](https://github.com/galtproject/geesome-libs/blob/08ccb8d/src/GeesomeClient.ts#L446-L510) уже поддерживает saveFile. Встроенный опрос может бесконечно повторять запросы при сбое. Для CI нужен управляемый срок ожидания с возможностью остановки. Расширять SDK только при подтверждённой необходимости.
+The [geesome-libs client](https://github.com/galtproject/geesome-libs/blob/08ccb8d/src/GeesomeClient.ts#L446-L510) supports saveFile. Built-in polling may retry indefinitely during failures. CI needs a cancellable deadline. Extend the SDK only if necessary.
 
 <a id="checks"></a>
-## Доказательства и открытые вопросы
+## Evidence and open questions
 
-| Что проверяли | Результат | Граница проверки |
+| Check | Result | Limit |
 | --- | --- | --- |
-| Geesome Node 73fbf71e и клиент 08ccb8d | В коде есть приём ZIP и сохранение директории. Клиент сформировал multipart с подменённым HTTP-транспортом | Полный запрос к рабочему серверу не выполнялся |
-| Kubo 0.42.0, один изолированный контейнер, имитация TXT, NoDNSLink=false и PublicGateways=null | Два тестовых домена вернули разные HTML и JSON. У обоих пути /_astro/app.js и /people/demo/ вернули 200 | Проверено HTTP-поведение без внешней сети. Такая конфигурация сама по себе не доказывает изоляцию |
-| Отдельная локальная проверка DNSLink | /people/demo → 301 → /people/demo/, отсутствующий путь → 404. При переходе A → B → A менялись и восстанавливались JSON и ETag | Не измерялись реальные задержки DNS. SVG и robots.txt проверены отдельно по CID |
+| Geesome Node 73fbf71e and client 08ccb8d | Code accepts ZIPs and saves directories. Client produced multipart with mock HTTP transport | No full production request |
+| Kubo 0.42.0, one isolated container, simulated TXT, NoDNSLink=false and PublicGateways=null | Two test domains returned distinct HTML and JSON. Both returned 200 for /_astro/app.js and /people/demo/ | Offline HTTP behaviour only. Isolation remains unproven |
+| Separate local DNSLink check | /people/demo → 301 → /people/demo/, missing path → 404. A → B → A changed and restored JSON and ETag | Real DNS delays unmeasured. SVG and robots.txt checked separately by CID |
 
-Перед допуском H1 и H2 проверить на тестовом окружении и приложить к планам доказательства.
+Attach staging evidence to the plans before approving H1 and H2.
 
-- [ ] **H1.** Реальный ZIP через API → CID → проверка всего дерева. Подтвердить удержание текущего и предыдущего pin после штатной очистки на одноразовом узле. Установить политику хранения релизов. Не запускать тестовую очистку на рабочем хранилище.
-- [ ] **H1.** Проверить две привязки на общем шлюзе, изоляцию, HTTPS, редиректы и браузер без индивидуальной правки Compose. Зафиксировать реальные лимиты и способ восстановления.
-- [ ] **H2.** Измерить выпуск и откат A → B → A с кешами. Проверить повтор, конкурирующий запуск, потерю ответа и отказ до обновления TXT. Сверить окно публикации с [критериями пилота](mvp.md#release).
-- [ ] **Эксплуатация.** Оценить независимый второй pin и резервный шлюз. Один сервер остаётся точкой отказа. [Pin](https://docs.ipfs.tech/concepts/persistence/) защищает от локальной сборки мусора, но не гарантирует доступность сервера. Снятие pin не удаляет уже распространённые копии.
+- [ ] **H1.** Upload a real ZIP via API and verify the full tree by CID. Confirm current and previous pins survive routine cleanup on a disposable node. Define release retention. Never test cleanup on production storage.
+- [ ] **H1.** Check two bindings on one gateway, isolation, HTTPS, redirects and browser behaviour without per-site Compose changes. Record actual limits and recovery steps.
+- [ ] **H2.** Measure release and rollback A → B → A with caches. Test retries, concurrent jobs, lost responses and failure before TXT update. Compare timing with [pilot criteria](mvp.md#release).
+- [ ] **Operations.** Evaluate an independent second pin and backup gateway. A single server remains a point of failure. [Pinning](https://docs.ipfs.tech/concepts/persistence/) protects against local garbage collection. Server availability still needs monitoring. Unpinning leaves distributed copies intact.

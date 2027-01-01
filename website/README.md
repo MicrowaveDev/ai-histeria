@@ -1,20 +1,22 @@
-# Website · публичный архив
+# Website · Public archive
 
-Контракт для статического сайта. [Tools](../tools/README.md) готовит снимок на дату UTC. Сайт собирается из него без доступа к исходному Git-дереву, SQLite, модели или секретам редакции.
+[Tools](../tools/README.md) prepares a dated UTC snapshot. The static site builds from it without access to the Git tree, SQLite, models or editorial secrets.
 
-| Файлы относительно data/v1/ | Что получает читатель |
+| Files under data/v1/ | Contents |
 | --- | --- |
-| manifest.json | Версия формата, SHA архива, дата среза, версии методики и панели, перечень файлов и их контрольные суммы |
-| clock.json, history.json | Показание либо причина отсутствия, охват, история изменений и ссылки на повлиявшие записи |
-| events/{eventId}.json | Участники, документы и ссылки на реплики |
-| statements/{eventId}/{statementId}.json | Оригинал, локатор, контекст, перевод, разбор, источники, PR и способ оспорить оценку |
-| people/{personId}.json, predictions.json | История спикера и проверяемые прогнозы |
-| search/index.json | Публичные карточки для поиска и фильтрации |
+| manifest.json | Format version, archive SHA, snapshot date, methodology and panel versions, files and checksums |
+| clock.json, history.json | Reading or reason for its absence, coverage, changes and links to contributing records |
+| events/{eventId}.json | Participants, documents and statement links |
+| statements/{eventId}/{statementId}.json | Original, language, locator, context, required English translation where applicable, assessment, sources, PR and dispute path |
+| people/{personId}.json, predictions.json | Speaker history and testable predictions |
+| search/index.json | Public search and filter cards |
 
-Сайт отображает готовые значения. Формулу и правила отбора применяет только Tools. Недостаточное покрытие, отсутствие данных, устаревший снимок и нулевой балл показываются раздельно. При несовместимой версии, отсутствующей ссылке или несовпадении суммы сборка останавливается, остаётся прошлый снимок.
+Use English for navigation, headings, explanations, filters, accessibility labels and metadata. Wherever a non-English excerpt appears, including search results and previews, show the original and a clearly labelled English translation together. Use the correct `lang` for each passage. If space is limited, use an English editorial summary linking to the pair. Follow the [language policy](../README.md#language-policy).
 
-Проверяем путь от движения часов к оригиналу и обратно, прямой вход по стабильному ID, сохранение фильтров и доступность без цвета и анимации. План работ и критерии приёмки — [F1–F3 и H1–H2](../docs/mvp.md#work).
+Display values computed by Tools, which owns the formula and sampling rules. Distinguish low coverage, missing data, stale snapshots and zero scores. Halt the build and retain the previous snapshot on incompatible versions, missing references, incomplete translation pairs or checksum failures.
 
-## Публичные адреса
+Test navigation from a clock change to its source and back, direct links by stable ID, retained filters and accessibility without colour or animation. See [F1–F3 and H1–H2](../docs/mvp.md#work).
 
-Основной адрес — `https://aihysteria.org/`. Ссылки с .fyi сохраняют путь и параметры при перенаправлении. В корне dist лежит index.html. Вложенные адреса получают собственный index.html. Проверить загрузку ресурсов по доменному имени, запрос /data/v1/clock.json и поведение старой вкладки при обновлении. См. [схему доставки](../docs/publication.md#architecture).
+## Public URLs
+
+Use `https://aihysteria.org/` as the canonical origin. Redirect .fyi links preserving paths and queries. Include index.html at the root of dist and in each nested page directory. Test asset loading by domain, `/data/v1/clock.json` and a tab left open during an update. See the [delivery architecture](../docs/publication.md#architecture).

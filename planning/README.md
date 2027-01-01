@@ -1,10 +1,10 @@
-# Как вести план MVP
+# Managing the MVP plan
 
-[Roadmap](roadmap.json) определяет зависимости. В [плане MVP](../docs/mvp.md#work) записаны ожидаемые результаты. В plans/ хранится одно подробное задание на изменение. Планирование относится к разработке. Новости, цитаты и исправления контента проходят [редакционную проверку](../docs/mvp.md#review).
+The [roadmap](roadmap.json) defines dependencies. The [MVP plan](../docs/mvp.md#work) describes deliverables. Keep one detailed plan per development change in plans/. Write plans and review evidence in English. News, quotations and content corrections follow [editorial review](../docs/mvp.md#review).
 
-## Посмотреть состояние
+## Check status
 
-Из корня репозитория на Node.js 22 с полной историей Git выполнить
+From the repository root with Node.js 22 and full Git history, run
 
 ```sh
 npm ci
@@ -13,25 +13,25 @@ git fetch origin main
 npm run roadmap:status -- --base origin/main
 npm run roadmap:next -- --base origin/main
 npm run roadmap:parallel -- --base origin/main
-npm run requirements:search -- "документ"
+npm run requirements:search -- "document"
 npm run plan:ready -- planning/plans/data-event-contract.json
 ```
 
-Команды поддерживают --json. Для обработки вывода программой используйте npm run --silent. В CI проверяем граф и соответствие таблице MVP. Ожидаемый старт — доступна A1 с заполненным черновиком, остальные задачи ждут результатов зависимостей. Успех plan:ready означает корректность структуры. Разрешение на разработку требует отдельного preReview.
+Commands support `--json`. Use `npm run --silent` for machine-readable output. CI checks the graph against the MVP table. Initially only A1 should be available with a populated draft. A successful plan:ready validates structure. Implementation requires a separate preReview.
 
-## Провести одно изменение
+## Process one change
 
-1. Определить доступную задачу по next. parallel предлагает кандидатов, перед распределением сверить реальные файлы и входы. Зафиксировать исходный запрос в issue. Для [A1](plans/data-event-contract.json) черновик и связь с графом уже подготовлены.
-2. Начать с актуального main и сохранить BASE. При отсутствии плана создать его через `npm run plan:new -- short-slug`, заполнить и проверить plan:ready. Включить в карту также planning/roadmap.json, если нужно привязать новый план. Независимому ревьюеру передать исходную задачу, уточнения и план. Сопоставить прежние требования через поиск. Показать владельцу карту файлов, включая сам план, риски и рекомендации. При замечаниях обновить план и повторить ревью.
-3. После одобрения записать preReview с BASE и картой, отметить согласованные требования, проверить plan:ready и закоммитить только JSON плана (PLAN). Изменение требований требует повторной проверки. Участники получают SHA и границы записи. Не менять файлы реализации до одобрения.
-4. В ходе реализации привязать новый план к задаче полем plan со значением `plans/short-slug.json` в roadmap. Проверить npm test и зафиксировать изменения (IMPL). Второй независимый ревьюер проверяет diff, негативные сценарии, карту файлов и прежние правила. У каждого R должны быть наблюдаемые доказательства. После исправлений повторить проверки и ревью. Объяснить отклонения путей в postReview.deviations.
-5. Зафиксировать отчёт postReview, ссылки на PLAN и IMPL и выполненные задачи отдельным коммитом. В чистом дереве запустить `npm run plan:done -- planning/plans/data-event-contract.json` для A1 или подставить путь активного плана. Опубликовать отчёт в PR. После изменения кода обновить проверку. Слияние выполняет владелец.
-6. Для планов с Git-доказательствами сохранять историю отдельных коммитов при слиянии. Squash и rebase меняют идентичность проверенных коммитов. Обновить main и проверить status с явной базой. Только landed разблокирует зависимые задачи. Без базы недавняя проверка может отображаться как reviewed, а историческая — как stale. При stale проверить историю и основание проверки до продолжения.
+1. Select an available item using next. Check actual files and inputs before assigning candidates from parallel. Capture the request in an issue. [A1](plans/data-event-contract.json) already has a linked draft.
+2. Start from current main and save BASE. If needed create a plan with `npm run plan:new -- short-slug`, populate it and run plan:ready. Include planning/roadmap.json in the file map if linking a new plan. Give an independent reviewer the original task, clarifications and plan. Search prior requirements. Show the owner the file map including the plan, risks and recommendations. Revise and repeat review after feedback.
+3. After approval record preReview with BASE and file map, mark agreed requirements, check plan:ready and commit only the plan JSON (PLAN). Recheck changed requirements. Share the SHA and write boundaries. Keep implementation files untouched until approval.
+4. During implementation link a new plan using `plans/short-slug.json` in the roadmap item’s plan field. Run npm test and commit changes (IMPL). A second independent reviewer checks the diff, negative cases, file map and prior rules. Provide observable evidence for every R. Repeat checks and review after fixes. Explain path deviations in postReview.deviations.
+5. Commit postReview, PLAN and IMPL references and completed tasks separately. In a clean tree run `npm run plan:done -- planning/plans/data-event-contract.json` for A1 or substitute the active plan path. Publish results in the PR. Refresh verification after code changes. The owner merges.
+6. Preserve individual commits when merging plans with Git evidence. Squash and rebase change verified identities. Update main and check status with an explicit base. Only landed unlocks dependencies. Without a base, recent reviews may appear reviewed and historical ones stale. Inspect history and review base before continuing after stale.
 
-В следующем PR не переоткрывать старый план как текущий. Выполнить поиск по путям, символам и сценарию. Зафиксировать в новой задаче любое явное решение об изменении ранее согласованного поведения.
+Use a new plan for the next PR. Search by paths, symbols and scenario. Explicitly record any decision to change previously agreed behaviour.
 
-## Проверенный переход на Planning Core
+## Planning Core integration
 
-В App Master проверен коммит [156b96f](https://github.com/MicrowaveDev/app-master/commit/156b96fd1816efac1097c8b6640b65e0b3ac1bbf) на базе 148fc0a. Проверены 54 теста, упаковка и установка CLI. После независимой проверки добавлены регрессии на транзитивную блокировку и неверное имя плана.
+App Master commit [156b96f](https://github.com/MicrowaveDev/app-master/commit/156b96fd1816efac1097c8b6640b65e0b3ac1bbf) was verified against 148fc0a with 54 tests, packaging and CLI installation. Independent review led to regression checks for transitive blocking and invalid plan names.
 
-Интеграция в этот репозиторий началась с b506e4d в PR #2. В package-lock.json закреплены архив и контрольная сумма. На старте проверены 27 строк графа, связь с таблицей, отсутствие циклов и единственная доступная задача A1. Эти проверки подтверждают состояние планирования, продуктовые задачи ещё не выполнены.
+Integration here began at b506e4d in PR #2. package-lock.json pins the archive and checksum. Initial checks covered 27 roadmap rows, table consistency, absence of cycles and A1 as the only available task. Product work remains pending.

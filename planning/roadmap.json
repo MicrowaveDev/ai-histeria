@@ -4,39 +4,39 @@
   "milestones": [
     {
       "id": "A",
-      "title": "Контракты архива"
+      "title": "Archive contracts"
     },
     {
       "id": "B",
-      "title": "Чтение, проверка и поиск"
+      "title": "Reading, validation and search"
     },
     {
       "id": "C",
-      "title": "Сбор данных"
+      "title": "Collection"
     },
     {
       "id": "D",
-      "title": "Редакционный разбор"
+      "title": "Editorial analysis"
     },
     {
       "id": "E",
-      "title": "Часы и экспорт"
+      "title": "Clock and export"
     },
     {
       "id": "F",
-      "title": "Сайт"
+      "title": "Website"
     },
     {
       "id": "G",
-      "title": "Приём вкладов"
+      "title": "Contributions"
     },
     {
       "id": "H",
-      "title": "Публикация"
+      "title": "Publication"
     },
     {
       "id": "I",
-      "title": "Пилот"
+      "title": "Pilot"
     }
   ],
   "items": [
@@ -44,7 +44,7 @@
       "id": "A1",
       "milestone": "A",
       "module": "data",
-      "title": "Событие и документы",
+      "title": "Events and documents",
       "dependsOn": [],
       "plan": "plans/data-event-contract.json"
     },
@@ -52,7 +52,7 @@
       "id": "A2",
       "milestone": "A",
       "module": "data",
-      "title": "Высказывания и привязка к источнику",
+      "title": "Statements and source references",
       "dependsOn": [
         "A1"
       ],
@@ -62,7 +62,7 @@
       "id": "A3",
       "milestone": "A",
       "module": "data",
-      "title": "Люди, организации, источники и темы",
+      "title": "People, organizations, sources and topics",
       "dependsOn": [
         "A1"
       ],
@@ -72,7 +72,7 @@
       "id": "A4",
       "milestone": "A",
       "module": "data",
-      "title": "Оценки, переводы и методика v0",
+      "title": "Assessments, translations and methodology v0",
       "dependsOn": [
         "A2"
       ],
@@ -82,7 +82,7 @@
       "id": "A5",
       "milestone": "A",
       "module": "data",
-      "title": "Прогнозы и результаты проверки",
+      "title": "Predictions and outcomes",
       "dependsOn": [
         "A2"
       ],
@@ -92,7 +92,7 @@
       "id": "A6",
       "milestone": "A",
       "module": "data",
-      "title": "Панель и журнал обходов",
+      "title": "Panel and run log",
       "dependsOn": [
         "A2",
         "A3"
@@ -103,7 +103,7 @@
       "id": "B1",
       "milestone": "B",
       "module": "tools",
-      "title": "Чтение архива и CLI",
+      "title": "Archive reader and CLI",
       "dependsOn": [
         "A2",
         "A3"
@@ -114,7 +114,7 @@
       "id": "B2",
       "milestone": "B",
       "module": "tools",
-      "title": "Проверка целостности архива",
+      "title": "Archive integrity",
       "dependsOn": [
         "B1",
         "A4",
@@ -127,7 +127,7 @@
       "id": "B3",
       "milestone": "B",
       "module": "tools",
-      "title": "Локальный SQLite и инкрементальная индексация",
+      "title": "Local SQLite and incremental indexing",
       "dependsOn": [
         "B2"
       ],
@@ -137,7 +137,7 @@
       "id": "B4",
       "milestone": "B",
       "module": "tools",
-      "title": "Полнотекстовый поиск",
+      "title": "Full-text search",
       "dependsOn": [
         "B3"
       ],
@@ -147,7 +147,7 @@
       "id": "C1",
       "milestone": "C",
       "module": "tools",
-      "title": "Импорт материалов",
+      "title": "Material import",
       "dependsOn": [
         "B2"
       ],
@@ -157,7 +157,7 @@
       "id": "C2",
       "milestone": "C",
       "module": "tools",
-      "title": "Обходы панели",
+      "title": "Panel monitoring",
       "dependsOn": [
         "C1"
       ],
@@ -167,7 +167,7 @@
       "id": "D1",
       "milestone": "D",
       "module": "tools",
-      "title": "Сверка цитаты и контекста",
+      "title": "Quotation and context verification",
       "dependsOn": [
         "B2"
       ],
@@ -177,7 +177,7 @@
       "id": "D2",
       "milestone": "D",
       "module": "tools",
-      "title": "Анализ, версии и повторное использование оценок",
+      "title": "Analysis, versions and score reuse",
       "dependsOn": [
         "D1"
       ],
@@ -187,7 +187,7 @@
       "id": "D3",
       "milestone": "D",
       "module": "tools",
-      "title": "Извлечение прогнозов",
+      "title": "Prediction extraction",
       "dependsOn": [
         "D2"
       ],
@@ -197,7 +197,7 @@
       "id": "E1",
       "milestone": "E",
       "module": "tools",
-      "title": "Семидневные часы",
+      "title": "Seven-day clock",
       "dependsOn": [
         "D2"
       ],
@@ -207,7 +207,7 @@
       "id": "E2",
       "milestone": "E",
       "module": "tools",
-      "title": "История и пересмотр показаний",
+      "title": "Reading history and revisions",
       "dependsOn": [
         "E1",
         "B3"
@@ -218,7 +218,7 @@
       "id": "E3",
       "milestone": "E",
       "module": "tools",
-      "title": "Выгрузка data/v1",
+      "title": "Data v1 export",
       "dependsOn": [
         "E2",
         "D3",
@@ -231,7 +231,7 @@
       "id": "F1",
       "milestone": "F",
       "module": "website",
-      "title": "Контракт снимка и интерактивный прототип",
+      "title": "Snapshot contract and interactive prototype",
       "dependsOn": [
         "A2",
         "A3"
@@ -242,7 +242,7 @@
       "id": "F2",
       "milestone": "F",
       "module": "website",
-      "title": "Часы и лента из снимка",
+      "title": "Clock and feed from snapshots",
       "dependsOn": [
         "E3"
       ],
@@ -252,7 +252,7 @@
       "id": "F3",
       "milestone": "F",
       "module": "website",
-      "title": "Профили, поиск, прогнозы и исправления",
+      "title": "Profiles, search, predictions and corrections",
       "dependsOn": [
         "F2"
       ],
@@ -262,7 +262,7 @@
       "id": "G1",
       "milestone": "G",
       "module": "tools",
-      "title": "Проверка вкладов из форков",
+      "title": "Fork contribution checks",
       "dependsOn": [
         "B2"
       ],
@@ -272,7 +272,7 @@
       "id": "G2",
       "milestone": "G",
       "module": "tools",
-      "title": "Редактор GitHub",
+      "title": "GitHub editor",
       "dependsOn": [
         "G1",
         "D2",
@@ -284,7 +284,7 @@
       "id": "G3",
       "milestone": "G",
       "module": "tools",
-      "title": "Политика автоматического принятия",
+      "title": "Automatic acceptance policy",
       "dependsOn": [
         "G2"
       ],
@@ -294,7 +294,7 @@
       "id": "H1",
       "milestone": "H",
       "module": "website",
-      "title": "Сборка и проверка сайта в IPFS",
+      "title": "IPFS build and verification",
       "dependsOn": [
         "F3"
       ],
@@ -304,7 +304,7 @@
       "id": "H2",
       "milestone": "H",
       "module": "tools",
-      "title": "Обновление DNSLink и откат",
+      "title": "DNSLink updates and rollback",
       "dependsOn": [
         "H1",
         "G3"
@@ -315,7 +315,7 @@
       "id": "I1",
       "milestone": "I",
       "module": "tools",
-      "title": "Пилот и калибровка",
+      "title": "Pilot and calibration",
       "dependsOn": [
         "C2",
         "H2"

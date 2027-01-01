@@ -1,25 +1,34 @@
-# AI Hysteria · ИИ-Истерия
+# AI Hysteria
+
 
 **Humans make predictions. AI keeps receipts.**
 
 An open archive of public statements about AI. Trace the clock back to the original words, inspect the review and revisit predictions when they come due. This repository currently contains the module specifications and MVP roadmap. The bot, clock and website are not live yet.
 
-«ИИ-Истерия» собирает публичные высказывания об ИИ и показывает, как меняется градус риторики. У каждой отметки на часах будет объяснение, у каждой цитаты — первоисточник, у каждого проверяемого прогноза — дата следующей проверки.
+## Language policy
 
-- [Концепция и методика](docs/concept.md) — что измеряем, кому полезен архив и как защищаем выборку.
-- [Roadmap и команды](planning/README.md) — граф зависимостей, следующий шаг и проверка планов.
-- [План MVP](docs/mvp.md) — от первого файла до публикации сайта, тестов и отката.
-- [Публикация через IPFS](docs/publication.md) — домены, Geesome, общий Kubo Gateway, DNSLink, проверка и откат.
-- [Правила работы в репозитории](AGENTS.md) — границы автоматизации и проверка изменений.
+English is the project language. Write documentation, plans, issues, pull requests, code comments, interface copy, summaries, context, analysis and review reports in English.
 
-## Три модуля
+The only exception is original source material. For example, a Russian quotation is allowed only if the speaker or author originally used Russian. **Include the original and a clearly labelled English translation together** in the submission and wherever the excerpt appears publicly. Apply this rule to every non-English language, including original titles and passages in mixed-language sources. English originals need no translation.
 
-| Модуль | Граница ответственности |
+Link to the original and identify the passage and its language. Preserve qualifiers, uncertainty, negations, figures and dates. Never present a translated report as the speaker’s original words. If you only have a link, submit it as a lead with an English description. If a translation is missing, inaccurate or outdated, request a correction before accepting or publishing the excerpt. See the [archive format](data/README.md#translations) and [review rules](docs/mvp.md#review).
+
+## Project guide
+
+- [Concept and methodology](docs/concept.md) explains the clock and its sample.
+- [Roadmap and commands](planning/README.md) covers dependencies, next steps and plan checks.
+- [MVP plan](docs/mvp.md) follows a contribution from submission through release and rollback.
+- [IPFS publication](docs/publication.md) covers domains, Geesome, the shared Kubo gateway and DNSLink.
+- [Contributor guide](AGENTS.md) defines automation limits and verification steps.
+
+## Three modules
+
+| Module | Responsibility |
 | --- | --- |
-| [Data](data/README.md) | Хронологический архив JSON в Git, справочники, схемы и правила связей |
-| [Tools](tools/README.md) | CLI и библиотека, проверка PR, SQLite, анализ, расчёт часов и экспорт |
-| [Website](website/README.md) | Статический сайт на базе опубликованного снимка |
+| [Data](data/README.md) | Chronological JSON archive in Git, registries, schemas and relationships |
+| [Tools](tools/README.md) | CLI and library for PR validation, SQLite, analysis, clock calculations and export |
+| [Website](website/README.md) | Static site built from the published snapshot |
 
-Один репозиторий. Изменения проходят через Data → Tools → Website. Проверенный разбор возвращается в Data отдельным PR. Кеши и сборки можно восстановить из Git. Сейчас в модулях лежат спецификации. Инструменты планирования запускаются из корня через `npm ci` и `npm test` на Node.js 22.
+Changes flow through Data → Tools → Website in one repository. Reviewed assessments return to Data in separate pull requests. Git holds the inputs needed to rebuild caches and releases. Run `npm ci` and `npm test` at the root on Node.js 22 to check the planning tools.
 
-Первый сквозной сценарий — участник предлагает материал через pull request, агент проверяет его и публикует обоснование. После принятия сайт обновляется из Git. Пока проект на стадии обсуждения, предложения по методике и плану можно оставить в [Issues](https://github.com/MicrowaveDev/ai-histeria/issues).
+In the first planned workflow, a contributor submits evidence in a pull request, an agent posts its reasoning and the site rebuilds from Git after acceptance and review. Discuss the methodology and plan in [Issues](https://github.com/MicrowaveDev/ai-histeria/issues).

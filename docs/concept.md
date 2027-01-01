@@ -1,61 +1,61 @@
-# ИИ-Истерия · концепция
+# AI Hysteria · Concept
 
-## Зачем возвращаться
+## Why revisit a statement?
 
-После громкого интервью читатель хочет проверить, что человек действительно сказал. Через полгода журналисту нужно найти прежнюю формулировку и понять, сдвинулся ли срок. Исследователю важно скачать те же данные и воспроизвести расчёт. Эти задачи связывает один публичный архив с историей изменений в Git.
+After a widely discussed interview, a reader wants to check the exact words. Six months later a journalist wants to know whether the deadline moved. A researcher needs the same data to reproduce the calculation. One public archive with a Git history serves all three.
 
-Часы показывают интенсивность риторики выбранной группы спикеров. По ним нельзя судить о вероятности катастрофы, сроке достижения AGI, достоверности конкретной мысли или настроении всего общества. Ирония уместна в редакционных заголовках. Оценка относится к тексту высказывания и ничего не говорит о психическом состоянии автора.
+The clock measures the intensity of rhetoric among selected speakers. It cannot estimate disaster risk, the arrival of AGI, the truth of a claim or public opinion. Editorial headlines can be playful. Scores describe wording and imply nothing about anyone’s mental health.
 
-## Что попадает в архив
+## What belongs in the archive?
 
-[Архив событий](../data/README.md) организован по году и месяцу. Событие объединяет документы и реплики участников. Если одна реплика появилась в видео, расшифровке и обзоре, сохраняем одну запись с несколькими ссылками. Для продолжения дискуссии в другой день создаём связанное событие.
+The [event archive](../data/README.md) groups documents and statements by event, year and month. A video, transcript and review of one remark supply multiple references for a single record. A later discussion gets a linked event.
 
-- **Высказывание** — оригинальный фрагмент с датой произнесения или публикации, автором, языком, ссылкой и местом в источнике. Храним оговорки, условность и контекст. Перевод показываем отдельно.
-- **Новость** — повод для проверки. Участник может прислать ссылку и краткое описание. Если оригинал не найден, материал остаётся в очереди. Журналистский пересказ нельзя выдавать за прямую речь.
-- **Прогноз** — утверждение о будущем. Для проверки нужны событие, горизонт, заранее записанный критерий и источник последующей проверки. Для расплывчатых формулировок сохраняем причину, по которой результат определить нельзя.
-- **Оценка** — отдельная версия редакционного разбора со ссылкой на точную ревизию цитаты. Исправление создаёт новую версию. Старая доступна для аудита с пометкой о замене.
+- **Statement** — an original excerpt with speaker, date of delivery or publication, language, link and locator. Preserve conditions, qualifications and context. Pair every non-English excerpt with a labelled English translation under the [language policy](../README.md#language-policy).
+- **News** — a lead submitted as a link and short English description. Keep it queued until the original is found. Never attribute a reporter’s paraphrase as direct speech.
+- **Prediction** — a future claim. To test it, record an event, horizon, predefined criterion and follow-up source. Explain why vague claims cannot be resolved.
+- **Assessment** — a versioned editorial analysis tied to an exact quotation revision. Corrections create new revisions and leave superseded ones available for audit.
 
-Например, в [Machines of Loving Grace](https://darioamodei.com/essay/machines-of-loving-grace) Дарио Амодеи допускает появление мощного ИИ уже в 2026 году и оговаривает возможность гораздо более долгого ожидания. Запись «обещал к концу 2026 года» исказила бы модальность. Такой пересказ нужно вернуть на исправление. Истечение 2026 года само по себе не опровергает исходную фразу.
+In [Machines of Loving Grace](https://darioamodei.com/essay/machines-of-loving-grace), Dario Amodei considers powerful AI possible as early as 2026 while allowing a much longer wait. Return a submission describing this as a promise by year-end for correction. The end of 2026 alone cannot refute the original claim.
 
-## Как избежать голосования громкостью
+## Sampling
 
-**Community** принимает находки участников из любых проверяемых публичных источников. Принятые записи доступны в ленте, поиске и истории спикера.
+**Community** accepts findings from any verifiable public source. Accepted records appear in the feed, search and speaker history.
 
-**Monitored** охватывает заранее объявленный список спикеров и источников. Редакция фиксирует период, критерии включения и результаты каждого обхода, в том числе отсутствие публикаций и ошибки. Учитываем и будничные реплики. Только этот поток двигает стрелку. Если участник первым нашёл цитату из выборки, после независимого подтверждения мониторингом она получает привязку к обходу без дублирования и потери авторства находки.
+**Monitored** covers a predeclared panel of speakers and sources. Editors record the period, inclusion criteria and every scheduled check, including empty results and failures. Include routine remarks. Only this stream moves the clock. When monitoring independently confirms a community discovery, link it to the run and preserve contributor credit and the original ID.
 
-Состав панели версионируем. Показываем роли и организации на дату заявления, языки, долю доступных источников и пробелы. Изменение состава отмечаем на графике. Перепечатки одного интервью не создают новых голосов.
+Version panel membership. Show roles and organizations at the statement date, languages, source availability and gaps. Mark membership changes on the chart. Reprints and translations never add votes.
 
-## Методика v0 для проверки на пилоте
+## Pilot methodology v0
 
-Модель предлагает целые баллы и объяснение по каждой оси. Программа проверяет диапазоны и складывает значения. Направление (эйфория, страх, антихайп, нейтральное или смешанное) хранится отдельно. Противоположные эмоции не гасят друг друга.
+The model proposes integer scores and reasons per axis. Code validates ranges and sums the values. Record direction separately as euphoria, fear, anti-hype, neutral or mixed. Opposing emotions cannot cancel each other out.
 
-| Ось | Максимум | Как различить края шкалы |
+| Axis | Maximum | Scale endpoints |
 | --- | ---: | --- |
-| Масштаб | 25 | Локальная задача → всё общество |
-| Радикальность | 20 | Небольшое улучшение → полное исчезновение отрасли |
-| Срочность | 15 | Нет указаний на близость → немедленный перелом |
-| Категоричность | 15 | Условный сценарий → неизбежность |
-| Недостаток обоснований | 15 | Доступны проверяемые основания → бездоказательная уверенность |
-| Эмоциональность | 10 | Спокойное описание → давление страхом или восторгом |
+| Scope | 25 | Local task → all of society |
+| Magnitude | 20 | Minor improvement → disappearance of an industry |
+| Urgency | 15 | No indication of proximity → immediate turning point |
+| Certainty | 15 | Conditional scenario → inevitability |
+| Lack of support | 15 | Verifiable grounds → unsupported certainty |
+| Emotional intensity | 10 | Calm description → pressure through fear or excitement |
 
-Недоступный контекст требует проверки. Нельзя автоматически начислять штраф за короткую цитату. Для каждой оси нужны примеры низкого, среднего и высокого балла. При калибровке отдельно проверить, не учитываем ли одну формулировку дважды.
+Missing context needs review. Brevity alone carries no penalty. Provide low, medium and high examples per axis. Check for double counting during calibration.
 
-### От высказывания к стрелке
+### From statements to the clock
 
-Первую версию считаем по семи завершённым суткам UTC, по дате заявления. Для каждого активного спикера берём среднее по уникальным высказываниям. Индекс I равен среднему этих средних. Публикуем также число спикеров, заявлений, пропущенных обходов и долю оценок от 80. Объём упоминаний и число подписчиков не увеличивают балл. Сложную формулу с 90-дневной базой сравним после накопления истории.
+Use seven complete UTC days by statement date. Average unique statements for each active speaker, then average the speaker means to obtain I. Publish speaker and statement counts, missed checks and the share scoring at least 80. Ignore mention volume and follower counts. Compare a 90-day baseline once enough history exists.
 
-Остаток до полуночи в секундах равен round(900 × (1 − I / 100)). Округляем только в конце. При I = 0 часы показывают 23:45:00, при 100 — 00:00:00. Время символическое. Живого обратного отсчёта нет.
+Seconds until midnight equal `round(900 × (1 − I / 100))`. Round only at the end. I = 0 gives 23:45:00 and I = 100 gives 00:00:00. This symbolic clock stays still between updates.
 
-Пример расчёта на вымышленных данных. У одного автора оценки 20 и 40, у второго 90. Средние 30 и 90 дают I = 60, на часах 23:54:00. Ещё сто репостов второй цитаты ничего не меняют. Это пример арифметики, для публичного показания двух авторов недостаточно.
+In a synthetic example, one speaker scores 20 and 40, another 90. Their means of 30 and 90 give I = 60 and 23:54:00. Another hundred reposts leave the result unchanged. Two speakers are insufficient for a public reading.
 
-Пилотный порог — минимум пять активных спикеров, десять уникальных реплик и 80% успешных плановых обходов. При меньшем покрытии показываем «Недостаточно данных», дату последнего надёжного показания и причину. Изменение сравниваем со вчерашним окном той же версии. Объясняем сдвиг новыми и выбывшими записями, исправлениями и изменением состава активных авторов. Поздние находки пересчитывают затронутые окна с отметкой о пересмотре.
+The pilot requires at least five active speakers, ten unique statements and 80% successful scheduled checks. Below threshold, show “Insufficient data”, the reason and the last reliable reading date. Compare with yesterday’s window under the same version. Explain entries, exits, corrections and changes in active speakers. Recompute affected windows for late discoveries and mark revisions.
 
-## Кто принимает решения
+## Decision making
 
-Участник предлагает факты. Агент объясняет проверку публично и предлагает оценку. Правила допуска ограничивают автоматическое слияние. Редактор рассматривает неоднозначные случаи, жалобы, исправления и изменения методики. Владелец решает, когда включать автоматизацию. [План MVP](mvp.md) определяет проверяемые условия запуска.
+Contributors submit facts. The agent explains checks publicly and proposes scores. Eligibility rules constrain automatic merging. Editors handle ambiguity, disputes, corrections and methodology changes. The owner decides when to enable automation under the [MVP criteria](mvp.md).
 
-Карточка ведёт на источник, PR, разбор и форму исправления. Для жалобы нужны ссылка на запись и основание. При существенной ошибке редактор временно исключает запись из расчёта до повторной проверки и публикует результат. При обращениях об удалении учитываем, что публичная история Git сохраняет прошлые версии. Минимизируем объём цитирования ещё до публикации.
+Cards link to the source, PR, assessment and correction form. A dispute needs a record link and grounds. For material errors, editors temporarily remove the statement from calculations pending review and publish the outcome. Minimize excerpts before publication because Git history retains previous versions after removal requests.
 
-## После MVP
+## Beyond MVP
 
-История переноса сроков, сверка исходов прогнозов с доказательствами, «кладбище прогнозов», публичные выгрузки, виджет и дайджесты. Рейтинги возможны после проверки репрезентативности. Поощряем вклад в проверку и исправление данных без награды за высокий балл.
+Track deadline shifts, resolve predictions with evidence and explore a prediction graveyard, public exports, widgets and digests. Assess representativeness before rankings. Reward verification and corrections independently of score.

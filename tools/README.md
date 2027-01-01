@@ -1,33 +1,35 @@
-# Tools · обработка архива
+# Tools · Archive processing
 
-Спецификация будущего модуля. Команды ещё не реализованы. Одна библиотека TypeScript обслуживает CLI, редактора и сборку сайта. Она читает [контракт Data](../data/README.md) и выдаёт [публичную выгрузку](../website/README.md).
+These commands are planned. One TypeScript library will serve the CLI, editor and site build. It reads the [Data contract](../data/README.md) and produces the [public snapshot](../website/README.md).
 
-## Интерфейс MVP
+## MVP interface
 
-| Пример команды hysteria | Результат |
+| Example hysteria command | Result |
 | --- | --- |
-| validate [--changed] | Ошибки с путём, полем и кодом. Для diff проверяются также зависимости и глобальная уникальность |
-| show EVENT_ID | Событие со связанными документами, репликами и ревизиями |
-| index [--rebuild] | Обновление локального SQLite или чистая сборка |
-| search QUERY --person ID --from DATE --to DATE | Полнотекстовый поиск по FTS5, фильтры по датам и человеку, стабильная сортировка по ID при равенстве |
-| analyze EVENT_ID | Проект разбора с привязкой к входу. Запуск модели требует отдельной настройки |
-| clock --date DATE | Срез по завершённым суткам UTC, покрытие и причины изменения |
-| export --format website --date DATE | Версионные файлы для сайта |
+| validate [--changed] | Errors by path, field and code. Check dependent records and global uniqueness even for a diff |
+| show EVENT_ID | Event with linked documents, statements and revisions |
+| index [--rebuild] | Updated or rebuilt local SQLite index |
+| search QUERY --person ID --from DATE --to DATE | FTS5 search with date and speaker filters and stable ID tie-breaking |
+| analyze EVENT_ID | Draft assessment bound to its inputs. Model calls require separate configuration |
+| clock --date DATE | Snapshot for complete UTC days with coverage and reasons for changes |
+| export --format website --date DATE | Versioned website files |
 
-Команды чтения поддерживают --json. Проверки без модели и сети работают на фикстурах. Изменения архива проходят через PR. Локальная индексация и просмотр не переписывают файлы данных.
+Read commands support `--json`. Run offline fixture checks without a model. Submit archive changes through PRs. Local indexing and inspection leave data files intact.
 
-## Пересборка
+Apply the [language policy](../README.md#language-policy) during validation, review and export. Check language metadata, translation presence, ID and source hash. Editors verify meaning. Keep incomplete or stale pairs out of public snapshots, search and clock inputs. Index both texts under one statement ID and emit diagnostics and analysis in English.
 
-1. Индексировать ID, пути, зависимости, даты, спикеров, теги и текст. SQLite с FTS5 в .cache/ можно удалить в любой момент. Git содержит весь вход для восстановления без повторного вызова модели.
-2. Сравнить отпечатки входов с последней успешной сборкой. Для изменённых и удалённых файлов пройти обратные связи из старого и нового графов. Потеря кеша, смена схемы или неизвестная база требуют полной сборки.
-3. Для анализа считать хеш детерминированного JSON реплики, значимых полей события, документов и использованного контекста. В ключ повторного использования включать также версии модели, промпта и методики. Новая соседняя цитата не отменяет проверку остальных без изменения их контекста.
-4. Для реплики с датой D пересчитать окна с последним днём D … D+6 и изменения относительно предыдущего дня вплоть до D+7. При переносе даты учитывать оба диапазона. Для изменения панели или методики проверить весь затронутый период. Пересобрать зависимые страницы и поиск.
-5. Сравнить результат с полной сборкой при одинаковых версии, дате и входе. Заменять рабочий индекс после успешной проверки транзакции. Не выдавать сбой поиска за пустой результат.
+## Rebuilding
 
-Позже можно добавить адаптер семантического поиска, включая Micro Memora, и экспорт Knowledge Pack. Проверять качество на размеченных парах. Близость текстов даёт кандидатов для редактора и не служит доказательством дублирования.
+1. Index IDs, paths, dependencies, dates, speakers, tags and text. SQLite with FTS5 in `.cache/` is disposable. Git contains the inputs for recovery without model calls.
+2. Compare fingerprints with the last successful build. Traverse reverse dependencies in both old and new graphs for changes and deletions. Rebuild fully on cache loss, schema change or unknown base.
+3. Hash deterministic JSON covering the statement, relevant event fields, documents and context used, including any translation used in analysis. Include model, prompt and methodology versions in the reuse key. Adding a sibling quote preserves other reviews unless their context changes.
+4. For a statement dated D, recompute windows ending D through D+6 and daily deltas through D+7. Cover both ranges for date moves and all affected periods for panel or methodology changes. Rebuild dependent pages and search.
+5. Compare against a full build with identical versions, date and inputs. Replace the active index only after transaction checks pass. Report search errors separately from empty results.
 
-## Публикация и интерфейсы
+Later options include a semantic search adapter such as Micro Memora and Knowledge Pack export. Evaluate on labelled pairs. Similarity suggests candidates for editorial review. Confirm duplicates independently.
 
-В H1 и H2 модуль tools/src/deploy/ упаковывает готовый dist, загружает ZIP через Geesome, проверяет CID и закрепление, ведёт журнал и переключает DNSLink. Оркестрация находится в AI Hysteria. Общий клиент Geesome предоставляет транспорт. Контракт выпуска, повторы и откат описаны в [регламенте](../docs/publication.md#release).
+## Publication and interfaces
 
-Планируемые операции CLI — deploy --dry-run, deploy, deploy status, deploy verify и deploy rollback. Пробный режим не делает внешних записей. Доступ к секретам ограничен доверенной стадией выпуска. В будущем адаптер MCP может использовать те же функции поиска и аналитики отдельно от статического сайта.
+In H1 and H2, `tools/src/deploy/` packages dist, uploads a ZIP through Geesome, verifies the CID and pin, logs releases and switches DNSLink. AI Hysteria orchestrates releases through the shared Geesome client. See the [release procedure](../docs/publication.md#release) for retries and rollback.
+
+Planned operations include `deploy --dry-run`, `deploy`, `deploy status`, `deploy verify` and `deploy rollback`. Dry runs perform no external writes. Only the trusted release stage receives secrets. A future MCP adapter could reuse search and analytics independently of the static site.
