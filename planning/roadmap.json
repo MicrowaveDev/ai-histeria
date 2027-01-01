@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "project": "ai-histeria",
+  "milestones": [
+    {
+      "id": "A",
+      "title": "Контракты архива"
+    },
+    {
+      "id": "B",
+      "title": "Чтение, проверка и поиск"
+    },
+    {
+      "id": "C",
+      "title": "Сбор данных"
+    },
+    {
+      "id": "D",
+      "title": "Редакционный разбор"
+    },
+    {
+      "id": "E",
+      "title": "Часы и экспорт"
+    },
+    {
+      "id": "F",
+      "title": "Сайт"
+    },
+    {
+      "id": "G",
+      "title": "Приём вкладов"
+    },
+    {
+      "id": "H",
+      "title": "Публикация"
+    },
+    {
+      "id": "I",
+      "title": "Пилот"
+    }
+  ],
+  "items": [
+    {
+      "id": "A1",
+      "milestone": "A",
+      "module": "data",
+      "title": "Событие и документы",
+      "dependsOn": [],
+      "plan": "plans/data-event-contract.json"
+    },
+    {
+      "id": "A2",
+      "milestone": "A",
+      "module": "data",
+      "title": "Высказывания и привязка к источнику",
+      "dependsOn": [
+        "A1"
+      ],
+      "plan": null
+    },
+    {
+      "id": "A3",
+      "milestone": "A",
+      "module": "data",
+      "title": "Люди, организации, источники и темы",
+      "dependsOn": [
+        "A1"
+      ],
+      "plan": null
+    },
+    {
+      "id": "A4",
+      "milestone": "A",
+      "module": "data",
+      "title": "Оценки, переводы и методика v0",
+      "dependsOn": [
+        "A2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "A5",
+      "milestone": "A",
+      "module": "data",
+      "title": "Прогнозы и результаты проверки",
+      "dependsOn": [
+        "A2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "A6",
+      "milestone": "A",
+      "module": "data",
+      "title": "Панель и журнал обходов",
+      "dependsOn": [
+        "A2",
+        "A3"
+      ],
+      "plan": null
+    },
+    {
+      "id": "B1",
+      "milestone": "B",
+      "module": "tools",
+      "title": "Чтение архива и CLI",
+      "dependsOn": [
+        "A2",
+        "A3"
+      ],
+      "plan": null
+    },
+    {
+      "id": "B2",
+      "milestone": "B",
+      "module": "tools",
+      "title": "Проверка целостности архива",
+      "dependsOn": [
+        "B1",
+        "A4",
+        "A5",
+        "A6"
+      ],
+      "plan": null
+    },
+    {
+      "id": "B3",
+      "milestone": "B",
+      "module": "tools",
+      "title": "Локальный SQLite и инкрементальная индексация",
+      "dependsOn": [
+        "B2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "B4",
+      "milestone": "B",
+      "module": "tools",
+      "title": "Полнотекстовый поиск",
+      "dependsOn": [
+        "B3"
+      ],
+      "plan": null
+    },
+    {
+      "id": "C1",
+      "milestone": "C",
+      "module": "tools",
+      "title": "Импорт материалов",
+      "dependsOn": [
+        "B2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "C2",
+      "milestone": "C",
+      "module": "tools",
+      "title": "Обходы панели",
+      "dependsOn": [
+        "C1"
+      ],
+      "plan": null
+    },
+    {
+      "id": "D1",
+      "milestone": "D",
+      "module": "tools",
+      "title": "Сверка цитаты и контекста",
+      "dependsOn": [
+        "B2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "D2",
+      "milestone": "D",
+      "module": "tools",
+      "title": "Анализ, версии и повторное использование оценок",
+      "dependsOn": [
+        "D1"
+      ],
+      "plan": null
+    },
+    {
+      "id": "D3",
+      "milestone": "D",
+      "module": "tools",
+      "title": "Извлечение прогнозов",
+      "dependsOn": [
+        "D2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "E1",
+      "milestone": "E",
+      "module": "tools",
+      "title": "Семидневные часы",
+      "dependsOn": [
+        "D2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "E2",
+      "milestone": "E",
+      "module": "tools",
+      "title": "История и пересмотр показаний",
+      "dependsOn": [
+        "E1",
+        "B3"
+      ],
+      "plan": null
+    },
+    {
+      "id": "E3",
+      "milestone": "E",
+      "module": "tools",
+      "title": "Выгрузка api/v1",
+      "dependsOn": [
+        "E2",
+        "D3",
+        "B4",
+        "F1"
+      ],
+      "plan": null
+    },
+    {
+      "id": "F1",
+      "milestone": "F",
+      "module": "website",
+      "title": "Контракт снимка и интерактивный прототип",
+      "dependsOn": [
+        "A2",
+        "A3"
+      ],
+      "plan": null
+    },
+    {
+      "id": "F2",
+      "milestone": "F",
+      "module": "website",
+      "title": "Часы и лента из снимка",
+      "dependsOn": [
+        "E3"
+      ],
+      "plan": null
+    },
+    {
+      "id": "F3",
+      "milestone": "F",
+      "module": "website",
+      "title": "Профили, поиск, прогнозы и исправления",
+      "dependsOn": [
+        "F2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "G1",
+      "milestone": "G",
+      "module": "tools",
+      "title": "Проверка вкладов из форков",
+      "dependsOn": [
+        "B2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "G2",
+      "milestone": "G",
+      "module": "tools",
+      "title": "Редактор GitHub",
+      "dependsOn": [
+        "G1",
+        "D2",
+        "B3"
+      ],
+      "plan": null
+    },
+    {
+      "id": "G3",
+      "milestone": "G",
+      "module": "tools",
+      "title": "Политика автоматического принятия",
+      "dependsOn": [
+        "G2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "H1",
+      "milestone": "H",
+      "module": "website",
+      "title": "Сборка и атомарная публикация",
+      "dependsOn": [
+        "F3"
+      ],
+      "plan": null
+    },
+    {
+      "id": "H2",
+      "milestone": "H",
+      "module": "tools",
+      "title": "Обновление после принятия и откат",
+      "dependsOn": [
+        "H1",
+        "G3"
+      ],
+      "plan": null
+    },
+    {
+      "id": "I1",
+      "milestone": "I",
+      "module": "tools",
+      "title": "Пилот и калибровка",
+      "dependsOn": [
+        "C2",
+        "H2"
+      ],
+      "plan": null
+    }
+  ]
+}

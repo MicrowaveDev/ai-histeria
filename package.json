@@ -1,0 +1,22 @@
+{
+  "name": "ai-histeria",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "npm run roadmap:validate && node --test planning/roadmap.test.js",
+    "roadmap:validate": "app-master roadmap validate",
+    "roadmap:status": "app-master roadmap status",
+    "roadmap:next": "app-master roadmap next",
+    "roadmap:parallel": "app-master roadmap parallel",
+    "plan:new": "app-master plan new",
+    "plan:ready": "app-master plan ready",
+    "plan:done": "app-master plan done",
+    "requirements:search": "app-master requirements search"
+  },
+  "devDependencies": {
+    "@microwavedev/app-master": "https://codeload.github.com/MicrowaveDev/app-master/tar.gz/156b96fd1816efac1097c8b6640b65e0b3ac1bbf"
+  }
+}
