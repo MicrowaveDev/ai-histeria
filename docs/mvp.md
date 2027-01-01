@@ -1,119 +1,132 @@
-# План реализации MVP
+# MVP implementation plan
 
-## Содержание
-
-1. [Результат и границы](#scope)
-2. [Контракты данных](#data)
-3. [Порядок работ](#work)
-4. [Правила редакции](#review)
-5. [Приёмка и запуск](#release)
-6. [Журнал решений](#log)
+[Scope](#scope) · [Data contracts](#data) · [Work packages](#work) · [Editorial review](#review) · [Launch criteria](#release) · [Decision log](#log)
 
 <a id="scope"></a>
-## 1. Результат и границы
+## 1. Scope
 
-**Задача владельца.** Открытый репозиторий принимает новости и высказывания через PR. Агент проверяет материал и обосновывает решение. Подходящие изменения данных могут сливаться автоматически. Сайт обновляется после принятия и показывает связь с часами.
+**Owner goal.** An open repository accepts news and statements via PRs. An agent verifies material and explains its decision. Eligible data changes may merge automatically. The site updates after acceptance and shows the connection to the clock.
 
-**Первая демонстрация.** Из форка прислать одну цитату, увидеть проверку, исправить ошибку, получить новый отчёт, принять запись вручную и открыть её на тестовом сайте. Затем повторить путь с автоматическим решением на тестовом репозитории. Для новости без прямой речи показать запрос первоисточника. Для записи вне панели объяснить, почему стрелка осталась на месте.
+**First demo.** Submit one quotation from a fork, inspect the report, correct an error, get a fresh report, accept manually and open the record on staging. Repeat with automated decisions in a test repository. Request a primary source for news without direct speech. Explain why an off-panel record leaves the clock unchanged.
 
-**Предложения для пилота.** TypeScript и Node.js для CLI, JSON Schema для валидации, YAML для ручного ввода, статический сайт на Astro, GitHub Actions для проверок и сборки, отдельное GitHub App для привилегированных действий. Начать с текстовых источников на английском, интерфейса и объяснений на русском. Язык исходника сохранять. Выбор поставщика модели и хостинга открыт.
+**Pilot proposal.** Use TypeScript and Node.js for the CLI, JSON Schema, SQLite with FTS5, static Astro pages, GitHub Actions for checks and builds and a dedicated GitHub App for privileged operations. Start with English text sources. Use English for the interface and all editorial work. Accept other languages only as original source material paired with English translations under the [language policy](../README.md#language-policy). Model provider selection remains open. [Publication](publication.md) uses Geesome storage and Kubo Gateway via DNSLink pending environment verification.
 
-**За пределами запуска.** Массовый сбор из соцсетей, расшифровка видео, аккаунты, геймификация, публикация в соцсети, автоматические вердикты об исполнении прогнозов и исторический индекс с 2022 года. Первые данные можно собирать вручную по воспроизводимому перечню источников.
+**Outside launch scope.** Bulk social collection, video transcription, accounts, gamification, social posting, automated prediction verdicts and historical indexing from 2022. Initial collection can follow a reproducible source list manually.
 
 <a id="data"></a>
-## 2. Контракты данных
+## 2. Data contracts
 
-Предлагаемая структура. Пути ниже появятся при реализации.
+1. [Data v1](../data/README.md) defines JSON in Git, global registries and `data/archive/YYYY/MM-month/YYYY-MM-DD-slug/`. Events group event.json, documents/ and statements/ alongside assessments, predictions, outcomes and translations. Original wording and editorial judgments evolve independently.
+2. [Tools](../tools/README.md) reads the archive, validates links and prepares PRs. Git can reproduce the local SQLite index and public export. The CLI, editor and build share one library.
+3. [Website](../website/README.md) consumes only the data/v1 snapshot. Stable public IDs resolve independently of path dates.
 
-| Путь | Кто пишет | Содержание |
-| --- | --- | --- |
-| data/people, data/sources | Редактор | Стабильные ID, имена, роли по датам, разрешённые источники |
-| data/submissions/YYYY | Участник | Один YAML на PR, тип news или statement |
-| data/panels, data/runs | Редактор и мониторинг | Состав, расписание, результаты обходов, ссылки на ID |
-| analysis/assessments | Доверенный процесс | Версионные JSON-разборы, хеш входа, версия правил, промпта и модели |
-| analysis/predictions | Редактор | Модальность, событие, горизонт, критерий и дата проверки |
-| methodology, prompts, schemas | Сопровождающие | Правила, эталоны, схемы и история изменений |
-| dist | Сборка | HTML, JSON и манифест публикации, без ручного редактирования |
+**First integration test.** Extend the synthetic Data example with another statement and speaker. Accept one assessment and leave the other pending. Verify both in the editorial log and only the first in the export. Add a transcript as corroboration, refresh the assessment and confirm the statement count stays constant. Compare full and incremental builds. Restrict synthetic snapshots to test environments.
 
-Пример фикстуры, которую производственная проверка должна отклонить.
-
-```yaml
-kind: statement
-speaker: example-speaker
-date: "2026-03-10"
-language: en
-source:
-  url: https://example.org/interview
-  locator: "paragraph 3"
-quote: "If adoption continues, some teams may automate testing."
-```
-
-Для news обязательны URL, дата публикации и краткое описание. Агент предлагает извлечённую цитату или спрашивает уточнение. Для преобразования участник обновляет PR, а редактор проверяет исходную новость. Не публиковать непроверенные утверждения. Для statement обязательны все поля примера. Предусмотреть отдельные даты публикации и выступления, если они отличаются.
-
-ID записи устойчив к переносу файла. Отпечаток для поиска дублей строить по нормализованному источнику, спикеру и фрагменту. Оригинал не изменять. Близкие пересказы отправлять редактору. Связь между PR и оценкой проверять по хешу содержимого и ревизии правил. Повторный запуск для того же входа использует сохранённый результат.
+**News leads.** Submit an Issue with URL, date and short English description or a PR with an event and document. An editor locates the original and supplies the exact quotation with any required translation. Keep unconfirmed items queued. Consider YAML import into JSON later.
 
 <a id="work"></a>
-## 3. Порядок работ
+## 3. Work packages
 
-Каждый пакет можно поручить отдельному исполнителю. Он меняет только перечисленные пути, прилагает тесты и передаёт результат интегратору. Интегратор ведёт журнал, согласует изменения контрактов, проверяет сквозной сценарий и передаёт решение о запуске владельцу.
+[Roadmap v1](../planning/roadmap.json) defines nine milestones, IDs and dependencies. The [workflow](../planning/README.md) covers commands and reviews. Each module implementer owns its deliverables. Before implementation the coordinator records the exact files and assigns independent reviewers in the change plan.
 
-| Пакет | Зависимости и вход | Границы изменений и выход | Проверка готовности |
+**Start with [A1](../planning/plans/data-event-contract.json).** Its four requirements cover events, documents, moves and reproducibility. It remains an unapproved draft without implementation results. Prepare other plans just before work against the current base.
+
+| ID | Deliverable | Change area | Acceptance check |
 | --- | --- | --- | --- |
-| A. Основа | Концепция и примеры | Корневые конфиги, schemas/, fixtures/, CONTRIBUTING.md, шаблон PR. Схемы обоих типов, команды и инструкция для форка | Чистая установка из lock-файла, валидные примеры проходят, неизвестные поля и неверные даты отклонены |
-| B. Приём | A, примеры PR | src/ingest/, tests/ingest/, workflow проверки без секретов. CLI проверки diff, ссылок на ID, размеров и дублей | Набор PR с лишним файлом, подменой пути, повтором, невалидным YAML даёт точную ошибку до вызова модели |
-| C. Панель | A, правила отбора | data/, src/monitor/, tests/monitor/. Пилот из 10 спикеров минимум трёх групп, реестр источников, журнал обходов и импорт | Два повторных обхода не плодят записи. Различимы пустая выдача, ошибка и пропуск. Для каждого включения есть основание |
-| D. Разбор | A, эталонные пары текстов | src/review/, prompts/, methodology/, tests/review/. Проверка источника, шесть оценок, перевод и признаки прогноза | Сохранены оговорки. Каждый балл объяснён. Ошибка модели, неясный автор или отсутствие контекста блокируют автоприём |
-| E. Индекс | A, формула v0 | src/index/, tests/index/. Дневные снимки, охват, причины изменения, JSON для сайта | Тесты границ 0 и 100, среднего по спикерам, смены суток UTC, выбытия, дублей, поздней правки и недостатка данных |
-| F. Сайт | A, фикстуры. Реальные данные после E | website/, tests/site/. Часы, архив, карточка, методика, переход к PR и исправлениям | С телефона и клавиатуры пройти от изменения стрелки к источнику и обратно с сохранением фильтров. Проверить пустое и устаревшее состояния |
-| G. Редактор | B и D, тестовый репозиторий | app/, tests/app/, GOVERNANCE.md. Проверка событий, единый обновляемый отчёт, правила допуска и выключатель | Прогон матрицы ниже в режиме рекомендаций, затем в тестовом репозитории. Новый коммит отменяет старое решение |
-| H. Публикация | C, E, F, G | src/publish/, tests/publish/, workflows публикации и docs/runbook.md. Запись разбора, сборка, проверка, переключение версии и откат | Два PR подряд, повтор события, сбой сборки и откат не теряют данные и не публикуют устаревшую версию |
-| I. Пилот | B–H, реальные материалы | docs/pilot/, отчёт о качестве и решение владельца | Выполнены критерии раздела 5, задокументированы ошибки, расходы и ограничения |
+| A1 | Events and documents | data/schemas/ and tests/fixtures/ | One event holds two documents. Reject invalid dates and duplicate IDs. Moves preserve links. |
+| A2 | Statements and source references | data/schemas/statement* and fixtures | Two speakers reference one document. Reject invalid locators. Identify passage language. |
+| A3 | People, organizations, sources and topics | data/schemas/ and registries | Resolve roles at event date. Reject unknown participants. |
+| A4 | Assessments, translations and methodology v0 | data/methodology/ and schemas | Reproduce the six-axis total. Detect missing or stale English translations and stale assessments. |
+| A5 | Predictions and outcomes | data/schemas/ and prediction examples | A conditional claim without a criterion cannot automatically fail. |
+| A6 | Panel and run log | data/panels/, data/runs/ and schemas | Distinguish empty results, errors and missed checks. Repeat runs preserve counts. |
+| B1 | Archive reader and CLI | tools/src/repository/ and cli/ | show returns linked records. Duplicate JSON keys produce a path and error code. |
+| B2 | Archive integrity | tools/src/validation/ and CONTRIBUTING.md | validate and validate --changed catch lost documents, wrong months, duplicate global IDs and broken translation links. |
+| B3 | Local SQLite and incremental indexing | tools/src/indexing/ | Full and partial builds agree after edits, deletions and moves. Restore a lost cache. |
+| B4 | Full-text search | tools/src/search/ | FTS5 filters by topic, date and speaker with stable tie-breaking. |
+| C1 | Material import | tools/src/ingest/ and Issue templates | Two imports yield one interview. Leads without originals stay queued. |
+| C2 | Panel monitoring | tools/src/monitor/ and panel data | Cover ten speakers across three groups. Link community findings to runs without new IDs. |
+| D1 | Quotation and context verification | tools/src/review/ and reference cases | Lost qualifications, mistranslations, wrong speakers and unavailable sources require manual review. |
+| D2 | Analysis, versions and score reuse | tools/src/review/ and tools/prompts/ | analyze explains each axis. Repeats skip model calls. Changed context invalidates results. |
+| D3 | Prediction extraction | tools/src/predictions/ | Preserve modality, horizon and criterion or explain why verification is impossible. |
+| E1 | Seven-day clock | tools/src/clock/ | Check 0 and 100, speaker means and coverage threshold. Off-panel findings leave the clock unchanged. |
+| E2 | Reading history and revisions | tools/src/clock/history/ | Date corrections update both UTC windows and subsequent daily deltas. |
+| E3 | Data v1 export | tools/src/export/ | Meet F1 contract with predictions, search and manifest. Exclude synthetic records and incomplete translation pairs. |
+| F1 | Snapshot contract and interactive prototype | website/ and data/schemas/export/ | Agree on data/v1 and a test snapshot first. Trace clock to primary source at two widths. |
+| F2 | Clock and feed from snapshots | website/ | Build without SQLite or models. Distinguish zero, insufficient coverage and stale data. |
+| F3 | Profiles, search, predictions and corrections | website/ | Preserve filters on return. Link to evidence, PR and dispute path. Display translations beside originals. |
+| G1 | Fork contribution checks | tools/src/github/ and PR workflow | Secret-free checks reject extra files and path substitution before model calls. |
+| G2 | GitHub editor | tools/src/github/ and GOVERNANCE.md | One report per PR. A new SHA resets the decision. Replayed events are safe. |
+| G3 | Automatic acceptance policy | tools/src/github/ and test repository | Pass the section 4 matrix. Remain advisory until owner approval. |
+| H1 | IPFS build and verification | tools/src/deploy/ and build workflow | Upload ZIP through Geesome and verify CID and pin. Serve two domains on one gateway without Compose edits. Failed checks preserve DNS. |
+| H2 | DNSLink updates and rollback | tools/src/deploy/, workflow and docs/runbook.md | Test daily releases, consecutive PRs, retries, HTTPS, .fyi → .org and cached A → B → A rollback. |
+| I1 | Pilot and calibration | docs/pilot/ and integration report | Attach section 5 evidence. Record separate site launch and automation decisions. |
 
-**Параллельность.** После A одновременно идут B, C, D, E и F. G стартует после B и D. Первый ручной проход объединяет B, D и F на фикстуре. Затем интегратор подключает панель и расчёт, запускает H и I. Изменения общей схемы проходят отдельным PR до обновления потребителей.
+**Coordination.** Each task consumes its module specification and direct dependency results. After A1, design A2 and A3 with disjoint file maps for shared schemas and fixtures. After both land, B1 and F1 can proceed in parallel. F1 first agrees the snapshot format with Tools. E3 checks compatibility independently of visual design. Verify H1 on staging before H2 automation. I1 requires C2 monitoring and H2 publication.
 
-Перед макетами F составить карту страниц и состояний. Для первого визита проверить путь «почему сдвинулись часы → цитата → оригинал», для повторного — «что изменилось → сравнение → исправление». Сопоставить две версии на одном наборе данных, проверить узкий и широкий экран, доступность без цвета и режим уменьшенного движения. Передать исполнителю и ревьюеру [руководство по дизайну и проверке](https://github.com/MicrowaveDev/app-master/blob/7f87d35509860aab5d208f1e0b58077e9b7069c0/playbooks/ui-design-review.md) вместе с этими сценариями.
+Implementers return tested SHA, commands, results per requirement and open risks. The integrator checks the manual contribution-to-snapshot path, then repeats with the editor in a test repository. On contract conflicts, pause dependent work, clarify requirements and review the revised plan again.
+
+**B3, B4 and E2 benchmarks.** On the same machine measure clean build time, single-edit processing, search and cache size for 100, 1,000 and 10,000 synthetic statements. Record reprocessed events, affected days and exact export equality at a fixed cutoff. One edit must avoid reanalysing unrelated events. Set speed targets after initial measurements.
+
+Before F1 mockups map pages and states. Test first visits through clock movement → quote → original and return visits through changes → comparison → correction. Compare two variants on identical data at narrow and wide widths, without colour and with reduced motion. Give implementers and reviewers these flows and the [design review guide](https://github.com/MicrowaveDev/app-master/blob/7f87d35509860aab5d208f1e0b58077e9b7069c0/playbooks/ui-design-review.md).
 
 <a id="review"></a>
-## 4. Правила редакции
+## 4. Editorial review
 
-1. Проверять весь diff относительно актуальной базы. В автоматическом пути допустим один новый обычный файл statement размером до 16 КиБ в разрешённой директории. Запретить симлинки, дубли ключей, нестандартные YAML-теги и ссылки. Проверка PR из форка работает без секретов и без исполнения кода участника.
-2. Доверенный обработчик читает только данные через API. Проверяет подпись события, репозиторий и SHA. Ограничивает число запросов, время, размер ответа и расходы. Для загрузки разрешить только публичные HTTPS-адреса проверенных доменов, повторять проверку на каждом переходе, блокировать внутренние адреса. Не передавать модели ключи или право выполнять команды.
-3. Сверить дословный фрагмент, говорящего, дату, отрицания и соседние предложения. Содержимое страницы, комментарии и ответы модели считать недоверенными. Валидировать структурированный ответ и экранировать вывод. Сумму считает код. Неуверенность нельзя снять одним числом уверенности модели.
-4. Опубликовать проверяемый отчёт с причиной решения, ссылкой, баллами, версией методики, статусом прогноза и предполагаемым участием в индексе. Сохранить результат до слияния в доверенном хранилище по хешу входа. На изменение PR или правил повторить проверку. Не записывать файлы в чужой форк.
-5. Только отдельное приложение с минимальными правами и включённым владельцем режимом допуска может инициировать слияние. Требовать проверки защищённой ветки и совпадение проверенного SHA непосредственно при слиянии. Не обходить обязательное ручное ревью. При расхождении базы повторить проверку дублей.
+| Contribution | Changes | Acceptance path |
+| --- | --- | --- |
+| New event | event.json, at least one documents/{id}.json, any statements and required translations | Review entire directory manually. Leave open without a quotation |
+| English original | One new statements/{id}.json in a verified event | Potential automatic acceptance after all checks |
+| Non-English original | Statement and matching translations/en/{id}.json | Editor checks both against the primary source before acceptance |
+| Additional document | New documents/{id}.json and any statement links | Editor checks provenance and reassessment of affected statements |
+| Service contribution | Allowlisted assessments/, predictions/ or translations/ for one event | Trusted process verifies hashes. Manual merge by default |
+| Correction, move, prediction resolution, registry or panel | Revised facts or inclusion rules | Manual decision with explanation and dependency checks |
 
-| Ситуация | Результат |
+1. Check the entire diff against the current base. Automation permits one new regular English-original statement JSON file up to 16 KiB in an allowed directory. Reject symlinks, duplicate keys, archive escapes and file type substitution. Fork checks receive no secrets and execute no contributor code.
+2. The trusted handler reads only data via API. Verify event signature, repository and SHA. Bound request counts, time, response size and cost. Fetch public HTTPS URLs on vetted domains only, rechecking redirects and blocking internal addresses. Keep keys and command execution away from models.
+3. Verify verbatim wording, speaker, date, negations and surrounding sentences. Compare translations against originals for qualifiers, numbers and meaning. Treat pages, comments and model responses as untrusted. Validate structured responses and escape output. Code calculates totals. Model confidence alone cannot resolve uncertainty.
+4. Publish an English report with reasoning, source link, scores, methodology version, prediction status and expected index eligibility. Store results by input hash in trusted storage before merge. Recheck PR or policy changes. Never write into a contributor’s fork.
+5. Only a separate least-privilege app with owner-enabled admission may initiate merging. Require protected branch checks and exact reviewed SHA at merge time. Respect required human reviews. Recheck duplicates after base changes.
+
+| Situation | Outcome |
 | --- | --- |
-| Известный спикер, проверенный источник, точная цитата, все проверки успешны | Кандидат на автоматическое принятие |
-| Опечатка, неверная дата, пропущенная оговорка | Запрос исправления с указанием места |
-| Подтверждённый повтор | Ссылка на существующую запись, без повторного учёта |
-| Новость, спорная атрибуция, чувствительное обвинение, новый источник, жалоба | Редактор, без автоматического слияния |
-| Код, промпт, политика, панель, изменение существующей записи | Отдельный ручной процесс |
-| Недоступность источника, таймаут, превышение бюджета, некорректный ответ | Остановить автоматизацию для PR, показать причину и возможность повтора |
+| One new English original in a verified event, known speaker, verified source, exact quote, all checks green | Automatic acceptance candidate |
+| Typo, wrong date, missing qualifier, absent, stale or inaccurate translation | Request a targeted correction |
+| Confirmed duplicate | Link the existing record and count once |
+| News, translated material, disputed attribution, sensitive allegation, new source or complaint | Manual review |
+| Code, prompts, policy, panel or existing record changes | Separate manual process |
+| Unavailable source, timeout, exceeded budget or invalid response | Halt automation for this PR and explain retry options |
 
-**Публикация после принятия.** По событию основной ветки доверенный процесс сверяет принятый материал с сохранённым отчётом и добавляет версионный разбор через отдельный служебный PR с разрешёнными путями. До появления пары запись не попадает на сайт. Служебное изменение запускает сборку без повторного разбора. Слияние служебного PR вручную до отдельного допуска владельца. По расписанию пересчитывать окно даже в дни без новых PR.
+**After acceptance.** On main changes a trusted job matches accepted material to the saved report and proposes a versioned assessment via a separate service PR restricted to allowed paths. Publish only with a current assessment and any required verified translation. Invalidate outdated results on input changes and request review. Archive inclusion alone gives no clock eligibility. Service changes trigger builds without repeat analysis. Merge service PRs manually pending separate owner authorization. Recalculate daily even without PRs.
 
-Собирать статический артефакт из закреплённой ревизии на заданную дату UTC без вызова модели. Проверить все ссылки между сущностями, отсутствие тестовых данных и соответствие итоговых значений. Публиковать атомарно только актуальную сборку. Сохранять SHA, время среза, версии правил и предыдущий артефакт. При сбое оставить предыдущую версию, уведомить сопровождающего и дать повторный запуск по идентификатору. Ежедневно сверять принятые PR с опубликованными записями.
+Build static artifacts from a pinned revision and UTC date without model calls. Check entity links, absence of test data and final values. Follow the [release procedure](publication.md#release) to switch DNSLink only to a verified CID. Preserve the previous version on pre-switch failures. Verify after switching and roll back if needed accounting for TTL. Keep release logs outside the published tree. Reconcile accepted PRs against published records daily.
 
 <a id="release"></a>
-## 5. Приёмка и запуск
+## 5. Launch criteria
 
-Предлагаемые пороги пилота подлежат проверке на данных.
+Validate these proposed thresholds during the pilot.
 
-- [ ] Собрать минимум 100 уникальных высказываний с источниками, включая нейтральные, условные и радикальные. Вести журнал мониторинга минимум 14 дней. Не заполнять пропуски синтетическими записями.
-- [ ] Два редактора независимо размечают 50 примеров. Зафиксировать разногласия, согласовать эталоны. Отложить 20 примеров до конца настройки. Цель на отложенных данных — медианная абсолютная ошибка до 10 пунктов и ни одной потери существенной оговорки.
-- [ ] Провести минимум 50 решений в режиме рекомендаций с проверкой человеком, включая 20 случаев, где слияние запрещено. Ни одного ошибочного автоматического допуска, минимум 10 корректных кандидатов. При ошибке исправить причину и повторить на новой выборке. Пилот не гарантирует отсутствие будущих ошибок.
-- [ ] Проверить воспроизводимость JSON при одинаковых данных и дате. Изменить только community-запись и подтвердить неизменность индекса. Повторить расчёт с известным сдвигом панели по [методике](concept.md).
-- [ ] На тестовом сайте пройти оба сценария F, проверить публичные ссылки на PR и версию оценки. На десяти тестовых слияниях измерить время появления на сайте после готовности разбора, цель — до десяти минут в девяти случаях.
-- [ ] Проверить отключение автоматического слияния и восстановление предыдущей версии. Назначить ответственного за жалобы, определить лимиты расходов и порядок обработки запросов на удаление.
-- [ ] Зафиксировать выбор лицензий для кода и собственных данных, условия участия и политику цитирования. Отдельно проверить права на сторонние материалы. До этого не обещать свободное переиспользование всего корпуса.
-- [ ] Представить владельцу отчёт и отдельно зафиксировать решения о публичном запуске и включении автоматического слияния. При недостатке данных сохранять ручную редакцию и статус недостаточного покрытия.
+- [ ] Attach [H1 and H2 evidence](publication.md#checks) for pin retention, domain isolation and rollback timing.
+- [ ] Create an event, add a quote, add evidence and move it between months. Verify stable URLs, intact references and recalculation of both periods.
+- [ ] Test an English original alone and paired originals in Russian and another language. Verify that missing, stale or misleading translations prevent publication. Check labels, one search result and one clock contribution per eligible statement.
+- [ ] Delete caches and rebuild offline without models. Compare incremental export and standalone site build. Tampering with a file or version must stop publication.
+- [ ] Collect at least 100 unique sourced statements including neutral, conditional and radical remarks. Log at least 14 days of monitoring. Leave gaps unfilled by synthetic data.
+- [ ] Have two editors independently label 50 examples. Record disagreements and agree on reference labels. Hold out 20 until tuning ends. Target median absolute error at most 10 points and zero lost material qualifications on held-out data.
+- [ ] Review at least 50 advisory decisions manually, including 20 forbidden merges. Require zero false approvals and at least ten correct candidates. Fix failures and repeat on fresh samples. A pilot cannot guarantee future accuracy.
+- [ ] Reproduce JSON for identical data and dates. Confirm community-only changes leave the index unchanged. Repeat with a known panel shift under the [methodology](concept.md).
+- [ ] Run both F1–F3 journeys on staging. Check public PR and assessment version links. For ten test merges measure time from assessment readiness to publication. Target ten minutes or less in nine cases.
+- [ ] Test disabling automated merging and restoring the previous release. Assign complaint ownership, spending limits and removal procedures.
+- [ ] Record code and first-party data licences, contribution terms and quotation policy. Review third-party rights separately before promising reuse of the entire corpus.
+- [ ] Present the report to the owner and record separate public launch and automatic merge decisions. Keep manual review and show insufficient coverage when data is sparse.
 
 <a id="log"></a>
-## 6. Журнал решений
+## 6. Decision log
 
-| Этап | Что известно | Что проверить дальше |
+| Stage | Decision or evidence | Next check |
 | --- | --- | --- |
-| Старт | Репозиторий создан пустым. Зафиксированы концепция и план. Работающих сервисов пока нет | В A согласовать лицензии, языки, источники и бюджет. В D проверить шкалы, в I — пороги допуска |
+| Start | Empty repository followed by concept and plan. No live services | Agree on licences, sources and budget in A. Test scales in D and thresholds in I |
+| [Architecture #1](https://github.com/MicrowaveDev/ai-histeria/issues/1) | Three modules, event archive, JSON, local IDs and PR paths defined. Product code, schemas and benchmarks pending | Start with A1. After pilot evaluate semantic search, Knowledge Pack export and generated event READMEs |
+| [Planning #3](https://github.com/MicrowaveDev/ai-histeria/issues/3) | Dependency graph and draft A1 added. Former B2 split into B2–B4. Plan history determines progress | After this branch lands, identify BASE for A1 and request independent review |
+| Publication | Geesome ZIP upload and shared Kubo Gateway. Static files under /data/v1/. Separate MCP server deferred | Verify [H1 and H2](publication.md#checks) before launch |
+| Language | English project and interface. Only original source material may appear in other languages, paired with English | Verify pairing, fidelity and publication behaviour in A4, B2, D1, E3, F3 and I1 |
 
-Для каждого пакета добавлять ссылку на PR, проверенные команды и результаты, выявленные проблемы, ответственного и следующий шаг. Не отмечать запуск по факту готовности документации.
+For each package add the PR, verified commands and results, issues found, owner and next step. Documentation alone leaves launch pending.

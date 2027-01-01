@@ -1,0 +1,165 @@
+{
+  "title": "A1. Archive events and documents v1",
+  "source": "https://github.com/MicrowaveDev/ai-histeria/issues/3 — docs/mvp.md A1 and data/README.md",
+  "scope": "Event and document schemas, synthetic examples and offline checks. Registries, CLI, crawling, analysis and publication remain outside A1.",
+  "stages": [
+    {
+      "kind": "requirements",
+      "owner": "coordinator",
+      "orchestration": "Compare the request with Data v1. Request independent review of requirements and exact file map including this plan against current BASE. Stop on discrepancies.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "An event has a stable ID, version 1, language, date and date basis.",
+          "check": "The interview fixture accepts spoken and publication. Reject an invalid calendar date, wrong version or extra field.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R2"
+          ],
+          "text": "An event holds several local documents with individual dates and links.",
+          "check": "Accept an original and secondary transcript with distinct IDs. Reject duplicates within one event and allow reuse in another.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R3"
+          ],
+          "text": "Date corrections move the year and month directory while preserving the event key.",
+          "check": "A December to January move preserves eventId and documentId. Reject the wrong month regardless of ID prefix.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R4"
+          ],
+          "text": "Checks run offline on synthetic material excluded from publication.",
+          "check": "After npm ci one documented test command runs positive and negative examples without APIs or an archive of real people.",
+          "done": false
+        }
+      ]
+    },
+    {
+      "kind": "implementation",
+      "owner": "data",
+      "orchestration": "After a separate PLAN commit, create schemas in data/schemas/ and fixtures in tests/fixtures/. Coordinate npm configuration with the integrator. Examples can proceed in parallel after schemas. Hand off paths and checks.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Define event v1 JSON Schema.",
+          "check": "Specify required fields, allowed values and rejection of unknown keys.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R2"
+          ],
+          "text": "Define document v1 and check local uniqueness across the set.",
+          "check": "The directory links two documents. Set validation catches duplicate IDs beyond single-file schema checks.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R3"
+          ],
+          "text": "Test fixture paths against dates and directory names against IDs.",
+          "check": "Moves use the event date and references use the stable ID.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R4"
+          ],
+          "text": "Add a test command and clean installation instructions.",
+          "check": "Tests read only local synthetic data and detect an invalid fixture.",
+          "done": false
+        }
+      ]
+    },
+    {
+      "kind": "verification",
+      "owner": "coordinator",
+      "orchestration": "Run npm ci and A1 tests in a clean checkout of the verified revision. Attach commands, exit codes and observations per requirement. Repeat after fixes.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Check the event schema.",
+          "check": "The interview fixture accepts spoken and publication. Reject an invalid calendar date, wrong version or extra field.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R2"
+          ],
+          "text": "Check uniqueness boundaries.",
+          "check": "Accept an original and secondary transcript with distinct IDs. Reject duplicates within one event and allow reuse in another.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R3"
+          ],
+          "text": "Check a year change.",
+          "check": "A December to January move preserves eventId and documentId. Reject the wrong month regardless of ID prefix.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R4"
+          ],
+          "text": "Check isolated execution.",
+          "check": "After npm ci one documented test command runs positive and negative examples without APIs or an archive of real people.",
+          "done": false
+        }
+      ]
+    },
+    {
+      "kind": "review",
+      "owner": "subagent",
+      "orchestration": "Independently check the original request, map, prior requirements and BASE → PLAN → IMPL diff. Return counterexamples and evidence per requirement. Repeat after changes.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Check an invalid date.",
+          "check": "Reject February 31 even with correct string formatting.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R2"
+          ],
+          "text": "Compare uniqueness across events.",
+          "check": "Reject duplicates within an event and allow reuse across events.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R3"
+          ],
+          "text": "Check the year boundary.",
+          "check": "Document publication dates leave the event directory unchanged when the spoken date is known.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R4"
+          ],
+          "text": "Check reproducibility and isolation.",
+          "check": "Tests pass without tokens or real interviews.",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "preReview": null,
+  "postReview": null
+}

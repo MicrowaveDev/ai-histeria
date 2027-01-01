@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "project": "ai-histeria",
+  "milestones": [
+    {
+      "id": "A",
+      "title": "Archive contracts"
+    },
+    {
+      "id": "B",
+      "title": "Reading, validation and search"
+    },
+    {
+      "id": "C",
+      "title": "Collection"
+    },
+    {
+      "id": "D",
+      "title": "Editorial analysis"
+    },
+    {
+      "id": "E",
+      "title": "Clock and export"
+    },
+    {
+      "id": "F",
+      "title": "Website"
+    },
+    {
+      "id": "G",
+      "title": "Contributions"
+    },
+    {
+      "id": "H",
+      "title": "Publication"
+    },
+    {
+      "id": "I",
+      "title": "Pilot"
+    }
+  ],
+  "items": [
+    {
+      "id": "A1",
+      "milestone": "A",
+      "module": "data",
+      "title": "Events and documents",
+      "dependsOn": [],
+      "plan": "plans/data-event-contract.json"
+    },
+    {
+      "id": "A2",
+      "milestone": "A",
+      "module": "data",
+      "title": "Statements and source references",
+      "dependsOn": [
+        "A1"
+      ],
+      "plan": null
+    },
+    {
+      "id": "A3",
+      "milestone": "A",
+      "module": "data",
+      "title": "People, organizations, sources and topics",
+      "dependsOn": [
+        "A1"
+      ],
+      "plan": null
+    },
+    {
+      "id": "A4",
+      "milestone": "A",
+      "module": "data",
+      "title": "Assessments, translations and methodology v0",
+      "dependsOn": [
+        "A2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "A5",
+      "milestone": "A",
+      "module": "data",
+      "title": "Predictions and outcomes",
+      "dependsOn": [
+        "A2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "A6",
+      "milestone": "A",
+      "module": "data",
+      "title": "Panel and run log",
+      "dependsOn": [
+        "A2",
+        "A3"
+      ],
+      "plan": null
+    },
+    {
+      "id": "B1",
+      "milestone": "B",
+      "module": "tools",
+      "title": "Archive reader and CLI",
+      "dependsOn": [
+        "A2",
+        "A3"
+      ],
+      "plan": null
+    },
+    {
+      "id": "B2",
+      "milestone": "B",
+      "module": "tools",
+      "title": "Archive integrity",
+      "dependsOn": [
+        "B1",
+        "A4",
+        "A5",
+        "A6"
+      ],
+      "plan": null
+    },
+    {
+      "id": "B3",
+      "milestone": "B",
+      "module": "tools",
+      "title": "Local SQLite and incremental indexing",
+      "dependsOn": [
+        "B2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "B4",
+      "milestone": "B",
+      "module": "tools",
+      "title": "Full-text search",
+      "dependsOn": [
+        "B3"
+      ],
+      "plan": null
+    },
+    {
+      "id": "C1",
+      "milestone": "C",
+      "module": "tools",
+      "title": "Material import",
+      "dependsOn": [
+        "B2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "C2",
+      "milestone": "C",
+      "module": "tools",
+      "title": "Panel monitoring",
+      "dependsOn": [
+        "C1"
+      ],
+      "plan": null
+    },
+    {
+      "id": "D1",
+      "milestone": "D",
+      "module": "tools",
+      "title": "Quotation and context verification",
+      "dependsOn": [
+        "B2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "D2",
+      "milestone": "D",
+      "module": "tools",
+      "title": "Analysis, versions and score reuse",
+      "dependsOn": [
+        "D1"
+      ],
+      "plan": null
+    },
+    {
+      "id": "D3",
+      "milestone": "D",
+      "module": "tools",
+      "title": "Prediction extraction",
+      "dependsOn": [
+        "D2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "E1",
+      "milestone": "E",
+      "module": "tools",
+      "title": "Seven-day clock",
+      "dependsOn": [
+        "D2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "E2",
+      "milestone": "E",
+      "module": "tools",
+      "title": "Reading history and revisions",
+      "dependsOn": [
+        "E1",
+        "B3"
+      ],
+      "plan": null
+    },
+    {
+      "id": "E3",
+      "milestone": "E",
+      "module": "tools",
+      "title": "Data v1 export",
+      "dependsOn": [
+        "E2",
+        "D3",
+        "B4",
+        "F1"
+      ],
+      "plan": null
+    },
+    {
+      "id": "F1",
+      "milestone": "F",
+      "module": "website",
+      "title": "Snapshot contract and interactive prototype",
+      "dependsOn": [
+        "A2",
+        "A3"
+      ],
+      "plan": null
+    },
+    {
+      "id": "F2",
+      "milestone": "F",
+      "module": "website",
+      "title": "Clock and feed from snapshots",
+      "dependsOn": [
+        "E3"
+      ],
+      "plan": null
+    },
+    {
+      "id": "F3",
+      "milestone": "F",
+      "module": "website",
+      "title": "Profiles, search, predictions and corrections",
+      "dependsOn": [
+        "F2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "G1",
+      "milestone": "G",
+      "module": "tools",
+      "title": "Fork contribution checks",
+      "dependsOn": [
+        "B2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "G2",
+      "milestone": "G",
+      "module": "tools",
+      "title": "GitHub editor",
+      "dependsOn": [
+        "G1",
+        "D2",
+        "B3"
+      ],
+      "plan": null
+    },
+    {
+      "id": "G3",
+      "milestone": "G",
+      "module": "tools",
+      "title": "Automatic acceptance policy",
+      "dependsOn": [
+        "G2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "H1",
+      "milestone": "H",
+      "module": "website",
+      "title": "IPFS build and verification",
+      "dependsOn": [
+        "F3"
+      ],
+      "plan": null
+    },
+    {
+      "id": "H2",
+      "milestone": "H",
+      "module": "tools",
+      "title": "DNSLink updates and rollback",
+      "dependsOn": [
+        "H1",
+        "G3"
+      ],
+      "plan": null
+    },
+    {
+      "id": "I1",
+      "milestone": "I",
+      "module": "tools",
+      "title": "Pilot and calibration",
+      "dependsOn": [
+        "C2",
+        "H2"
+      ],
+      "plan": null
+    }
+  ]
+}
