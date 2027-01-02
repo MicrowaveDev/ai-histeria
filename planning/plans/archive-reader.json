@@ -29,7 +29,7 @@
           ],
           "text": "Archive reader and CLI",
           "check": "Run show in an isolated synthetic archive. Verify linked data, corrected paths and absent lists. Reject missing IDs, duplicate raw keys including escapes, malformed input, symlinks and invalid shapes with path and code.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -44,7 +44,7 @@
           ],
           "text": "Verify the contract on synthetic data.",
           "check": "Run show in an isolated synthetic archive. Verify linked data, corrected paths and absent lists. Reject missing IDs, duplicate raw keys including escapes, malformed input, symlinks and invalid shapes with path and code.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -59,7 +59,7 @@
           ],
           "text": "Review failure cases and scope.",
           "check": "Run show in an isolated synthetic archive. Verify linked data, corrected paths and absent lists. Reject missing IDs, duplicate raw keys including escapes, malformed input, symlinks and invalid shapes with path and code.",
-          "done": false
+          "done": true
         }
       ]
     }
@@ -141,5 +141,12 @@
       "Keep one contract and test the failure reason. Separate local checks from archive-wide validation."
     ]
   },
-  "postReview": null
+  "postReview": {
+    "plan": "e079a20b95e95a11fea080e05f740bbf96d3cd8f",
+    "commit": "eea15eb5c09ea5f4f68694c8dbbec8c30170dae6",
+    "verdict": "approved",
+    "evidence": {
+      "R1": "Independent review approved. npm ci --ignore-scripts and offline npm test exited 0. 22 tests passed. Actual CLI resolved a moved interview with defaults and revisions. Escaped duplicate keys, malformed JSON, invalid bytes, symbolic links and absent IDs yielded specific errors."
+    }
+  }
 }
