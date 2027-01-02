@@ -10,7 +10,7 @@ The owner's follow-up to issue #8 adds a separate opt-in real reading list to th
 | pair/{id} | Review both dated sources, method and limits. Open either publication in a separate tab. | Back retains the selected topic and reading position. A missing ID offers a route to the feed. |
 | sources | Inspect the recurring discovery list and its distinct roles. | Return to the same feed. |
 
-All three directions reuse the same records, evidence components, local navigation, network simulator, original alarm illustration and review bridge. Studio storage is separate per direction. External links require a reader action. The prototype performs no remote requests on entry.
+All four feed directions reuse the same records, evidence components, local navigation, network simulator, original alarm illustration and review bridge. Studio storage is separate per direction. External links require a reader action. The prototype performs no remote requests on entry.
 
 ## Fit with the existing archive
 
@@ -21,6 +21,8 @@ All three directions reuse the same records, evidence components, local navigati
 - **B1–B2** resolve archive IDs and validate the graph. They do not establish independence, methodological equivalence or truth. This review file stays outside data/ and data/v1. Root validation should still find an empty production archive.
 
 ## Minimal proposal
+
+The owner selected [H](../website/README.md#mvp-reader-decision) for the MVP. The ten local pairs remain unscored examples. An event link alone cannot identify the statement a study examines or whether the metrics match. D1 verifies wording and context. Editors still need to assess independence and comparability.
 
 Keep the existing schemas. A curated pair can later point to two verified event/document keys, an optional statement key and its revision, plus an editorial relation, scope and limitation. Keep many checks per claim possible. Revisit the relation when either edition changes. Never infer a contradiction from different cohorts or test conditions. If a separate public relation becomes necessary, agree that projection with Tools before extending E3.
 

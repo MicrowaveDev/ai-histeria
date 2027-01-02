@@ -246,7 +246,7 @@
       "id": "F2",
       "milestone": "F",
       "module": "website",
-      "title": "Clock and feed from snapshots",
+      "title": "Variant H clock and feed from snapshots",
       "dependsOn": [
         "E3"
       ],

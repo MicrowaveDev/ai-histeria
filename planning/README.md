@@ -8,6 +8,8 @@ A–I cover the pilot. J1 is optional and depends on I1. The CLI checks landing 
 
 The [static hosting change plan](plans/changes/static-hosting.json) records the documentation decision separately from product plans. It does not complete H1 or H2.
 
+The [reader decision](plans/changes/reader-h.json) records the owner’s choice of H for F2 after F1 landed. F2 still waits for E3. The original F1 report remains linked to its roadmap item.
+
 ## Check status
 
 From the repository root with Node.js 22 and full Git history, run

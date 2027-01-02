@@ -1,0 +1,150 @@
+{
+  "title": "MVP reader direction H",
+  "source": "https://github.com/MicrowaveDev/aihysteria/issues/10",
+  "scope": "Planning and documentation only. No product task completion or change to the historical F1 report.",
+  "stages": [
+    {
+      "kind": "requirements",
+      "owner": "coordinator",
+      "orchestration": "Check owner request, prior requirements and roadmap at BASE.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Record the owner selection of H for the MVP reader after PR #9. Align F2 title and docs while preserving the original F1 evidence.",
+          "check": "Compare all graph fields except the F2 title, verify landing and blocked status and inspect decision links.",
+          "done": true
+        },
+        {
+          "refs": [
+            "R2"
+          ],
+          "text": "Separate the local demonstration from the empty archive. Explain the missing claim-to-check relation and recommend available work without starting it.",
+          "check": "Check archive counts, roadmap next, relative links, scope and npm test. No UI, Studio, product data or publishing changes.",
+          "done": true
+        }
+      ]
+    },
+    {
+      "kind": "implementation",
+      "owner": "coordinator",
+      "orchestration": "After independent approval record the decision and update F2.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Record the owner selection of H for the MVP reader after PR #9. Align F2 title and docs while preserving the original F1 evidence.",
+          "check": "Compare all graph fields except the F2 title, verify landing and blocked status and inspect decision links.",
+          "done": true
+        },
+        {
+          "refs": [
+            "R2"
+          ],
+          "text": "Separate the local demonstration from the empty archive. Explain the missing claim-to-check relation and recommend available work without starting it.",
+          "check": "Check archive counts, roadmap next, relative links, scope and npm test. No UI, Studio, product data or publishing changes.",
+          "done": true
+        }
+      ]
+    },
+    {
+      "kind": "verification",
+      "owner": "coordinator",
+      "orchestration": "Verify the graph, links, tests and scope.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Record the owner selection of H for the MVP reader after PR #9. Align F2 title and docs while preserving the original F1 evidence.",
+          "check": "Compare all graph fields except the F2 title, verify landing and blocked status and inspect decision links.",
+          "done": true
+        },
+        {
+          "refs": [
+            "R2"
+          ],
+          "text": "Separate the local demonstration from the empty archive. Explain the missing claim-to-check relation and recommend available work without starting it.",
+          "check": "Check archive counts, roadmap next, relative links, scope and npm test. No UI, Studio, product data or publishing changes.",
+          "done": true
+        }
+      ]
+    },
+    {
+      "kind": "review",
+      "owner": "subagent",
+      "orchestration": "Independently compare the diff to issue 10 and check negative cases.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Record the owner selection of H for the MVP reader after PR #9. Align F2 title and docs while preserving the original F1 evidence.",
+          "check": "Compare all graph fields except the F2 title, verify landing and blocked status and inspect decision links.",
+          "done": true
+        },
+        {
+          "refs": [
+            "R2"
+          ],
+          "text": "Separate the local demonstration from the empty archive. Explain the missing claim-to-check relation and recommend available work without starting it.",
+          "check": "Check archive counts, roadmap next, relative links, scope and npm test. No UI, Studio, product data or publishing changes.",
+          "done": true
+        }
+      ]
+    }
+  ],
+  "preReview": {
+    "base": "0b514e9ae9439aa06da005590ae2059c570cfb2f",
+    "verdict": "approved",
+    "files": [
+      {
+        "path": "planning/plans/changes/reader-h.json",
+        "change": "Record plan and review",
+        "check": "plan:done"
+      },
+      {
+        "path": "planning/README.md",
+        "change": "Link decision plan",
+        "check": "Check link"
+      },
+      {
+        "path": "planning/roadmap.json",
+        "change": "Name H in F2",
+        "check": "Compare graph"
+      },
+      {
+        "path": "docs/mvp.md",
+        "change": "Align F2 acceptance, decision and next recommendation",
+        "check": "Verify next and title"
+      },
+      {
+        "path": "website/README.md",
+        "change": "Identify selected direction and date prior review observations by phase",
+        "check": "Check review boundaries"
+      },
+      {
+        "path": "docs/feed-research.md",
+        "change": "Clarify H scope and unresolved comparison links",
+        "check": "Verify against archive"
+      }
+    ],
+    "risks": [
+      "A design choice could be mistaken for production readiness or verification of public claims."
+    ],
+    "recommendations": [
+      "Keep F2 dependent on E3 and separate review examples from publishable evidence."
+    ]
+  },
+  "postReview": {
+    "plan": "534be2e59945125e09f4af9f2780adea66ba4744",
+    "commit": "8f7f1615cd96dc752ab2694c8a3a173582fd5d1c",
+    "verdict": "approved",
+    "evidence": {
+      "R1": "Independent review confirmed all six planned paths and revision db992b56c1c4. Compared 28 roadmap entries with 0b514e9. Only the F2 title changed. F1 remains landed, its plan unchanged and F2 blocked by E3. Relative links and Git whitespace checks passed.",
+      "R2": "Archive validation returned zero events and statements. Roadmap next still lists B3, C1, D1 and G1. Independent analysis recommended D1 and separate editorial comparison review. Node 22 npm ci and npm test passed all 30 checks. Post-review confirmed no UI, approval, production data or publication change."
+    }
+  }
+}
