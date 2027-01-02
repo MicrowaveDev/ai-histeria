@@ -1,6 +1,6 @@
 # Tools · Archive processing
 
-The reader uses native Node.js 22 ESM. From the repository root run `npm ci`, then `npm run --silent hysteria -- show EVENT_ID --json`. The equivalent direct command is `node tools/src/cli/hysteria.js show EVENT_ID`. Both print JSON. The CLI reads data/ under the current working directory. Errors go to stderr with exit status 1. Run `npm test` to exercise the synthetic example. Production data starts empty.
+The reader uses native Node.js 22 ESM. From the repository root run `npm ci`, then `npm run --silent hysteria -- show EVENT_ID --json`. The equivalent direct command is `node tools/src/cli/hysteria.js show EVENT_ID`. Both print JSON. The displayed statements inherit event tags without duplicates. Hashes use the original records. The CLI reads data/ under the current working directory. Errors go to stderr with exit status 1. Run `npm test` to exercise the synthetic example. Production data starts empty.
 
 Run `npm run --silent hysteria -- validate` or `npm run --silent hysteria -- validate --changed`. Both read all current files and validate their references offline. Use `--json` with either command. The first error reports a path, field when available and code. Exit status 0 can include warnings for stale assessments or possible duplicate quotations. See [contribution checks](../CONTRIBUTING.md).
 

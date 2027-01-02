@@ -76,5 +76,9 @@ export function show(archive, id) {
     return { ...person, roles: rolesAt(person, event.date) }
   })
   const linked = Object.fromEntries(Object.keys(sections).map(name => [name, [...group[name].values()]]))
+  // Project inherited topics without changing the original hash inputs.
+  linked.statements = linked.statements.map(statement => ({
+    ...statement, tags: [...new Set([...event.tags, ...(statement.tags ?? [])])]
+  }))
   return { event, participants, ...linked }
 }

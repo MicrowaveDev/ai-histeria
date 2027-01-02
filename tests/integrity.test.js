@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { cpSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fixture, id } from './archive.js'
-import { readArchive } from '../tools/src/repository/archive.js'
+import { readArchive, show } from '../tools/src/repository/archive.js'
 import { validateArchive } from '../tools/src/validation/archive.js'
 import { hash } from '../tools/src/validation/editorial.js'
 
@@ -114,4 +114,17 @@ test('registry and run dependencies survive full and changed checks', t => {
   both(cli, 'unknown-source')
   cpSync(join(root, 'topics/agi.json'), join(root, 'topics/other.json'))
   both(cli, 'duplicate-id')
+})
+
+test('show combines event and statement tags without changing hash inputs', t => {
+  const { root } = fixture(t)
+  const archive = readArchive(root)
+  const group = archive.events[0]
+  group.statements.get('jobs').tags = ['work', 'agi']
+  delete group.statements.get('agi-timeline').tags
+  const before = hash([...group.statements.values()])
+  const { statements } = show(archive, id)
+  assert.deepEqual(statements.find(s => s.id === 'jobs').tags, ['agi', 'work'])
+  assert.deepEqual(statements.find(s => s.id === 'agi-timeline').tags, ['agi'])
+  assert.equal(hash([...group.statements.values()]), before)
 })
