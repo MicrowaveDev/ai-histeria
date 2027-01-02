@@ -1,0 +1,145 @@
+{
+  "title": "B1. Archive reader and CLI",
+  "source": "https://github.com/MicrowaveDev/ai-histeria/issues/6 and docs/mvp.md B1",
+  "scope": "Read local UTF-8 data with duplicate-key diagnostics, strict schemas and safe paths. Resolve show by stable ID with linked records, role dates and optional list defaults. Use Node 22 ESM shared with existing checks.",
+  "stages": [
+    {
+      "kind": "requirements",
+      "owner": "coordinator",
+      "orchestration": "Review the owner request and file map against BASE.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Read local UTF-8 data with duplicate-key diagnostics, strict schemas and safe paths. Resolve show by stable ID with linked records, role dates and optional list defaults. Use Node 22 ESM shared with existing checks.",
+          "check": "Run show in an isolated synthetic archive. Verify linked data, corrected paths and absent lists. Reject missing IDs, duplicate raw keys including escapes, malformed input, symlinks and invalid shapes with path and code.",
+          "done": true
+        }
+      ]
+    },
+    {
+      "kind": "implementation",
+      "owner": "tools",
+      "orchestration": "Start after the isolated approved PLAN commit. Use only mapped files.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Archive reader and CLI",
+          "check": "Run show in an isolated synthetic archive. Verify linked data, corrected paths and absent lists. Reject missing IDs, duplicate raw keys including escapes, malformed input, symlinks and invalid shapes with path and code.",
+          "done": false
+        }
+      ]
+    },
+    {
+      "kind": "verification",
+      "owner": "coordinator",
+      "orchestration": "Run clean installation and offline tests at IMPL.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Verify the contract on synthetic data.",
+          "check": "Run show in an isolated synthetic archive. Verify linked data, corrected paths and absent lists. Reject missing IDs, duplicate raw keys including escapes, malformed input, symlinks and invalid shapes with path and code.",
+          "done": false
+        }
+      ]
+    },
+    {
+      "kind": "review",
+      "owner": "subagent",
+      "orchestration": "Check BASE through IMPL independently and repeat after fixes.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Review failure cases and scope.",
+          "check": "Run show in an isolated synthetic archive. Verify linked data, corrected paths and absent lists. Reject missing IDs, duplicate raw keys including escapes, malformed input, symlinks and invalid shapes with path and code.",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "preReview": {
+    "base": "8877612fc5b5cca7bcfbce9071a271ecdaea92fa",
+    "verdict": "approved",
+    "files": [
+      {
+        "path": "planning/plans/archive-reader.json",
+        "change": "Record scope and review evidence",
+        "check": "plan:ready and plan:done"
+      },
+      {
+        "path": "planning/roadmap.json",
+        "change": "Link the B1 plan",
+        "check": "Validate dependencies and unique plan links"
+      },
+      {
+        "path": "docs/mvp.md",
+        "change": "Record the B1 decision",
+        "check": "Compare with the module contract"
+      },
+      {
+        "path": "tools/src/repository/json.js",
+        "change": "Support archive reader and cli",
+        "check": "npm test for B1"
+      },
+      {
+        "path": "tools/src/repository/archive.js",
+        "change": "Support archive reader and cli",
+        "check": "npm test for B1"
+      },
+      {
+        "path": "tools/src/cli/hysteria.js",
+        "change": "Support archive reader and cli",
+        "check": "npm test for B1"
+      },
+      {
+        "path": "tools/README.md",
+        "change": "Document the contract",
+        "check": "Review examples and links"
+      },
+      {
+        "path": "README.md",
+        "change": "Document the contract",
+        "check": "Review examples and links"
+      },
+      {
+        "path": "AGENTS.md",
+        "change": "Document the contract",
+        "check": "Review examples and links"
+      },
+      {
+        "path": "package.json",
+        "change": "Support archive reader and cli",
+        "check": "npm test for B1"
+      },
+      {
+        "path": "package-lock.json",
+        "change": "Support archive reader and cli",
+        "check": "npm test for B1"
+      },
+      {
+        "path": "tests/archive.js",
+        "change": "Support archive reader and cli",
+        "check": "npm test for B1"
+      },
+      {
+        "path": "tests/reader.test.js",
+        "change": "Exercise positive and negative cases",
+        "check": "npm test for B1"
+      }
+    ],
+    "risks": [
+      "A shape check alone can miss invalid relationships."
+    ],
+    "recommendations": [
+      "Keep one contract and test the failure reason. Separate local checks from archive-wide validation."
+    ]
+  },
+  "postReview": null
+}
