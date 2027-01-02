@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "v0",
+  "formula": "sum",
+  "maxima": {
+    "scope": 25,
+    "magnitude": 20,
+    "urgency": 15,
+    "certainty": 15,
+    "lackOfSupport": 15,
+    "emotionalIntensity": 10
+  }
+}

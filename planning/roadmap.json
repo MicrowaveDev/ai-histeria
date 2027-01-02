@@ -80,7 +80,7 @@
       "dependsOn": [
         "A2"
       ],
-      "plan": null
+      "plan": "plans/editorial-revisions.json"
     },
     {
       "id": "A5",

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "id",
+    "formula",
+    "maxima"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "const": "v0"
+    },
+    "formula": {
+      "const": "sum"
+    },
+    "maxima": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "magnitude",
+        "urgency",
+        "certainty",
+        "lackOfSupport",
+        "emotionalIntensity"
+      ],
+      "properties": {
+        "scope": {
+          "const": 25
+        },
+        "magnitude": {
+          "const": 20
+        },
+        "urgency": {
+          "const": 15
+        },
+        "certainty": {
+          "const": 15
+        },
+        "lackOfSupport": {
+          "const": 15
+        },
+        "emotionalIntensity": {
+          "const": 10
+        }
+      }
+    }
+  }
+}

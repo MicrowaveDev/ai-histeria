@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "statementId",
+    "activeRevisionId",
+    "revisions"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "statementId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "activeRevisionId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "revisions": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "inputHash",
+          "methodologyId",
+          "promptVersion",
+          "modelVersion",
+          "date",
+          "pr",
+          "direction",
+          "scores",
+          "total"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "inputHash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "methodologyId": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "promptVersion": {
+            "$ref": "common.schema.json#/$defs/text"
+          },
+          "modelVersion": {
+            "$ref": "common.schema.json#/$defs/text"
+          },
+          "date": {
+            "$ref": "common.schema.json#/$defs/date"
+          },
+          "pr": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "direction": {
+            "enum": [
+              "euphoria",
+              "fear",
+              "anti-hype",
+              "neutral",
+              "mixed"
+            ]
+          },
+          "scores": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "scope",
+              "magnitude",
+              "urgency",
+              "certainty",
+              "lackOfSupport",
+              "emotionalIntensity"
+            ],
+            "properties": {
+              "scope": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "value",
+                  "reason"
+                ],
+                "properties": {
+                  "value": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "reason": {
+                    "$ref": "common.schema.json#/$defs/text"
+                  }
+                }
+              },
+              "magnitude": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "value",
+                  "reason"
+                ],
+                "properties": {
+                  "value": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "reason": {
+                    "$ref": "common.schema.json#/$defs/text"
+                  }
+                }
+              },
+              "urgency": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "value",
+                  "reason"
+                ],
+                "properties": {
+                  "value": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "reason": {
+                    "$ref": "common.schema.json#/$defs/text"
+                  }
+                }
+              },
+              "certainty": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "value",
+                  "reason"
+                ],
+                "properties": {
+                  "value": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "reason": {
+                    "$ref": "common.schema.json#/$defs/text"
+                  }
+                }
+              },
+              "lackOfSupport": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "value",
+                  "reason"
+                ],
+                "properties": {
+                  "value": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "reason": {
+                    "$ref": "common.schema.json#/$defs/text"
+                  }
+                }
+              },
+              "emotionalIntensity": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "value",
+                  "reason"
+                ],
+                "properties": {
+                  "value": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "reason": {
+                    "$ref": "common.schema.json#/$defs/text"
+                  }
+                }
+              }
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      }
+    }
+  }
+}

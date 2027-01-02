@@ -135,3 +135,9 @@ Store names, dated roles and organization references in `people`. Record publish
 Contributors cannot assign scores or panel membership. Editors can link an accepted contribution to a run. See the [methodology](../docs/concept.md) and [PR rules](../docs/mvp.md#review).
 
 Use one file per registry ID. Each role names an organization and includes its first and optional last calendar day, both inclusive. A source represents a publication or channel. Its publisherId resolves to an organization. List exact HTTPS origins without a trailing slash and the allowed document types. Event and statement tags resolve to topic IDs. See the [synthetic registries](../tests/fixtures/synthetic/).
+
+### Revision checks
+
+Use the [v0 maxima](methodology/v0.json) and [scale endpoints](../docs/concept.md#pilot-methodology-v0). Every axis needs an integer value and a reason. The sum includes zeros. Omit the assessment when unscored. Review missing context manually.
+
+Compute lowercase SHA-256 over UTF-8 compact JSON with recursively sorted object keys (JavaScript default sort) and unchanged array order. A translation hashes the statement alone. The [assessment input](../tools/src/validation/editorial.js) includes the event, statement, documents in reference order, translation when present and methodology, prompt and model versions. Use the same event list defaults as the reader. Changes to other statements leave this hash intact. Compare only the active revision to current inputs. Older revisions retain their original hashes.
