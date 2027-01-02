@@ -37,6 +37,10 @@
     {
       "id": "I",
       "title": "Pilot"
+    },
+    {
+      "id": "J",
+      "title": "Optional post-launch research"
     }
   ],
   "items": [
@@ -294,7 +298,7 @@
       "id": "H1",
       "milestone": "H",
       "module": "website",
-      "title": "IPFS build and verification",
+      "title": "Static build and deployment verification",
       "dependsOn": [
         "F3"
       ],
@@ -304,7 +308,7 @@
       "id": "H2",
       "milestone": "H",
       "module": "tools",
-      "title": "DNSLink updates and rollback",
+      "title": "Automated deployment and rollback",
       "dependsOn": [
         "H1",
         "G3"
@@ -319,6 +323,16 @@
       "dependsOn": [
         "C2",
         "H2"
+      ],
+      "plan": null
+    },
+    {
+      "id": "J1",
+      "milestone": "J",
+      "module": "tools",
+      "title": "Optional post-launch evaluation of Geesome",
+      "dependsOn": [
+        "I1"
       ],
       "plan": null
     }

@@ -6,7 +6,7 @@ import { validateGraph, validateRoadmap } from '@microwavedev/app-master/plannin
 const roadmap = validateRoadmap()
 const byId = new Map(roadmap.items.map(item => [item.id, item]))
 
-test('each roadmap item has one acceptance row and contributes to the pilot', () => {
+test('each item has an acceptance row and only J1 is outside the pilot', () => {
   const text = readFileSync(new URL('../docs/mvp.md', import.meta.url), 'utf8')
   const rows = [...text.matchAll(/^\| ([A-Z]\d+) \| ([^|]+) \|/gm)].map(([, id, title]) => [id, title])
   assert.deepEqual(rows, roadmap.items.map(({ id, title }) => [id, title]))
@@ -17,7 +17,11 @@ test('each roadmap item has one acceptance row and contributes to the pilot', ()
     byId.get(id).dependsOn.forEach(visit)
   }
   visit('I1')
-  assert.deepEqual(required, new Set(byId.keys()))
+  assert.deepEqual(byId.get('H1').dependsOn, ['F3'])
+  assert.deepEqual(byId.get('H2').dependsOn, ['H1', 'G3'])
+  assert.deepEqual(byId.get('I1').dependsOn, ['C2', 'H2'])
+  assert.deepEqual(byId.get('J1').dependsOn, ['I1'])
+  assert.deepEqual(required, new Set([...byId.keys()].filter(id => id !== 'J1')))
   assert.deepEqual(roadmap.items.filter(i => !i.dependsOn.length).map(i => i.id), ['A1'])
 })
 

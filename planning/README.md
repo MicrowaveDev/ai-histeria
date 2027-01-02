@@ -2,6 +2,12 @@
 
 The [roadmap](roadmap.json) defines dependencies. The [MVP plan](../docs/mvp.md#work) describes deliverables. Keep one detailed plan per development change in plans/. Write plans and review evidence in English. News, quotations and content corrections follow [editorial review](../docs/mvp.md#review).
 
+## Launch boundary
+
+A–I cover the pilot. J1 is optional and depends on I1. The CLI checks landing only. Even if it lists J1, wait for actual public launch and an explicit request before planning or evaluating Geesome. A deferred launch keeps J1 on hold. Evaluation does not authorize migration.
+
+The [static hosting change plan](plans/changes/static-hosting.json) records the documentation decision separately from product plans. It does not complete H1 or H2.
+
 ## Check status
 
 From the repository root with Node.js 22 and full Git history, run

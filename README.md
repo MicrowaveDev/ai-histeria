@@ -18,7 +18,7 @@ Link to the original and identify the passage and its language. Preserve qualifi
 - [Concept and methodology](docs/concept.md) explains the clock and its sample.
 - [Roadmap and commands](planning/README.md) covers dependencies, next steps and plan checks.
 - [MVP plan](docs/mvp.md) follows a contribution from submission through release and rollback.
-- [IPFS publication](docs/publication.md) covers domains, Geesome, the shared Kubo gateway and DNSLink.
+- [Static publication](docs/publication.md) describes how GitHub Actions will deliver an Astro build to an ordinary nginx server over SSH with rsync and roll back a failed release.
 - [Contributor guide](AGENTS.md) defines automation limits and verification steps.
 
 ## Three modules
