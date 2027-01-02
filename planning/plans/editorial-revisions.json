@@ -1,0 +1,135 @@
+{
+  "title": "A4. Assessments, translations and methodology v0",
+  "source": "https://github.com/MicrowaveDev/ai-histeria/issues/6 and docs/mvp.md A4",
+  "scope": "Bind English translations and active assessment revisions to deterministic hashes. Implement methodology v0, six bounded integer axes, reasons, totals and stale detection. Preserve historical revisions.",
+  "stages": [
+    {
+      "kind": "requirements",
+      "owner": "coordinator",
+      "orchestration": "Review the owner request and file map against BASE.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Bind English translations and active assessment revisions to deterministic hashes. Implement methodology v0, six bounded integer axes, reasons, totals and stale detection. Preserve historical revisions.",
+          "check": "Recompute totals. Detect missing or stale pairs, altered cited inputs, unknown active IDs, duplicate revisions and invalid scores. Ignore unrelated statements.",
+          "done": true
+        }
+      ]
+    },
+    {
+      "kind": "implementation",
+      "owner": "data",
+      "orchestration": "Start after the isolated approved PLAN commit. Use only mapped files.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Assessments, translations and methodology v0",
+          "check": "Recompute totals. Detect missing or stale pairs, altered cited inputs, unknown active IDs, duplicate revisions and invalid scores. Ignore unrelated statements.",
+          "done": false
+        }
+      ]
+    },
+    {
+      "kind": "verification",
+      "owner": "coordinator",
+      "orchestration": "Run clean installation and offline tests at IMPL.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Verify the contract on synthetic data.",
+          "check": "Recompute totals. Detect missing or stale pairs, altered cited inputs, unknown active IDs, duplicate revisions and invalid scores. Ignore unrelated statements.",
+          "done": false
+        }
+      ]
+    },
+    {
+      "kind": "review",
+      "owner": "subagent",
+      "orchestration": "Check BASE through IMPL independently and repeat after fixes.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Review failure cases and scope.",
+          "check": "Recompute totals. Detect missing or stale pairs, altered cited inputs, unknown active IDs, duplicate revisions and invalid scores. Ignore unrelated statements.",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "preReview": {
+    "base": "133917bfcf881e9589f42b26cf7b32ad921a34f9",
+    "verdict": "approved",
+    "files": [
+      {
+        "path": "planning/plans/editorial-revisions.json",
+        "change": "Record scope and review evidence",
+        "check": "plan:ready and plan:done"
+      },
+      {
+        "path": "planning/roadmap.json",
+        "change": "Link the A4 plan",
+        "check": "Validate dependencies and unique plan links"
+      },
+      {
+        "path": "docs/mvp.md",
+        "change": "Record the A4 decision",
+        "check": "Compare with the module contract"
+      },
+      {
+        "path": "data/README.md",
+        "change": "Document the contract",
+        "check": "Review examples and links"
+      },
+      {
+        "path": "data/schemas/assessment.schema.json",
+        "change": "Define strict v1 fields",
+        "check": "npm test for A4"
+      },
+      {
+        "path": "data/schemas/translation.schema.json",
+        "change": "Define strict v1 fields",
+        "check": "npm test for A4"
+      },
+      {
+        "path": "data/schemas/methodology.schema.json",
+        "change": "Define strict v1 fields",
+        "check": "npm test for A4"
+      },
+      {
+        "path": "data/methodology/v0.json",
+        "change": "Support assessments, translations and methodology v0",
+        "check": "npm test for A4"
+      },
+      {
+        "path": "tools/src/validation/editorial.js",
+        "change": "Support assessments, translations and methodology v0",
+        "check": "npm test for A4"
+      },
+      {
+        "path": "tests/editorial.test.js",
+        "change": "Exercise positive and negative cases",
+        "check": "npm test for A4"
+      },
+      {
+        "path": "tests/fixtures/synthetic/2026/12-december/2026-12-01-example-interview/assessments/agi-timeline.json",
+        "change": "Add synthetic example",
+        "check": "npm test for A4"
+      }
+    ],
+    "risks": [
+      "A shape check alone can miss invalid relationships."
+    ],
+    "recommendations": [
+      "Keep one contract and test the failure reason. Separate local checks from archive-wide validation."
+    ]
+  },
+  "postReview": null
+}
