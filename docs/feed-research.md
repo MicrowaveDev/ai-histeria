@@ -96,7 +96,7 @@ The sample included speakers with aphasia and controls. This rate applies to the
 ### How close are predictions to experiments?
 
 - **Claim** · [DeepMind](https://deepmind.google/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/) · 2020-11-30 · Results from the CASP14 assessment. DeepMind reported a median accuracy score of 92.4 GDT across CASP14 targets, above the informal 90 threshold for experimental competitiveness.
-- **Independent comparison** · [Terwilliger et al.](https://pubmed.ncbi.nlm.nih.gov/38036854/) · 2023-11-30 · Abstract. Many predictions closely matched experimental maps. Some high-confidence predictions still missed important details.
+- **Independent comparison** · [Terwilliger et al.](https://www.nature.com/articles/s41592-023-02087-4) · 2023-11-30 · Abstract. Many predictions closely matched experimental maps. Some high-confidence predictions still missed important details.
 
 The authors used different data and measures. They did not recalculate the original competition score.
 
@@ -132,3 +132,7 @@ These are candidates for periodic reading. No polling is enabled. Recheck author
 | [Microsoft WorkLab](https://www.microsoft.com/en-us/worklab/) | Original research | Workplace surveys |
 
 The [review dataset](../website/review.json) supplies both layouts. The [reader instructions](../website/README.md#evidence-feed-review) cover local access.
+
+## Access checks
+
+The direct publisher page for the AlphaFold comparison replaces a PubMed record that blocked automated Chromium. OpenAI's original GPT-5 article responded to an HTTP read but returned 403 to automated Chromium. The reading list keeps the original publisher link. Access may depend on the visitor's browser. The summaries and locators remain available offline.
