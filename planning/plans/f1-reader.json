@@ -53,7 +53,7 @@
           ],
           "text": "Define and test contract",
           "check": "Root tests reject checksum, version, reference and language errors. Synthetic fixture excluded from production.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -61,7 +61,7 @@
           ],
           "text": "Document routes then build shared views",
           "check": "Trace movement to conditional quote and located original and back. Verify return through changes, comparison and local correction with grounds and retained context.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -69,7 +69,7 @@
           ],
           "text": "Bind mock adapters and Studio",
           "check": "Browser checks at 320, 390 and desktop include keyboard, direct links, grayscale, reduced motion, retry, reset and blocked external traffic.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -77,7 +77,7 @@
           ],
           "text": "Link roadmap and record findings",
           "check": "Verify build, links, diff and plan, report observations and gaps. Leave choice open.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -92,7 +92,7 @@
           ],
           "text": "Verify Agree Tools and Website data/v1 slice first with manifest, clock, history, event and composite statements.",
           "check": "Root tests reject checksum, version, reference and language errors. Synthetic fixture excluded from production.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -100,7 +100,7 @@
           ],
           "text": "Verify Map screens before mockups. Two distinct English React compositions on identical data with static clock, movement and reason.",
           "check": "Trace movement to conditional quote and located original and back. Verify return through changes, comparison and local correction with grounds and retained context.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -108,7 +108,7 @@
           ],
           "text": "Verify Separate standalone previews and Review Studio.",
           "check": "Browser checks at 320, 390 and desktop include keyboard, direct links, grayscale, reduced motion, retry, reset and blocked external traffic.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -116,7 +116,7 @@
           ],
           "text": "Verify Record independent impressions before guided checks and document decisions.",
           "check": "Verify build, links, diff and plan, report observations and gaps. Leave choice open.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -131,7 +131,7 @@
           ],
           "text": "Independently check Agree Tools and Website data/v1 slice first with manifest, clock, history, event and composite statements.",
           "check": "Root tests reject checksum, version, reference and language errors. Synthetic fixture excluded from production.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -139,7 +139,7 @@
           ],
           "text": "Independently check Map screens before mockups. Two distinct English React compositions on identical data with static clock, movement and reason.",
           "check": "Trace movement to conditional quote and located original and back. Verify return through changes, comparison and local correction with grounds and retained context.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -147,7 +147,7 @@
           ],
           "text": "Independently check Separate standalone previews and Review Studio.",
           "check": "Browser checks at 320, 390 and desktop include keyboard, direct links, grayscale, reduced motion, retry, reset and blocked external traffic.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -155,7 +155,7 @@
           ],
           "text": "Independently check Record independent impressions before guided checks and document decisions.",
           "check": "Verify build, links, diff and plan, report observations and gaps. Leave choice open.",
-          "done": false
+          "done": true
         }
       ]
     }
@@ -267,5 +267,15 @@
       "Check stable IDs and coverage, isolate preview and use an explicit synthetic marker."
     ]
   },
-  "postReview": null
+  "postReview": {
+    "plan": "9a214a79dfa51d0233895acec8a6dea39534899c",
+    "commit": "a27378b65099b90eff402693a0a8b620d61fa2c2",
+    "verdict": "approved",
+    "evidence": {
+      "R1": "Independent pre-review accepted the Tools slice. Node 22 npm ci and npm test passed 30 tests, including re-hashed bad references, missing English pairs, wrong passage, checksum, incompatible version and synthetic guard. Production validate --changed saw zero events.",
+      "R2": "Independent Chromium walkthrough at 390 and 1440 followed both designs to the exact qualification in paragraph 2 and back. Daily 60 to 64 advances 36 seconds. Separate revision 90 to 84 led to a retained private note. Seven points, 50 to 70 scale and positive movement wording are fixture-specific.",
+      "R3": "website npm ci, npm run build and npm test passed 12 combinations of A/B, standalone/Studio and 320/390/1366 px with grayscale and reduced motion. Verified focus and scroll on browser Back, touch, keyboard activation, invalid IDs, failed reads and saves, draft recovery, reset during delay and no external requests.",
+      "R4": "Independent visual and UX first impressions before guided review exposed scale collisions and ambiguous time. Rechecked labels and quote access. Fixed default Studio entry. Independent post-review approved exact file map. Relative Markdown links and Git whitespace checks passed. Browser evidence only. No human study, native assistive technology or deployment. Owner choice pending."
+    }
+  }
 }
