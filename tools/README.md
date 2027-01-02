@@ -30,6 +30,6 @@ Later options include a semantic search adapter such as Micro Memora and Knowled
 
 ## Publication and interfaces
 
-In H1 and H2, `tools/src/deploy/` packages dist, uploads a ZIP through Geesome, verifies the CID and pin, logs releases and switches DNSLink. AI Hysteria orchestrates releases through the shared Geesome client. See the [release procedure](../docs/publication.md#release) for retries and rollback.
+H1 verifies the export and the complete Astro `dist/` inventory independently of hosting. In H2, `tools/src/deploy/` will transfer that artifact by rsync over SSH into a new release directory, verify it, switch the nginx root atomically and log the outcome. Follow the [release procedure](../docs/publication.md#release) for retries and verified rollback.
 
 Planned operations include `deploy --dry-run`, `deploy`, `deploy status`, `deploy verify` and `deploy rollback`. Dry runs perform no external writes. Only the trusted release stage receives secrets. A future MCP adapter could reuse search and analytics independently of the static site.

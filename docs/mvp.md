@@ -9,7 +9,7 @@
 
 **First demo.** Submit one quotation from a fork, inspect the report, correct an error, get a fresh report, accept manually and open the record on staging. Repeat with automated decisions in a test repository. Request a primary source for news without direct speech. Explain why an off-panel record leaves the clock unchanged.
 
-**Pilot proposal.** Use TypeScript and Node.js for the CLI, JSON Schema, SQLite with FTS5, static Astro pages, GitHub Actions for checks and builds and a dedicated GitHub App for privileged operations. Start with English text sources. Use English for the interface and all editorial work. Accept other languages only as original source material paired with English translations under the [language policy](../README.md#language-policy). Model provider selection remains open. [Publication](publication.md) uses Geesome storage and Kubo Gateway via DNSLink pending environment verification.
+**Pilot proposal.** Use TypeScript and Node.js for the CLI, JSON Schema, SQLite with FTS5, static Astro pages, GitHub Actions for checks and builds and a dedicated GitHub App for privileged operations. Start with English text sources. Use English for the interface and all editorial work. Accept other languages only as original source material paired with English translations under the [language policy](../README.md#language-policy). Model provider selection remains open. [Publication](publication.md) will use an ordinary nginx server. The Astro build stays independent of hosting.
 
 **Outside launch scope.** Bulk social collection, video transcription, accounts, gamification, social posting, automated prediction verdicts and historical indexing from 2022. Initial collection can follow a reproducible source list manually.
 
@@ -27,7 +27,7 @@
 <a id="work"></a>
 ## 3. Work packages
 
-[Roadmap v1](../planning/roadmap.json) defines nine milestones, IDs and dependencies. The [workflow](../planning/README.md) covers commands and reviews. Each module implementer owns its deliverables. Before implementation the coordinator records the exact files and assigns independent reviewers in the change plan.
+[Roadmap v1](../planning/roadmap.json) defines nine MVP milestones (A–I) and optional post-launch research (J). The [workflow](../planning/README.md) covers commands and reviews. Each module implementer owns its deliverables. Before implementation the coordinator records the exact files and assigns independent reviewers in the change plan.
 
 **Start with [A1](../planning/plans/data-event-contract.json).** Its four requirements cover events, documents, moves and reproducibility. It remains an unapproved draft without implementation results. Prepare other plans just before work against the current base.
 
@@ -57,11 +57,12 @@
 | G1 | Fork contribution checks | tools/src/github/ and PR workflow | Secret-free checks reject extra files and path substitution before model calls. |
 | G2 | GitHub editor | tools/src/github/ and GOVERNANCE.md | One report per PR. A new SHA resets the decision. Replayed events are safe. |
 | G3 | Automatic acceptance policy | tools/src/github/ and test repository | Pass the section 4 matrix. Remain advisory until owner approval. |
-| H1 | IPFS build and verification | tools/src/deploy/ and build workflow | Upload ZIP through Geesome and verify CID and pin. Serve two domains on one gateway without Compose edits. Failed checks preserve DNS. |
-| H2 | DNSLink updates and rollback | tools/src/deploy/, workflow and docs/runbook.md | Test daily releases, consecutive PRs, retries, HTTPS, .fyi → .org and cached A → B → A rollback. |
+| H1 | Static build and deployment verification | website/ and build workflow | Serve identical Astro `dist/` including `/data/v1/` locally and on staging. Verify HTTPS, nested pages, assets and JSON. Block incomplete releases. |
+| H2 | Automated deployment and rollback | tools/src/deploy/, workflow and docs/runbook.md | Use GitHub Actions and rsync over SSH to stage separate releases. Verify atomic nginx switching, retries, .fyi redirects and cached A → B → A rollback. |
 | I1 | Pilot and calibration | docs/pilot/ and integration report | Attach section 5 evidence. Record separate site launch and automation decisions. |
+| J1 | Optional post-launch evaluation of Geesome | docs/research/ | Only after I1 and actual launch, if requested, recheck [historical assumptions](research/geesome-publication.md) and compare costs, reliability and rollback with static hosting. Record a recommendation. No automatic migration. |
 
-**Coordination.** Each task consumes its module specification and direct dependency results. After A1, design A2 and A3 with disjoint file maps for shared schemas and fixtures. After both land, B1 and F1 can proceed in parallel. F1 first agrees the snapshot format with Tools. E3 checks compatibility independently of visual design. Verify H1 on staging before H2 automation. I1 requires C2 monitoring and H2 publication.
+**Coordination.** Each task consumes its module specification and direct dependency results. After A1, design A2 and A3 with disjoint file maps for shared schemas and fixtures. After both land, B1 and F1 can proceed in parallel. F1 first agrees the snapshot format with Tools. E3 checks compatibility independently of visual design. Verify H1 on staging before H2 automation. I1 requires C2 monitoring and H2 publication. J1 never blocks the pilot or launch.
 
 Implementers return tested SHA, commands, results per requirement and open risks. The integrator checks the manual contribution-to-snapshot path, then repeats with the editor in a test repository. On contract conflicts, pause dependent work, clarify requirements and review the revised plan again.
 
@@ -98,14 +99,14 @@ Before F1 mockups map pages and states. Test first visits through clock movement
 
 **After acceptance.** On main changes a trusted job matches accepted material to the saved report and proposes a versioned assessment via a separate service PR restricted to allowed paths. Publish only with a current assessment and any required verified translation. Invalidate outdated results on input changes and request review. Archive inclusion alone gives no clock eligibility. Service changes trigger builds without repeat analysis. Merge service PRs manually pending separate owner authorization. Recalculate daily even without PRs.
 
-Build static artifacts from a pinned revision and UTC date without model calls. Check entity links, absence of test data and final values. Follow the [release procedure](publication.md#release) to switch DNSLink only to a verified CID. Preserve the previous version on pre-switch failures. Verify after switching and roll back if needed accounting for TTL. Keep release logs outside the published tree. Reconcile accepted PRs against published records daily.
+Build static artifacts from a pinned revision and UTC date without model calls. Check entity links, absence of test data and final values. Follow the [release procedure](publication.md#release) to activate only a verified release directory. Preserve the previous version on pre-switch failures. Verify public responses after activation and again after any rollback. Keep release logs outside the published tree. Reconcile accepted PRs against published records daily.
 
 <a id="release"></a>
 ## 5. Launch criteria
 
 Validate these proposed thresholds during the pilot.
 
-- [ ] Attach [H1 and H2 evidence](publication.md#checks) for pin retention, domain isolation and rollback timing.
+- [ ] Attach [H1 and H2 evidence](publication.md#checks) for artifact integrity, HTTPS on aihysteria.org, aihysteria.fyi redirects preserving path and query, atomic activation and timed rollback.
 - [ ] Create an event, add a quote, add evidence and move it between months. Verify stable URLs, intact references and recalculation of both periods.
 - [ ] Test an English original alone and paired originals in Russian and another language. Verify that missing, stale or misleading translations prevent publication. Check labels, one search result and one clock contribution per eligible statement.
 - [ ] Delete caches and rebuild offline without models. Compare incremental export and standalone site build. Tampering with a file or version must stop publication.
@@ -126,7 +127,7 @@ Validate these proposed thresholds during the pilot.
 | Start | Empty repository followed by concept and plan. No live services | Agree on licences, sources and budget in A. Test scales in D and thresholds in I |
 | [Architecture #1](https://github.com/MicrowaveDev/ai-histeria/issues/1) | Three modules, event archive, JSON, local IDs and PR paths defined. Product code, schemas and benchmarks pending | Start with A1. After pilot evaluate semantic search, Knowledge Pack export and generated event READMEs |
 | [Planning #3](https://github.com/MicrowaveDev/ai-histeria/issues/3) | Dependency graph and draft A1 added. Former B2 split into B2–B4. Plan history determines progress | After this branch lands, identify BASE for A1 and request independent review |
-| Publication | Geesome ZIP upload and shared Kubo Gateway. Static files under /data/v1/. Separate MCP server deferred | Verify [H1 and H2](publication.md#checks) before launch |
+| [Publication #4](../planning/plans/changes/static-hosting.json) | Ordinary static hosting replaces the earlier gateway proposal. Geesome, IPFS and DNSLink are outside the MVP. Separate MCP server deferred | Verify [H1 and H2](publication.md#checks) before launch. Any migration needs separate approval |
 | Language | English project and interface. Only original source material may appear in other languages, paired with English | Verify pairing, fidelity and publication behaviour in A4, B2, D1, E3, F3 and I1 |
 
 For each package add the PR, verified commands and results, issues found, owner and next step. Documentation alone leaves launch pending.

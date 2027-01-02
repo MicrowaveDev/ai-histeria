@@ -19,4 +19,6 @@ Test navigation from a clock change to its source and back, direct links by stab
 
 ## Public URLs
 
-Use `https://aihysteria.org/` as the canonical origin. Redirect .fyi links preserving paths and queries. Include index.html at the root of dist and in each nested page directory. Test asset loading by domain, `/data/v1/clock.json` and a tab left open during an update. See the [delivery architecture](../docs/publication.md#architecture).
+H1 will build a portable Astro `dist/` with static pages, assets and the snapshot under `/data/v1/`. Verify the same files locally and on staging without server credentials during the build.
+
+Use `https://aihysteria.org/` as the canonical origin. In H2, verify the HTTPS redirect from `aihysteria.fyi` preserving paths and queries. Include index.html at the root of dist and in each nested page directory. Test asset loading by domain, `/data/v1/clock.json` and a tab left open during an update. See the [delivery architecture](../docs/publication.md#architecture).
