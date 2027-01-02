@@ -18,7 +18,8 @@ export function checkTranslation(statement, translation) {
 export function assessmentHash({ event, statement, documents, translation }, revision) {
   const { methodologyId, promptVersion, modelVersion } = revision
   const cited = statement.references.map(ref => documents.get(ref.documentId))
-  return hash({ event, statement, cited, translation, methodologyId, promptVersion, modelVersion })
+  const normalized = { organizations: [], tags: [], relatedEventIds: [], ...event }
+  return hash({ event: normalized, statement, cited, translation, methodologyId, promptVersion, modelVersion })
 }
 
 export function checkAssessment(record, inputs, methodologies) {

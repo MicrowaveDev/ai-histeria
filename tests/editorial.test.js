@@ -42,6 +42,7 @@ test('v0 validates every axis and recomputes the sum', () => {
 
 test('audit history is retained while active inputs track only cited material', () => {
   const first = assessment.revisions[0]
+  assert.equal(assessmentHash({ ...inputs, event: { ...event, relatedEventIds: [] } }, first), first.inputHash)
   const old = { ...first, id: 'old', inputHash: hash('previous') }
   assert.equal(check({ ...assessment, revisions: [old, first] }), undefined)
   assert.equal(check({ ...assessment, revisions: [first, first] }), 'duplicate-revision')
