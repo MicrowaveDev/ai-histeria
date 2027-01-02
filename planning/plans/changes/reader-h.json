@@ -37,7 +37,7 @@
           ],
           "text": "Record the owner selection of H for the MVP reader after PR #9. Align F2 title and docs while preserving the original F1 evidence.",
           "check": "Compare all graph fields except the F2 title, verify landing and blocked status and inspect decision links.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -45,7 +45,7 @@
           ],
           "text": "Separate the local demonstration from the empty archive. Explain the missing claim-to-check relation and recommend available work without starting it.",
           "check": "Check archive counts, roadmap next, relative links, scope and npm test. No UI, Studio, product data or publishing changes.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -60,7 +60,7 @@
           ],
           "text": "Record the owner selection of H for the MVP reader after PR #9. Align F2 title and docs while preserving the original F1 evidence.",
           "check": "Compare all graph fields except the F2 title, verify landing and blocked status and inspect decision links.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -68,7 +68,7 @@
           ],
           "text": "Separate the local demonstration from the empty archive. Explain the missing claim-to-check relation and recommend available work without starting it.",
           "check": "Check archive counts, roadmap next, relative links, scope and npm test. No UI, Studio, product data or publishing changes.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -83,7 +83,7 @@
           ],
           "text": "Record the owner selection of H for the MVP reader after PR #9. Align F2 title and docs while preserving the original F1 evidence.",
           "check": "Compare all graph fields except the F2 title, verify landing and blocked status and inspect decision links.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -91,7 +91,7 @@
           ],
           "text": "Separate the local demonstration from the empty archive. Explain the missing claim-to-check relation and recommend available work without starting it.",
           "check": "Check archive counts, roadmap next, relative links, scope and npm test. No UI, Studio, product data or publishing changes.",
-          "done": false
+          "done": true
         }
       ]
     }
@@ -138,5 +138,13 @@
       "Keep F2 dependent on E3 and separate review examples from publishable evidence."
     ]
   },
-  "postReview": null
+  "postReview": {
+    "plan": "534be2e59945125e09f4af9f2780adea66ba4744",
+    "commit": "8f7f1615cd96dc752ab2694c8a3a173582fd5d1c",
+    "verdict": "approved",
+    "evidence": {
+      "R1": "Independent review confirmed all six planned paths and revision db992b56c1c4. Compared 28 roadmap entries with 0b514e9. Only the F2 title changed. F1 remains landed, its plan unchanged and F2 blocked by E3. Relative links and Git whitespace checks passed.",
+      "R2": "Archive validation returned zero events and statements. Roadmap next still lists B3, C1, D1 and G1. Independent analysis recommended D1 and separate editorial comparison review. Node 22 npm ci and npm test passed all 30 checks. Post-review confirmed no UI, approval, production data or publication change."
+    }
+  }
 }
