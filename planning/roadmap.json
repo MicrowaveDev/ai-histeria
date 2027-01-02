@@ -112,7 +112,7 @@
         "A2",
         "A3"
       ],
-      "plan": null
+      "plan": "plans/archive-reader.json"
     },
     {
       "id": "B2",

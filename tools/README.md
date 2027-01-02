@@ -1,6 +1,8 @@
 # Tools · Archive processing
 
-These commands are planned. One TypeScript library will serve the CLI, editor and site build. It reads the [Data contract](../data/README.md) and produces the [public snapshot](../website/README.md).
+The reader uses native Node.js 22 ESM. From the repository root run `npm ci`, then `npm run --silent hysteria -- show EVENT_ID --json`. The equivalent direct command is `node tools/src/cli/hysteria.js show EVENT_ID`. Both print JSON. The CLI reads data/ under the current working directory. Errors go to stderr with exit status 1. Run `npm test` to exercise the synthetic example. Production data starts empty.
+
+The remaining commands are planned. One library will serve the CLI, editor and site build. It reads the [Data contract](../data/README.md) and produces the [public snapshot](../website/README.md).
 
 ## MVP interface
 

@@ -3,7 +3,7 @@
 
 **Humans make predictions. AI keeps receipts.**
 
-An open archive of public statements about AI. Trace the clock back to the original words, inspect the review and revisit predictions when they come due. This repository currently contains the module specifications and MVP roadmap. The bot, clock and website are not live yet.
+An open archive of public statements about AI. Trace the clock back to the original words, inspect the review and revisit predictions when they come due. This repository currently contains versioned data contracts, an offline reader and the MVP roadmap. The bot, clock and website are not live yet.
 
 ## Language policy
 
@@ -29,6 +29,6 @@ Link to the original and identify the passage and its language. Preserve qualifi
 | [Tools](tools/README.md) | CLI and library for PR validation, SQLite, analysis, clock calculations and export |
 | [Website](website/README.md) | Static site built from the published snapshot |
 
-Changes flow through Data → Tools → Website in one repository. Reviewed assessments return to Data in separate pull requests. Git holds the inputs needed to rebuild caches and releases. Run `npm ci` and `npm test` at the root on Node.js 22 to check the planning tools.
+Changes flow through Data → Tools → Website in one repository. Reviewed assessments return to Data in separate pull requests. Git holds the inputs needed to rebuild caches and releases. Run `npm ci` and `npm test` at the root on Node.js 22 to check planning and data contracts. See the [offline reader](tools/README.md) for usage.
 
 In the first planned workflow, a contributor submits evidence in a pull request, an agent posts its reasoning and the site rebuilds from Git after acceptance and review. Discuss the methodology and plan in [Issues](https://github.com/MicrowaveDev/ai-histeria/issues).
