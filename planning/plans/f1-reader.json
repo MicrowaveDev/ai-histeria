@@ -269,13 +269,13 @@
   },
   "postReview": {
     "plan": "9a214a79dfa51d0233895acec8a6dea39534899c",
-    "commit": "a27378b65099b90eff402693a0a8b620d61fa2c2",
+    "commit": "a3e3a3ac7b824f43ba72bcc04aa1e480c24e1144",
     "verdict": "approved",
     "evidence": {
       "R1": "Independent pre-review accepted the Tools slice. Node 22 npm ci and npm test passed 30 tests, including re-hashed bad references, missing English pairs, wrong passage, checksum, incompatible version and synthetic guard. Production validate --changed saw zero events.",
-      "R2": "Independent Chromium walkthrough at 390 and 1440 followed both designs to the exact qualification in paragraph 2 and back. Daily 60 to 64 advances 36 seconds. Separate revision 90 to 84 led to a retained private note. Seven points, 50 to 70 scale and positive movement wording are fixture-specific.",
-      "R3": "website npm ci, npm run build and npm test passed 12 combinations of A/B, standalone/Studio and 320/390/1366 px with grayscale and reduced motion. Verified focus and scroll on browser Back, touch, keyboard activation, invalid IDs, failed reads and saves, draft recovery, reset during delay and no external requests.",
-      "R4": "Independent visual and UX first impressions before guided review exposed scale collisions and ambiguous time. Rechecked labels and quote access. Fixed default Studio entry. Independent post-review approved exact file map. Relative Markdown links and Git whitespace checks passed. Browser evidence only. No human study, native assistive technology or deployment. Owner choice pending."
+      "R2": "Independent Chromium walkthrough at 390 and 1440 followed both designs to the exact qualification in paragraph 2 and back. Daily 60 to 64 advances 36 seconds. Separate revision 90 to 84 led to a retained private note. Seven points, 50 to 70 scale and positive movement wording are fixture-specific. Owner requested further exploration. Added an illustrated score comparison (C) and a daily tracker (D) on the same seven screens. The departing score and weekly averages in C illustrate this specific fixture.",
+      "R3": "website npm ci, npm run build and npm test passed 12 combinations of A/B, standalone/Studio and 320/390/1366 px with grayscale and reduced motion. Verified focus and scroll on browser Back, touch, keyboard activation, invalid IDs, failed reads and saves, draft recovery, reset during delay and no external requests. Repeated all 24 journeys across A/B/C/D. C and D select June 13 at 23:53:24 with intensity 56, retain the day on return and exercise both change links. Six direct clock screenshots of A/B at 320, 390 and 1366 matched d196052 byte for byte.",
+      "R4": "Independent visual and UX first impressions before guided review exposed scale collisions and ambiguous time. Rechecked labels and quote access. Fixed default Studio entry. Independent post-review approved exact file map. Relative Markdown links and Git whitespace checks passed. Browser evidence only. No human study, native assistive technology or deployment. Owner choice pending. Independent follow-up pre-review and post-review approved the existing scope. Separate unaided visual and UX reviews identified ambiguous quote scores and an overlap at 320. Rechecked corrected labels, year and aligned history dates. No approval of a design."
     }
   }
 }
