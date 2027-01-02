@@ -29,7 +29,7 @@
           ],
           "text": "Archive integrity",
           "check": "Both modes detect duplicates, missing documents, wrong months, orphaned records, unknown registry links, broken runs and missing or stale translations. Report stale assessments and potential duplicate quotes separately. Preserve local ID reuse and valid year corrections. Check CI and Markdown links.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -44,7 +44,7 @@
           ],
           "text": "Verify the contract on synthetic data.",
           "check": "Both modes detect duplicates, missing documents, wrong months, orphaned records, unknown registry links, broken runs and missing or stale translations. Report stale assessments and potential duplicate quotes separately. Preserve local ID reuse and valid year corrections. Check CI and Markdown links.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -59,7 +59,7 @@
           ],
           "text": "Review failure cases and scope.",
           "check": "Both modes detect duplicates, missing documents, wrong months, orphaned records, unknown registry links, broken runs and missing or stale translations. Report stale assessments and potential duplicate quotes separately. Preserve local ID reuse and valid year corrections. Check CI and Markdown links.",
-          "done": false
+          "done": true
         }
       ]
     }
@@ -141,5 +141,16 @@
       "Keep one contract and test the failure reason. Separate local checks from archive-wide validation."
     ]
   },
-  "postReview": null
+  "postReview": {
+    "plan": "f0e1efa09ec962f04b40cb08c1c10c224e7d1242",
+    "commit": "07af7b038818cfed6cc6abfd940e3f264c8d9ae5",
+    "deviations": {
+      "planning/README.md": "Integration review found stale instructions about the A1 draft. Refer readers to live roadmap status.",
+      "tests/reader.test.js": "Use basename in the diagnostic regression test alongside the platform separator fix in the reader."
+    },
+    "verdict": "approved",
+    "evidence": {
+      "R1": "Independent review approved. npm ci --ignore-scripts and offline npm test exited 0. 28 tests passed. Both CLI modes caught deleted dependencies, bad moves, duplicate IDs, broken runs and missing or stale translations. Both passed on empty production data. Integration review fixed inherited tags, cross-platform path handling and planning guidance. Relative links and git diff --check passed. Windows execution and unreferenced deletion detection remain outside the verified checks."
+    }
+  }
 }
