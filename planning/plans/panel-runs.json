@@ -29,7 +29,7 @@
           ],
           "text": "Panel and run log",
           "check": "Validate dates, membership and referenced sources. Distinguish findings, empty results, failures and missed checks. Deduplicate verified keys across repeat runs.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -44,7 +44,7 @@
           ],
           "text": "Verify the contract on synthetic data.",
           "check": "Validate dates, membership and referenced sources. Distinguish findings, empty results, failures and missed checks. Deduplicate verified keys across repeat runs.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -59,7 +59,7 @@
           ],
           "text": "Review failure cases and scope.",
           "check": "Validate dates, membership and referenced sources. Distinguish findings, empty results, failures and missed checks. Deduplicate verified keys across repeat runs.",
-          "done": false
+          "done": true
         }
       ]
     }
@@ -126,5 +126,12 @@
       "Keep one contract and test the failure reason. Separate local checks from archive-wide validation."
     ]
   },
-  "postReview": null
+  "postReview": {
+    "plan": "f1d72facebda26c41f7df263e2f9f8c5e08251b3",
+    "commit": "cb1fabe59eb5f9d7cfbbb55184a61c173d758b59",
+    "verdict": "approved",
+    "evidence": {
+      "R1": "Independent review approved. npm ci --ignore-scripts and offline npm test exited 0. 19 tests passed. Four source outcomes verified. Missing and duplicate checks, wrong revision, off-panel or unrelated findings failed. Retries retained one key. Clock eligibility remains in E1."
+    }
+  }
 }
