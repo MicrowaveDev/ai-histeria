@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "id": "transcript",
+  "type": "transcript",
+  "sourceId": "example-podcast",
+  "url": "https://example.org/transcript-42",
+  "publishedAt": "2026-12-04",
+  "language": "en",
+  "primary": false
+}

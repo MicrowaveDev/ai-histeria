@@ -1,0 +1,45 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import { validator } from '../tools/src/validation/records.js'
+
+const read = path => JSON.parse(readFileSync(path, 'utf8'))
+const validEvent = validator('event')
+const validDocument = validator('document')
+const path = '2026/12-december/2026-12-01-example-interview'
+const root = 'tests/fixtures/synthetic/' + path
+const event = read(root + '/event.json')
+const documents = readdirSync(root + '/documents').map(name => ({
+  name, data: read(root + '/documents/' + name)
+}))
+const original = documents.find(d => d.data.id === 'original').data
+
+function rejects(validate, data, keyword, field) {
+  assert.equal(validate(data), false)
+  assert.equal(validate.errors[0].keyword, keyword)
+  assert.equal(validate.errors[0].instancePath, field)
+}
+
+test('event v1 accepts optional lists and both date bases', () => {
+  const { tags, organizations, ...minimal } = event
+  assert.ok(validEvent({ ...minimal, dateBasis: 'publication', date: original.publishedAt }))
+  assert.ok(validEvent({ ...event, date: '2024-02-29' }))
+  rejects(validEvent, { ...event, date: '2026-02-31' }, 'format', '/date')
+  rejects(validEvent, { ...event, version: '1' }, 'const', '/version')
+  rejects(validEvent, { ...event, title: '  ' }, 'pattern', '/title')
+  rejects(validEvent, { ...event, documents: [] }, 'additionalProperties', '')
+  rejects(validEvent, { ...event, dateBasis: 'git' }, 'enum', '/dateBasis')
+})
+
+test('documents retain individual publication dates, links and explicit provenance', () => {
+  assert.equal(documents.length, 2)
+  const transcript = documents.find(d => d.data.id === 'transcript').data
+  assert.equal(transcript.primary, false)
+  assert.equal(original.primary, true)
+  assert.notEqual(transcript.url, original.url)
+  assert.notEqual(transcript.publishedAt, original.publishedAt)
+  rejects(validDocument, { ...original, publishedAt: '2026-02-29' }, 'format', '/publishedAt')
+  rejects(validDocument, { ...original, sourceId: '../podcast' }, 'pattern', '/sourceId')
+  rejects(validDocument, { ...original, url: 'http://example.org' }, 'pattern', '/url')
+  rejects(validDocument, { ...original, primary: 1 }, 'type', '/primary')
+})

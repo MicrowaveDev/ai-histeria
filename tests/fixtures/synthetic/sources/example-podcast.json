@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "id": "example-podcast",
+  "name": "Example Podcast",
+  "publisherId": "example-lab",
+  "origins": [
+    "https://example.org"
+  ],
+  "types": [
+    "video",
+    "transcript"
+  ]
+}

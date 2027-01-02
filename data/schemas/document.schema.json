@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "id",
+    "type",
+    "sourceId",
+    "url",
+    "publishedAt",
+    "language",
+    "primary"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "type": {
+      "$ref": "common.schema.json#/$defs/material"
+    },
+    "sourceId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "url": {
+      "$ref": "common.schema.json#/$defs/url"
+    },
+    "publishedAt": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "language": {
+      "$ref": "common.schema.json#/$defs/language"
+    },
+    "primary": {
+      "type": "boolean"
+    }
+  }
+}

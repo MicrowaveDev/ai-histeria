@@ -1,0 +1,137 @@
+{
+  "title": "A5. Predictions and outcomes",
+  "source": "https://github.com/MicrowaveDev/ai-histeria/issues/6 and docs/mvp.md A5",
+  "scope": "Represent predictions and manually reviewed outcomes with evidence. Link predictions to local cited documents. Require a criterion and review date or an explicit reason testing is impossible.",
+  "stages": [
+    {
+      "kind": "requirements",
+      "owner": "coordinator",
+      "orchestration": "Review the owner request and file map against BASE.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Represent predictions and manually reviewed outcomes with evidence. Link predictions to local cited documents. Require a criterion and review date or an explicit reason testing is impossible.",
+          "check": "Reject duplicate IDs, unknown predictions or documents, and definitive verdicts for untestable claims. Preserve conditional modality.",
+          "done": true
+        }
+      ]
+    },
+    {
+      "kind": "implementation",
+      "owner": "data",
+      "orchestration": "Start after the isolated approved PLAN commit. Use only mapped files.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Predictions and outcomes",
+          "check": "Reject duplicate IDs, unknown predictions or documents, and definitive verdicts for untestable claims. Preserve conditional modality.",
+          "done": true
+        }
+      ]
+    },
+    {
+      "kind": "verification",
+      "owner": "coordinator",
+      "orchestration": "Run clean installation and offline tests at IMPL.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Verify the contract on synthetic data.",
+          "check": "Reject duplicate IDs, unknown predictions or documents, and definitive verdicts for untestable claims. Preserve conditional modality.",
+          "done": true
+        }
+      ]
+    },
+    {
+      "kind": "review",
+      "owner": "subagent",
+      "orchestration": "Check BASE through IMPL independently and repeat after fixes.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Review failure cases and scope.",
+          "check": "Reject duplicate IDs, unknown predictions or documents, and definitive verdicts for untestable claims. Preserve conditional modality.",
+          "done": true
+        }
+      ]
+    }
+  ],
+  "preReview": {
+    "base": "69ceceffa7a7653662967a628cbc85e5b9701001",
+    "verdict": "approved",
+    "files": [
+      {
+        "path": "planning/plans/prediction-outcomes.json",
+        "change": "Record scope and review evidence",
+        "check": "plan:ready and plan:done"
+      },
+      {
+        "path": "planning/roadmap.json",
+        "change": "Link the A5 plan",
+        "check": "Validate dependencies and unique plan links"
+      },
+      {
+        "path": "docs/mvp.md",
+        "change": "Record the A5 decision",
+        "check": "Compare with the module contract"
+      },
+      {
+        "path": "data/README.md",
+        "change": "Document the contract",
+        "check": "Review examples and links"
+      },
+      {
+        "path": "data/schemas/prediction.schema.json",
+        "change": "Define strict v1 fields",
+        "check": "npm test for A5"
+      },
+      {
+        "path": "data/schemas/resolution.schema.json",
+        "change": "Define strict v1 fields",
+        "check": "npm test for A5"
+      },
+      {
+        "path": "tools/src/validation/predictions.js",
+        "change": "Support predictions and outcomes",
+        "check": "npm test for A5"
+      },
+      {
+        "path": "tests/predictions.test.js",
+        "change": "Exercise positive and negative cases",
+        "check": "npm test for A5"
+      },
+      {
+        "path": "tests/fixtures/synthetic/2026/12-december/2026-12-01-example-interview/predictions/agi-timeline.json",
+        "change": "Add synthetic example",
+        "check": "npm test for A5"
+      },
+      {
+        "path": "tests/fixtures/synthetic/2026/12-december/2026-12-01-example-interview/resolutions/agi-timeline.json",
+        "change": "Add synthetic example",
+        "check": "npm test for A5"
+      }
+    ],
+    "risks": [
+      "A shape check alone can miss invalid relationships."
+    ],
+    "recommendations": [
+      "Keep one contract and test the failure reason. Separate local checks from archive-wide validation."
+    ]
+  },
+  "postReview": {
+    "plan": "ec5f8ace1134a6167e281867df06c3d5ee912da2",
+    "commit": "9ff19e008a945ee409e47af1cc43d83fd4798b7a",
+    "verdict": "approved",
+    "evidence": {
+      "R1": "Independent review approved. npm ci --ignore-scripts and offline npm test exited 0. 17 tests passed. Both forecast branches accepted. Mixed criteria, uncited sources, broken links and definitive outcomes without criteria failed."
+    }
+  }
+}

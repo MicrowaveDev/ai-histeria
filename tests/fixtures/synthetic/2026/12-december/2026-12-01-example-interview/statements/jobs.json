@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "jobs",
+  "speakerId": "example-host",
+  "language": "en",
+  "quote": "What would that mean for jobs?",
+  "context": "Follow-up question from the host.",
+  "references": [
+    {
+      "documentId": "original",
+      "locator": {
+        "type": "timestamp",
+        "start": 1553,
+        "end": 1557
+      }
+    }
+  ],
+  "tags": [
+    "agi"
+  ]
+}

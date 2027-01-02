@@ -1,0 +1,137 @@
+{
+  "title": "A6. Panel and run log",
+  "source": "https://github.com/MicrowaveDev/ai-histeria/issues/6 and docs/mvp.md A6",
+  "scope": "Version panel membership, sources, criteria, period and daily UTC schedule. Link runs to a panel revision and verified statement keys, recording every scheduled source outcome.",
+  "stages": [
+    {
+      "kind": "requirements",
+      "owner": "coordinator",
+      "orchestration": "Review the owner request and file map against BASE.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Version panel membership, sources, criteria, period and daily UTC schedule. Link runs to a panel revision and verified statement keys, recording every scheduled source outcome.",
+          "check": "Validate dates, membership and referenced sources. Distinguish findings, empty results, failures and missed checks. Deduplicate verified keys across repeat runs.",
+          "done": true
+        }
+      ]
+    },
+    {
+      "kind": "implementation",
+      "owner": "data",
+      "orchestration": "Start after the isolated approved PLAN commit. Use only mapped files.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Panel and run log",
+          "check": "Validate dates, membership and referenced sources. Distinguish findings, empty results, failures and missed checks. Deduplicate verified keys across repeat runs.",
+          "done": true
+        }
+      ]
+    },
+    {
+      "kind": "verification",
+      "owner": "coordinator",
+      "orchestration": "Run clean installation and offline tests at IMPL.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Verify the contract on synthetic data.",
+          "check": "Validate dates, membership and referenced sources. Distinguish findings, empty results, failures and missed checks. Deduplicate verified keys across repeat runs.",
+          "done": true
+        }
+      ]
+    },
+    {
+      "kind": "review",
+      "owner": "subagent",
+      "orchestration": "Check BASE through IMPL independently and repeat after fixes.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Review failure cases and scope.",
+          "check": "Validate dates, membership and referenced sources. Distinguish findings, empty results, failures and missed checks. Deduplicate verified keys across repeat runs.",
+          "done": true
+        }
+      ]
+    }
+  ],
+  "preReview": {
+    "base": "e2e25538b25c1d2d36f02cd7e9cd2c7f5e47fe54",
+    "verdict": "approved",
+    "files": [
+      {
+        "path": "planning/plans/panel-runs.json",
+        "change": "Record scope and review evidence",
+        "check": "plan:ready and plan:done"
+      },
+      {
+        "path": "planning/roadmap.json",
+        "change": "Link the A6 plan",
+        "check": "Validate dependencies and unique plan links"
+      },
+      {
+        "path": "docs/mvp.md",
+        "change": "Record the A6 decision",
+        "check": "Compare with the module contract"
+      },
+      {
+        "path": "data/README.md",
+        "change": "Document the contract",
+        "check": "Review examples and links"
+      },
+      {
+        "path": "data/schemas/panel.schema.json",
+        "change": "Define strict v1 fields",
+        "check": "npm test for A6"
+      },
+      {
+        "path": "data/schemas/run.schema.json",
+        "change": "Define strict v1 fields",
+        "check": "npm test for A6"
+      },
+      {
+        "path": "tools/src/validation/sampling.js",
+        "change": "Support panel and run log",
+        "check": "npm test for A6"
+      },
+      {
+        "path": "tests/sampling.test.js",
+        "change": "Exercise positive and negative cases",
+        "check": "npm test for A6"
+      },
+      {
+        "path": "tests/fixtures/synthetic/panels/example-panel.json",
+        "change": "Add synthetic example",
+        "check": "npm test for A6"
+      },
+      {
+        "path": "tests/fixtures/synthetic/runs/example-run.json",
+        "change": "Add synthetic example",
+        "check": "npm test for A6"
+      }
+    ],
+    "risks": [
+      "A shape check alone can miss invalid relationships."
+    ],
+    "recommendations": [
+      "Keep one contract and test the failure reason. Separate local checks from archive-wide validation."
+    ]
+  },
+  "postReview": {
+    "plan": "f1d72facebda26c41f7df263e2f9f8c5e08251b3",
+    "commit": "cb1fabe59eb5f9d7cfbbb55184a61c173d758b59",
+    "verdict": "approved",
+    "evidence": {
+      "R1": "Independent review approved. npm ci --ignore-scripts and offline npm test exited 0. 19 tests passed. Four source outcomes verified. Missing and duplicate checks, wrong revision, off-panel or unrelated findings failed. Retries retained one key. Clock eligibility remains in E1."
+    }
+  }
+}

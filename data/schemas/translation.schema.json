@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "statementId",
+    "targetLanguage",
+    "statementHash",
+    "translation"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "statementId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "targetLanguage": {
+      "const": "en"
+    },
+    "statementHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "translation": {
+      "$ref": "common.schema.json#/$defs/text"
+    }
+  }
+}

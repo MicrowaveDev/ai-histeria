@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "statementId": "agi-timeline",
+  "activeRevisionId": "first",
+  "revisions": [
+    {
+      "id": "first",
+      "inputHash": "9a66197c3648be9715818d5cbece6683ce4e44500f098e5a055bd0734e9acf49",
+      "methodologyId": "v0",
+      "promptVersion": "example-1",
+      "modelVersion": "example-1",
+      "date": "2026-12-05",
+      "pr": 1,
+      "direction": "neutral",
+      "scores": {
+        "scope": {
+          "value": 15,
+          "reason": "General capabilities are discussed."
+        },
+        "magnitude": {
+          "value": 12,
+          "reason": "A substantial change is implied."
+        },
+        "urgency": {
+          "value": 10,
+          "reason": "The horizon is two years."
+        },
+        "certainty": {
+          "value": 3,
+          "reason": "The speaker says may."
+        },
+        "lackOfSupport": {
+          "value": 7,
+          "reason": "No explicit support appears in the excerpt."
+        },
+        "emotionalIntensity": {
+          "value": 0,
+          "reason": "The language is measured."
+        }
+      },
+      "total": 47
+    }
+  ]
+}

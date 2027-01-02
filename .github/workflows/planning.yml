@@ -1,8 +1,11 @@
-name: MVP planning
+name: MVP planning and archive
 on:
   pull_request:
     paths:
       - 'planning/**'
+      - 'data/**'
+      - 'tests/**'
+      - 'tools/**'
       - 'docs/mvp.md'
       - 'package*.json'
       - '.github/workflows/planning.yml'
@@ -10,6 +13,9 @@ on:
     branches: [main]
     paths:
       - 'planning/**'
+      - 'data/**'
+      - 'tests/**'
+      - 'tools/**'
       - 'docs/mvp.md'
       - 'package*.json'
       - '.github/workflows/planning.yml'
@@ -27,3 +33,6 @@ jobs:
           node-version: 22
       - run: npm ci --ignore-scripts
       - run: npm test
+        env:
+          npm_config_offline: true
+      - run: npm run --silent hysteria -- validate --changed

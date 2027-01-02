@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "statementId",
+    "predictions"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "statementId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "predictions": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "modality",
+              "horizon",
+              "documentId",
+              "criterion",
+              "reviewDate"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "modality": {
+                "enum": [
+                  "conditional",
+                  "possible",
+                  "expected",
+                  "certain"
+                ]
+              },
+              "horizon": {
+                "$ref": "common.schema.json#/$defs/text"
+              },
+              "documentId": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "criterion": {
+                "$ref": "common.schema.json#/$defs/text"
+              },
+              "reviewDate": {
+                "$ref": "common.schema.json#/$defs/date"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "modality",
+              "horizon",
+              "documentId",
+              "untestableReason"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "modality": {
+                "enum": [
+                  "conditional",
+                  "possible",
+                  "expected",
+                  "certain"
+                ]
+              },
+              "horizon": {
+                "$ref": "common.schema.json#/$defs/text"
+              },
+              "documentId": {
+                "$ref": "common.schema.json#/$defs/id"
+              },
+              "untestableReason": {
+                "$ref": "common.schema.json#/$defs/text"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

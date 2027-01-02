@@ -1,0 +1,187 @@
+{
+  "title": "A3. People, organizations, sources and topics",
+  "source": "https://github.com/MicrowaveDev/ai-histeria/issues/6 and docs/mvp.md A3",
+  "scope": "Define people with dated roles, organizations, sources with HTTPS origins and material types, and topics. Share common schema definitions.",
+  "stages": [
+    {
+      "kind": "requirements",
+      "owner": "coordinator",
+      "orchestration": "Review the owner request and file map against BASE.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Define people with dated roles, organizations, sources with HTTPS origins and material types, and topics. Share common schema definitions.",
+          "check": "Resolve inclusive role dates. Reject reversed periods, missing participants, unknown organizations, topics and sources, or mismatched origins and types.",
+          "done": true
+        }
+      ]
+    },
+    {
+      "kind": "implementation",
+      "owner": "data",
+      "orchestration": "Start after the isolated approved PLAN commit. Use only mapped files.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "People, organizations, sources and topics",
+          "check": "Resolve inclusive role dates. Reject reversed periods, missing participants, unknown organizations, topics and sources, or mismatched origins and types.",
+          "done": true
+        }
+      ]
+    },
+    {
+      "kind": "verification",
+      "owner": "coordinator",
+      "orchestration": "Run clean installation and offline tests at IMPL.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Verify the contract on synthetic data.",
+          "check": "Resolve inclusive role dates. Reject reversed periods, missing participants, unknown organizations, topics and sources, or mismatched origins and types.",
+          "done": true
+        }
+      ]
+    },
+    {
+      "kind": "review",
+      "owner": "subagent",
+      "orchestration": "Check BASE through IMPL independently and repeat after fixes.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Review failure cases and scope.",
+          "check": "Resolve inclusive role dates. Reject reversed periods, missing participants, unknown organizations, topics and sources, or mismatched origins and types.",
+          "done": true
+        }
+      ]
+    }
+  ],
+  "preReview": {
+    "base": "fbbab9341be928aefb47ed26cbce5e0a35ba76fe",
+    "verdict": "approved",
+    "files": [
+      {
+        "path": "planning/plans/archive-registries.json",
+        "change": "Record scope and review evidence",
+        "check": "plan:ready and plan:done"
+      },
+      {
+        "path": "planning/roadmap.json",
+        "change": "Link the A3 plan",
+        "check": "Validate dependencies and unique plan links"
+      },
+      {
+        "path": "docs/mvp.md",
+        "change": "Record the A3 decision",
+        "check": "Compare with the module contract"
+      },
+      {
+        "path": "data/README.md",
+        "change": "Document the contract",
+        "check": "Review examples and links"
+      },
+      {
+        "path": "data/schemas/common.schema.json",
+        "change": "Define strict v1 fields",
+        "check": "npm test for A3"
+      },
+      {
+        "path": "data/schemas/event.schema.json",
+        "change": "Define strict v1 fields",
+        "check": "npm test for A3"
+      },
+      {
+        "path": "data/schemas/document.schema.json",
+        "change": "Define strict v1 fields",
+        "check": "npm test for A3"
+      },
+      {
+        "path": "data/schemas/statement.schema.json",
+        "change": "Define strict v1 fields",
+        "check": "npm test for A3"
+      },
+      {
+        "path": "data/schemas/person.schema.json",
+        "change": "Define strict v1 fields",
+        "check": "npm test for A3"
+      },
+      {
+        "path": "data/schemas/organization.schema.json",
+        "change": "Define strict v1 fields",
+        "check": "npm test for A3"
+      },
+      {
+        "path": "data/schemas/source.schema.json",
+        "change": "Define strict v1 fields",
+        "check": "npm test for A3"
+      },
+      {
+        "path": "data/schemas/topic.schema.json",
+        "change": "Define strict v1 fields",
+        "check": "npm test for A3"
+      },
+      {
+        "path": "tools/src/validation/records.js",
+        "change": "Support people, organizations, sources and topics",
+        "check": "npm test for A3"
+      },
+      {
+        "path": "tools/src/validation/registries.js",
+        "change": "Support people, organizations, sources and topics",
+        "check": "npm test for A3"
+      },
+      {
+        "path": "tests/registries.test.js",
+        "change": "Exercise positive and negative cases",
+        "check": "npm test for A3"
+      },
+      {
+        "path": "tests/fixtures/synthetic/people/example-guest.json",
+        "change": "Add synthetic example",
+        "check": "npm test for A3"
+      },
+      {
+        "path": "tests/fixtures/synthetic/people/example-host.json",
+        "change": "Add synthetic example",
+        "check": "npm test for A3"
+      },
+      {
+        "path": "tests/fixtures/synthetic/organizations/example-lab.json",
+        "change": "Add synthetic example",
+        "check": "npm test for A3"
+      },
+      {
+        "path": "tests/fixtures/synthetic/topics/agi.json",
+        "change": "Add synthetic example",
+        "check": "npm test for A3"
+      },
+      {
+        "path": "tests/fixtures/synthetic/sources/example-podcast.json",
+        "change": "Add synthetic example",
+        "check": "npm test for A3"
+      }
+    ],
+    "risks": [
+      "A shape check alone can miss invalid relationships."
+    ],
+    "recommendations": [
+      "Keep one contract and test the failure reason. Separate local checks from archive-wide validation."
+    ]
+  },
+  "postReview": {
+    "plan": "c63d5b60666baaf4cc0e037a5ac51a602473898f",
+    "commit": "ea4806c014b99b6fe197a6d3ddfbce254461ac95",
+    "verdict": "approved",
+    "evidence": {
+      "R1": "Independent review approved. npm ci --ignore-scripts and offline npm test exited 0. 12 tests passed. Inclusive and open-ended roles resolved. Bad role dates, unknown references, deceptive hosts, changed ports and forbidden types failed."
+    }
+  }
+}

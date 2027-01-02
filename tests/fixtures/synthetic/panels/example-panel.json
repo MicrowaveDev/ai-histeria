@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "id": "example-panel",
+  "revisions": [
+    {
+      "id": "pilot",
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "criteria": "All remarks by the guest in scheduled episodes.",
+      "schedule": "daily-utc",
+      "people": [
+        "example-guest"
+      ],
+      "sources": [
+        "example-podcast"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "id": "original",
+  "type": "video",
+  "sourceId": "example-podcast",
+  "url": "https://example.org/episode-42",
+  "publishedAt": "2026-12-03",
+  "language": "en",
+  "primary": true
+}

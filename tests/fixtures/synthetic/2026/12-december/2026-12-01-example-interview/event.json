@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "id": "2026-12-01-example-interview",
+  "type": "interview",
+  "title": "Example interview",
+  "date": "2026-12-01",
+  "dateBasis": "spoken",
+  "language": "en",
+  "participants": [
+    "example-host",
+    "example-guest"
+  ],
+  "organizations": [],
+  "tags": [
+    "agi"
+  ]
+}

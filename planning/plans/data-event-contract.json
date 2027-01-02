@@ -1,7 +1,7 @@
 {
   "title": "A1. Archive events and documents v1",
-  "source": "https://github.com/MicrowaveDev/ai-histeria/issues/3 — docs/mvp.md A1 and data/README.md",
-  "scope": "Event and document schemas, synthetic examples and offline checks. Registries, CLI, crawling, analysis and publication remain outside A1.",
+  "source": "https://github.com/MicrowaveDev/ai-histeria/issues/6 — owner decisions, Data v1 and docs/mvp.md A1 (planning #3)",
+  "scope": "Two strict Draft 2020-12 schemas and synthetic offline tests. Clarify A1–A6 and B1–B2 delivery in docs/mvp.md. Leave dependent work, raw key diagnostics, network access and publication out of A1.",
   "stages": [
     {
       "kind": "requirements",
@@ -12,33 +12,33 @@
           "refs": [
             "R1"
           ],
-          "text": "An event has a stable ID, version 1, language, date and date basis.",
+          "text": "Require explicit version 1, ID, type, English editorial title, date, basis, language and participants. Omitted organizations, tags and relatedEventIds read as empty lists in B1.",
           "check": "The interview fixture accepts spoken and publication. Reject an invalid calendar date, wrong version or extra field.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
             "R2"
           ],
-          "text": "An event holds several local documents with individual dates and links.",
+          "text": "Use separate local document files with explicit IDs matching stems, version, type, source ID, URL, publication date, language and primary flag. Allow multiple primary documents. Preserve unavailable links and distinguish edits affecting locators.",
           "check": "Accept an original and secondary transcript with distinct IDs. Reject duplicates within one event and allow reuse in another.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
             "R3"
           ],
-          "text": "Date corrections move the year and month directory while preserving the event key.",
+          "text": "Derive the directory from the current date and stable event ID. Preserve both event and document keys when correcting dates.",
           "check": "A December to January move preserves eventId and documentId. Reject the wrong month regardless of ID prefix.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
             "R4"
           ],
-          "text": "Checks run offline on synthetic material excluded from publication.",
+          "text": "Run synthetic English contract tests offline after installation alongside planning tests in CI. Document A1 decisions and the boundaries through B2.",
           "check": "After npm ci one documented test command runs positive and negative examples without APIs or an archive of real people.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -53,7 +53,7 @@
           ],
           "text": "Define event v1 JSON Schema.",
           "check": "Specify required fields, allowed values and rejection of unknown keys.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -61,7 +61,7 @@
           ],
           "text": "Define document v1 and check local uniqueness across the set.",
           "check": "The directory links two documents. Set validation catches duplicate IDs beyond single-file schema checks.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -69,7 +69,7 @@
           ],
           "text": "Test fixture paths against dates and directory names against IDs.",
           "check": "Moves use the event date and references use the stable ID.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -77,7 +77,7 @@
           ],
           "text": "Add a test command and clean installation instructions.",
           "check": "Tests read only local synthetic data and detect an invalid fixture.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -92,7 +92,7 @@
           ],
           "text": "Check the event schema.",
           "check": "The interview fixture accepts spoken and publication. Reject an invalid calendar date, wrong version or extra field.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -100,7 +100,7 @@
           ],
           "text": "Check uniqueness boundaries.",
           "check": "Accept an original and secondary transcript with distinct IDs. Reject duplicates within one event and allow reuse in another.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -108,7 +108,7 @@
           ],
           "text": "Check a year change.",
           "check": "A December to January move preserves eventId and documentId. Reject the wrong month regardless of ID prefix.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -116,7 +116,7 @@
           ],
           "text": "Check isolated execution.",
           "check": "After npm ci one documented test command runs positive and negative examples without APIs or an archive of real people.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -131,7 +131,7 @@
           ],
           "text": "Check an invalid date.",
           "check": "Reject February 31 even with correct string formatting.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -139,7 +139,7 @@
           ],
           "text": "Compare uniqueness across events.",
           "check": "Reject duplicates within an event and allow reuse across events.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -147,7 +147,7 @@
           ],
           "text": "Check the year boundary.",
           "check": "Document publication dates leave the event directory unchanged when the spoken date is known.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -155,11 +155,92 @@
           ],
           "text": "Check reproducibility and isolation.",
           "check": "Tests pass without tokens or real interviews.",
-          "done": false
+          "done": true
         }
       ]
     }
   ],
-  "preReview": null,
-  "postReview": null
+  "preReview": {
+    "base": "cfe49e1fb466fd32dca863524f047c2cbee5ff03",
+    "verdict": "approved",
+    "files": [
+      {
+        "path": "planning/plans/data-event-contract.json",
+        "change": "Record scope, map and independent reviews",
+        "check": "plan:ready and plan:done"
+      },
+      {
+        "path": "docs/mvp.md",
+        "change": "Clarify eight work packages and A1 decisions",
+        "check": "Compare dependencies and acceptance with the roadmap"
+      },
+      {
+        "path": "data/README.md",
+        "change": "Document fields, stable editions, unavailable URLs and test command",
+        "check": "Compare examples with schemas and run tests"
+      },
+      {
+        "path": "data/schemas/event.schema.json",
+        "change": "Close v1 event fields and constrain IDs, dates and lists",
+        "check": "R1 accepts both bases and rejects invalid fields"
+      },
+      {
+        "path": "data/schemas/document.schema.json",
+        "change": "Constrain document metadata and HTTPS links",
+        "check": "R2 covers calendar dates, source IDs and primary flags"
+      },
+      {
+        "path": "tests/fixtures/synthetic/2026/12-december/2026-12-01-example-interview/event.json",
+        "change": "Add synthetic interview",
+        "check": "R1 and R3 match the actual path"
+      },
+      {
+        "path": "tests/fixtures/synthetic/2026/12-december/2026-12-01-example-interview/documents/original.json",
+        "change": "Add synthetic original",
+        "check": "R2 verifies the local stem and source"
+      },
+      {
+        "path": "tests/fixtures/synthetic/2026/12-december/2026-12-01-example-interview/documents/transcript.json",
+        "change": "Add secondary edition",
+        "check": "R2 verifies distinct date and URL"
+      },
+      {
+        "path": "tests/event-contract.test.js",
+        "change": "Exercise schemas, local sets and date moves in memory with node:test",
+        "check": "Check specific failures and stable keys across years"
+      },
+      {
+        "path": "package.json",
+        "change": "Include contract tests alongside roadmap tests and add Ajv and ajv-formats",
+        "check": "npm test on Node 22"
+      },
+      {
+        "path": "package-lock.json",
+        "change": "Pin the test dependencies",
+        "check": "npm ci --ignore-scripts"
+      },
+      {
+        "path": ".github/workflows/planning.yml",
+        "change": "Include schema and test paths on PRs and main pushes",
+        "check": "Inspect both filters and check CI"
+      }
+    ],
+    "risks": [
+      "An ID prefix may predate a correction. A duplicate can be lost when constructing a map. Parsed JSON cannot prove raw key uniqueness."
+    ],
+    "recommendations": [
+      "Check calendar dates, local IDs before indexing and each failure reason. Keep the fixture harness separate from B1."
+    ]
+  },
+  "postReview": {
+    "plan": "a5f8892e9c4c1adc3cc7986e7f303a7f266e3c45",
+    "commit": "45e93d2ca795b95d7c2ea10154b1788c0d5b0e48",
+    "verdict": "approved",
+    "evidence": {
+      "R1": "Independent review approved. npm ci --ignore-scripts and offline npm test exited 0. Both date bases and leap day passed. Invalid dates, wrong version and inline documents failed.",
+      "R2": "Independent review approved. npm ci --ignore-scripts and offline npm test exited 0. Distinct editions, multiple primaries and cross-event reuse passed. Bad stems and local duplicates failed.",
+      "R3": "Independent review approved. npm ci --ignore-scripts and offline npm test exited 0. The January move retained keys. Old paths and duplicate copies failed.",
+      "R4": "Independent review approved. npm ci --ignore-scripts and offline npm test exited 0. 7 tests passed including roadmap checks. Reviewed CI filters and the eight work packages."
+    }
+  }
 }

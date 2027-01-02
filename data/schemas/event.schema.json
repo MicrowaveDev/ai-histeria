@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "id",
+    "type",
+    "title",
+    "date",
+    "dateBasis",
+    "language",
+    "participants"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/eventId"
+    },
+    "type": {
+      "enum": [
+        "speech",
+        "interview",
+        "post",
+        "publication"
+      ]
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "date": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "dateBasis": {
+      "enum": [
+        "spoken",
+        "publication"
+      ]
+    },
+    "language": {
+      "$ref": "common.schema.json#/$defs/language"
+    },
+    "participants": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 0,
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      }
+    },
+    "organizations": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 0,
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 0,
+      "items": {
+        "$ref": "common.schema.json#/$defs/id"
+      }
+    },
+    "relatedEventIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 0,
+      "items": {
+        "$ref": "common.schema.json#/$defs/eventId"
+      }
+    }
+  }
+}

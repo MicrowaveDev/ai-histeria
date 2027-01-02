@@ -6,7 +6,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "npm run roadmap:validate && node --test planning/roadmap.test.js",
+    "test": "npm run roadmap:validate && node --test planning/roadmap.test.js tests/*.test.js",
     "roadmap:validate": "app-master roadmap validate",
     "roadmap:status": "app-master roadmap status",
     "roadmap:next": "app-master roadmap next",
@@ -14,9 +14,15 @@
     "plan:new": "app-master plan new",
     "plan:ready": "app-master plan ready",
     "plan:done": "app-master plan done",
-    "requirements:search": "app-master requirements search"
+    "requirements:search": "app-master requirements search",
+    "hysteria": "node tools/src/cli/hysteria.js"
   },
   "devDependencies": {
     "@microwavedev/app-master": "https://codeload.github.com/MicrowaveDev/app-master/tar.gz/156b96fd1816efac1097c8b6640b65e0b3ac1bbf"
+  },
+  "dependencies": {
+    "ajv": "^8.21.0",
+    "ajv-formats": "^3.0.1",
+    "jsonc-parser": "^3.3.1"
   }
 }

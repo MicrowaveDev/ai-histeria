@@ -60,7 +60,7 @@
       "dependsOn": [
         "A1"
       ],
-      "plan": null
+      "plan": "plans/statement-references.json"
     },
     {
       "id": "A3",
@@ -70,7 +70,7 @@
       "dependsOn": [
         "A1"
       ],
-      "plan": null
+      "plan": "plans/archive-registries.json"
     },
     {
       "id": "A4",
@@ -80,7 +80,7 @@
       "dependsOn": [
         "A2"
       ],
-      "plan": null
+      "plan": "plans/editorial-revisions.json"
     },
     {
       "id": "A5",
@@ -90,7 +90,7 @@
       "dependsOn": [
         "A2"
       ],
-      "plan": null
+      "plan": "plans/prediction-outcomes.json"
     },
     {
       "id": "A6",
@@ -101,7 +101,7 @@
         "A2",
         "A3"
       ],
-      "plan": null
+      "plan": "plans/panel-runs.json"
     },
     {
       "id": "B1",
@@ -112,7 +112,7 @@
         "A2",
         "A3"
       ],
-      "plan": null
+      "plan": "plans/archive-reader.json"
     },
     {
       "id": "B2",
@@ -125,7 +125,7 @@
         "A5",
         "A6"
       ],
-      "plan": null
+      "plan": "plans/archive-integrity.json"
     },
     {
       "id": "B3",
