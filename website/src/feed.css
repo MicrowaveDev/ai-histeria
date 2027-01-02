@@ -1,4 +1,4 @@
-.E,.F,.G {
+.E,.F,:is(.G,.H) {
   --ink:#302416; --paper:#fff3d8; --signal:#a43516; --yellow:#ffda50;
   --display:'DM Sans Variable',sans-serif;
   --line:2px solid var(--ink);
@@ -47,7 +47,7 @@
 .desk .context { font-size:16px; font-weight:600; letter-spacing:0; margin:6px 0 18px }
 .return { margin-top:12px }
 .catalog div { justify-content:space-between; border-top:1px solid #d5c6ad; padding:10px 0; font-size:15px }
-.F .desk,.G .desk { max-width:1220px }
+.F .desk,:is(.G,.H) .desk { max-width:1220px }
 .F .intro { margin:20px 0 16px }
 .F .intro h1 { background:var(--yellow); padding:3px 12px 7px; border-radius:10px; transform:rotate(-1deg) }
 .columns { display:grid; grid-template-columns:43% 1fr; gap:30px; align-items:start }
@@ -118,7 +118,7 @@
 .desk .sheet .open { margin-top:12px }
 
 /* G keeps the simulated reading separate from the public evidence index. */
-.G .desk header { padding:18px 0; border:0 }
+:is(.G,.H) .desk header { padding:18px 0; border:0 }
 .demo-clock {
   display:grid; grid-template-columns:90px auto 1fr minmax(150px,21%); align-items:center;
   gap:clamp(18px,2.4vw,36px); padding:14px 28px;
@@ -138,16 +138,16 @@
 .demo-clock figure { margin:0; text-align:center }
 .demo-clock figure svg { width:100%; display:block }
 .demo-clock figcaption { font-size:13px; font-weight:700 }
-.G .desk .intro { margin:26px 0 12px }
-.G .intro h1 { font-size:34px }
-.G .topics { margin-bottom:18px }
-.G .desk .index .item { padding-block:16px }
+:is(.G,.H) .desk .intro { margin:26px 0 12px }
+:is(.G,.H) .intro h1 { font-size:34px }
+:is(.G,.H) .topics { margin-bottom:18px }
+:is(.G,.H) .desk .index .item { padding-block:16px }
 @media(max-width:1000px) {
   .demo-clock { grid-template-columns:70px auto 1fr 140px; gap:14px; padding:14px 18px }
   .movement span { font-size:14px }
 }
 @media(max-width:760px) {
-  .G .desk header { padding:12px 0 }
+  :is(.G,.H) .desk header { padding:12px 0 }
   .demo-clock { grid-template-columns:16% 1fr 34%; gap:9px; padding:12px 14px; border-radius:16px }
   .sample { gap:3px }
   .sample small { font-size:11px }
@@ -157,13 +157,59 @@
   .movement { grid-column:1/-1 }
   .movement b { font-size:18px }
   .movement span { font-size:13px; margin-top:3px }
-  .G .desk .intro { margin:20px 0 10px; gap:4px }
-  .G .intro h1 { font-size:26px }
-  .G .topics { margin-bottom:10px }
-  .G .desk .index .item { padding-block:13px }
+  :is(.G,.H) .desk .intro { margin:20px 0 10px; gap:4px }
+  :is(.G,.H) .intro h1 { font-size:26px }
+  :is(.G,.H) .topics { margin-bottom:10px }
+  :is(.G,.H) .desk .index .item { padding-block:13px }
 }
 
-.G .movement span+span { margin-top:1px }
+:is(.G,.H) .movement span+span { margin-top:1px }
 @media(max-width:850px) {
-  .G .desk .item:after { align-self:center }
+  :is(.G,.H) .desk .item:after { align-self:center }
+}
+
+/* H keeps the hands fixed above the decorative interference. */
+.H .demo-clock { grid-template-columns:154px 1fr minmax(140px,22%); padding:4px 24px; gap:22px }
+.H .movement small { display:block; margin-bottom:9px }
+.H .movement b {
+  display:inline; background:#ffdd52; box-decoration-break:clone; -webkit-box-decoration-break:clone;
+  padding:0 4px; font-size:clamp(20px,2.4vw,36px); line-height:1.16
+}
+.H .demo-clock .alarm { transform:none }
+.H [data-stage="1"] .hands { filter:drop-shadow(0 0 3px #ff8e1c) drop-shadow(0 0 6px #ffb620) }
+.H [data-stage="1"] .face { filter:drop-shadow(0 0 7px #ff7412) }
+.H .alarm:is([data-stage="2"],[data-stage="3"],[data-stage="4"]) {
+  --dial:#281b2d; --mark:#ffedbb; --light:#fff9b3; --split:#00e5f5
+}
+.H .alarm[data-stage="3"] { --dial:#53141f; --split:#ff422d; --case:#ff7935 }
+.H .alarm[data-stage="4"] { --dial:#730d1b; --split:#ff3018; --case:#ff4433 }
+.H .face { fill:var(--dial,#fffdf3) }
+.H .tick { stroke:var(--mark,currentColor) }
+.H .housing circle[r="82"] { fill:var(--case,#ffce39) }
+.H .hands { stroke:var(--light,currentColor) }
+.H .cut { filter:drop-shadow(-5px 0 #ff1877) drop-shadow(5px 0 var(--split)) }
+.H .cut,.H .static-line { transform:translateX(var(--shift)) }
+.H .cut ~ .hands { filter:drop-shadow(-3px 0 #ff265e) drop-shadow(3px 0 var(--split)) drop-shadow(0 0 2px #27101c) drop-shadow(0 0 2px #27101c) }
+@media(prefers-reduced-motion:no-preference) {
+  .H .cut,.H .static-line { animation:displace 3.8s steps(1,end) infinite }
+  .H [data-stage="4"] .housing { animation:tremor .45s linear infinite }
+  @keyframes displace {
+    0%,48%,87%,100% { transform:translateX(var(--shift)) }
+    8%,58%,92% { transform:translateX(var(--reverse)) }
+    14%,52%,97% { transform:translateX(calc(var(--shift)*.36)) }
+    20%,65% { transform:translateX(0) }
+  }
+  @keyframes tremor {
+    0%,100% { transform:translate(0) }
+    25% { transform:translate(2px,-1px) }
+    75% { transform:translate(-2px,1px) }
+  }
+}
+@media(max-width:760px) {
+  .H .demo-clock { grid-template-columns:32% 1fr; gap:10px; padding:12px 9px }
+  .H .demo-clock figure { display:none }
+  .H .movement { grid-column:2 }
+  .H .movement small { font-size:clamp(9px,2.7vw,12px); letter-spacing:0; margin-bottom:5px }
+  .H .movement b { font-size:18px }
+  .H .movement span { margin-top:6px; line-height:1.2; text-wrap:balance }
 }

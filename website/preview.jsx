@@ -8,7 +8,7 @@ import Reader from './src/Reader.jsx'
 
 const { NetworkProvider, usePreview, useNetwork, useRead, useSave, useAction } = createMockReact(React)
 const params = new URLSearchParams(location.search)
-const variant = ['B', 'C', 'D', 'E', 'F', 'G'].includes(params.get('v')) ? params.get('v') : 'A'
+const variant = ['B', 'C', 'D', 'E', 'F', 'G', 'H'].includes(params.get('v')) ? params.get('v') : 'A'
 const studio = params.has('studio') && parent !== window && location.origin === parent.location.origin
   && typeof parent.register === 'function' ? parent : null
 const clock = files['clock.json']
@@ -17,8 +17,23 @@ const model = {
   clock, history: files['history.json'], event: files['events/' + clock.eventId + '.json'],
   statement: files['statements/' + key + '.json'], panel: files['manifest.json'].panel
 }
-const isFeed = ['E', 'F', 'G'].includes(variant)
-const demo = variant === 'G' ? {
+const isFeed = ['E', 'F', 'G', 'H'].includes(variant)
+// Only the H scenario links shift the synthetic series. Leave the snapshot untouched.
+function analogDemo() {
+  const raw = params.get('level')
+  const intensity = /^(100|[1-9]?\d)$/.test(raw) ? Number(raw) : clock.intensity
+  if (intensity === clock.intensity) return {
+    intensity, time: clock.time, deltaSeconds: clock.deltaSeconds, history: model.history
+  }
+  const history = model.history.map(row => {
+    const value = Math.max(0, Math.min(100, row.intensity + intensity - clock.intensity))
+    const time = new Date((86400 - (100 - value)*9)*1000).toISOString().slice(11,19)
+    return { date: row.date, intensity: value, time }
+  })
+  return { intensity, history, time: history.at(-1).time, deltaSeconds: (intensity - history.at(-2).intensity)*9 }
+}
+
+const demo = variant === 'H' ? analogDemo() : variant === 'G' ? {
   time: clock.time, deltaSeconds: clock.deltaSeconds, history: model.history
 } : null
 const screens = isFeed ? {

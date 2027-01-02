@@ -92,8 +92,9 @@ The owner added three feed directions after the initial F1 comparison. Use the s
 | E · Paired cards | [Feed](http://127.0.0.1:4179/?v=E#feed) | [Review E](http://127.0.0.1:4179/studio.html?v=E#feed) |
 | F · Headline index | [Feed](http://127.0.0.1:4179/?v=F#feed) | [Review F](http://127.0.0.1:4179/studio.html?v=F#feed) |
 | G · Compact demo clock and headline index | [Feed](http://127.0.0.1:4179/?v=G#feed) | [Review G](http://127.0.0.1:4179/studio.html?v=G#feed) |
+| H · Analog interference and headline index | [Feed](http://127.0.0.1:4179/?v=H#feed) | [Review H](http://127.0.0.1:4179/studio.html?v=H#feed) |
 
-Use #pair/blood or #sources for a direct start. E shows both summaries inline. In F and G, selecting a desktop headline changes the adjacent preview. At 850 px and below a headline opens the comparison directly. Restrict the topic to Impact, open the second result and return. The filter and selection survive local navigation. Reload or Studio reset clears them. Only explicit outbound links open public pages. Real editorial paraphrases are review-only. They never enter the archive or the symbolic clock.
+Use #pair/blood or #sources for a direct start. E shows both summaries inline. In F, G and H, selecting a desktop headline changes the adjacent preview. At 850 px and below a headline opens the comparison directly. Restrict the topic to Impact, open the second result and return. The filter and selection survive local navigation. Reload or Studio reset clears them. Only explicit outbound links open public pages. Real editorial paraphrases are review-only. They never enter the archive or the symbolic clock.
 
 The independent visual first pass found a compressed heading, a detached mobile alarm and wrapping row numbers. The UX reviewer expected row selection to update the right panel. Rechecked corrected type, masthead, nonwrapping numerals, selection and the contextual limits beside each comparison. Small screens require scrolling in E to reach the action. The index in F prioritizes scanning. No direction is approved.
 
@@ -102,3 +103,19 @@ The independent visual first pass found a compressed heading, a detached mobile 
 The compact clock uses D's alarm and synthetic June 12–18 sample above F's feed. The sparkline shows the relative movement of seven readings, with the exact times available in its accessible description. The demo remains unchanged when readers filter or select news. It is absent from the source directory and pair details. Feedback belongs to the separate hysteria-f1-G project.
 
 Independent visual and UX first impressions separated the clock from the public comparisons. The relative label “Yesterday” confused readers alongside later publication dates. The revision gives the previous date and explains midnight. Mobile checks also led to a shorter chart caption and more room for its type. The independent walkthrough verified Impact → second comparison → return at 390 and 1440 px. At 320, 390 and 1366 px, the browser check requires two complete headlines in the initial viewport, including the shorter Studio iframe. Shorter screens may show fewer headlines. No design has been selected.
+
+### H review
+
+H keeps G’s unscored feed. Only the synthetic reading drives the alarm. The owner requested increasing interference toward midnight. The design decision remains open.
+
+| Intensity | Appearance | Preview | Studio |
+| --- | --- | --- | --- |
+| 0–25 | Quiet | [20](http://127.0.0.1:4179/?v=H&level=20) | [Review 20](http://127.0.0.1:4179/studio.html?v=H&level=20) |
+| 26–50 | Glow | [40](http://127.0.0.1:4179/?v=H&level=40) | [Review 40](http://127.0.0.1:4179/studio.html?v=H&level=40) |
+| 51–75 | Dark dial with displaced bands | [64](http://127.0.0.1:4179/?v=H&level=64) | [Review 64](http://127.0.0.1:4179/studio.html?v=H&level=64) |
+| 76–90 | Redder, wider breaks | [83](http://127.0.0.1:4179/?v=H&level=83) | [Review 83](http://127.0.0.1:4179/studio.html?v=H&level=83) |
+| 91–100 | Maximum breaks and casing tremor | [96](http://127.0.0.1:4179/?v=H&level=96) | [Review 96](http://127.0.0.1:4179/studio.html?v=H&level=96) |
+
+Omit level to use clock.intensity (64). Invalid values fall back to the snapshot. A scenario shifts the seven demo readings together, clamps each to 0–100 and recomputes time at nine seconds per point. At zero the last two readings coincide. The archive, reading list and filters stay independent. Studio keeps feedback separate by scenario.
+
+The hands account for seconds. Exact times are available to screen readers. Narrow layouts omit the trend. Reduced motion keeps the interference static. Independent first impressions highlighted the yellow shift and the separation from the feed. Reviewers had difficulty distinguishing the hands and identifying the comparison period. The revision strengthens hand contrast and names both dates. Near midnight the hands naturally overlap. A follow-up at 390 and 1440 px verified filter, selection, focus and return at 64 and 96.

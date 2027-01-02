@@ -59,21 +59,66 @@ function Bot({ color, happy }) {
   </svg>
 }
 
-export function Alarm() {
-  return <svg className="alarm" viewBox="-126 -119 252 239" aria-hidden="true">
-    <g fill="#ff7145" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+const cuts = [
+  [-88,7,9], [-46,9,-14], [-22,3,12], [-4,3,-9], [21,9,16], [47,5,-12], [73,6,8],
+  [-65,5,-12], [37,4,10], [-31,5,11], [60,6,-13], [88,4,9]
+]
+
+function Interference({ core, stage, intensity }) {
+  const scale = 0.75 + (intensity - 50) / 55
+  const bands = cuts.slice(0, [0,0,7,9,12][stage])
+  const ink = ['#00e7f2', '#ff2277', '#fff8ba']
+  const offset = (x, i) => ({
+    '--shift': x * scale + 'px', '--reverse': -x * scale * 1.25 + 'px',
+    animationDelay: -i * .17 + 's'
+  })
+  return <>
+    {bands.map(([y, height, x], i) => <React.Fragment key={y}>
+      <clipPath id={core + i}><rect x="-101" y={y} width="202" height={height}/></clipPath>
+      <g className="cut" clipPath={'url(#' + core + i + ')'} style={offset(x,i)}>
+        <use href={'#' + core}/>
+      </g>
+    </React.Fragment>)}
+    {Array.from({ length: 3 * bands.length + 3 }, (_, i) =>
+      <rect key={i} className="static-line" fill={ink[i%3]}
+        x={(i%3 ? 1 : -1) * (i%2 ? 50 : 78) - 15}
+        y={bands[i%bands.length][0] + Math.floor(i/bands.length)*4}
+        width={10 + i*19%35} height={i%4 ? 2 : 4} style={offset(i%2 ? -13 : 12, i%9)}/>)}
+  </>
+}
+
+function Hands({ time }) {
+  const [hours, minutes, seconds] = time.split(':').map(Number)
+  const minute = minutes + seconds / 60
+  const hour = hours % 12 + minute / 60
+  return <g className="hands" strokeLinecap="round" stroke="currentColor">
+    <path data-testid="minute" d="M0 7V-47" strokeWidth="6" transform={'rotate(' + minute*6 + ' 0 7)'}/>
+    <path data-testid="hour" d="M0 7V-27" strokeWidth="9" transform={'rotate(' + hour*30 + ' 0 7)'}/>
+    <circle cy="7" r="6" fill="#ff7145" strokeWidth="3"/>
+  </g>
+}
+
+export function Alarm({ analog }) {
+  const core = React.useId()
+  const stage = analog && [25,50,75,90,100].findIndex(limit => analog.intensity <= limit)
+  return <svg className="alarm" viewBox="-126 -119 252 239" data-stage={stage}
+    aria-hidden={analog ? undefined : true} role={analog && 'img'}
+    aria-label={analog && 'Synthetic clock reading ' + analog.time}>
+    <g id={core} className="housing" fill="#ff7145" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
       <path d="M-65 -74l20 30m110 -30L45 -44M0 -87v30M-13 -87h26"/>
       <path d="M-45 63l-18 37 39 -27M45 63l18 37 -39 -27" fill="#332616"/>
       <path d="M-96 -56a36 36 0 0 1 61 -37ZM96 -56a36 36 0 0 0 -61 -37Z"/>
       <circle cy="7" r="82" fill="#ffce39"/>
-      <circle cy="7" r="67" fill="#fffdf3"/>
+      <circle className="face" cy="7" r="67" fill="#fffdf3"/>
       {Array.from({ length: 12 }, (_, i) =>
-        <path key={i} d="M0 -51v6" transform={'rotate(' + i*30 + ' 0 7)'}/>)}
-      <path d="M-23 -29L0 7L-1.6 -25" strokeWidth="9" fill="none"/>
+        <path className="tick" key={i} d="M0 -51v6" transform={'rotate(' + i*30 + ' 0 7)'}/>)}
+      {!analog && <path d="M-23 -29L0 7L-1.6 -25" strokeWidth="9" fill="none"/>}
       <circle cy="7" r="7"/>
       <path d="M-24 26q24 30 48 0Z" fill="#ff997e"/>
       <path d="M-115 -48l14 9m-19 10 13 3M115 -48l-14 9m19 10 -13 3" fill="none"/>
     </g>
+    {stage >= 2 && <Interference core={core} stage={stage} intensity={analog.intensity}/>}
+    {analog && <Hands time={analog.time}/>}
   </svg>
 }
 

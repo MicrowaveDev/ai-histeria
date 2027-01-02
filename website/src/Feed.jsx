@@ -62,7 +62,8 @@ function Catalog({ sources }) {
   </>
 }
 
-function DemoClock({ time, deltaSeconds, history }) {
+function DemoClock({ time, deltaSeconds, history, intensity }) {
+  const analog = intensity === undefined ? null : { time, intensity }
   const previous = history.at(-2)
   const period = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
     .formatRange(new Date(history[0].date), new Date(history.at(-1).date))
@@ -72,14 +73,15 @@ function DemoClock({ time, deltaSeconds, history }) {
   const range = Math.max(...values) - low || 1
   const points = values.map((value, i) => [10 + 35 * i, 50 - 40 * (value - low) / range])
   return <section className="demo-clock" aria-label="Demo clock" data-testid="demo-clock">
-    <Alarm/>
-    <div className="sample">
+    <Alarm analog={analog || undefined}/>
+    {!analog && <div className="sample">
       <small>Demo clock</small>
       <strong>{time}</strong>
-    </div>
+    </div>}
     <div className="movement">
-      <b>{deltaSeconds} seconds closer to midnight</b>
-      <span>{day(previous.date)} at {previous.time} · Synthetic data only</span>
+      {analog && <small>Demo clock · {day(previous.date)}–{history.at(-1).date.slice(-2)}, {previous.date.slice(0,4)}</small>}
+      {deltaSeconds ? <b>{deltaSeconds} seconds closer to midnight</b> : <b>No change in 24 hours</b>}
+      {!analog && <span>{day(previous.date)} at {previous.time} · Synthetic data only</span>}
       <span>Midnight marks peak rhetoric, not risk.</span>
     </div>
     <figure>
@@ -111,7 +113,7 @@ export default function Feed({ variant, demo, review, read, id, text, navigate, 
       }}>{typeof label === 'string' ? text(label) : label}</a>
   }
   const back = link('feed', '← Back to feed', 'return')
-  const compact = variant === 'F' || variant === 'G'
+  const compact = variant !== 'E'
   const active = rows.find(row => row.id === selected) || rows[0]
   const [wide, setWide] = React.useState(() => matchMedia('(min-width:851px)').matches)
   React.useEffect(() => {

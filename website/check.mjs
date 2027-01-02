@@ -166,16 +166,22 @@ async function feedJourney(v, width, studio) {
   await check('feed')
   await frame.locator('.' + v + ' .desk').waitFor()
   await frame.locator('body').evaluate(el => { el.style.filter = 'grayscale(1)' })
-  const indexed = v === 'F' || v === 'G'
+  const indexed = v !== 'E'
+  const hasClock = v === 'G' || v === 'H'
   const wide = indexed && width > 850
   const demo = get('demo-clock')
-  const baseline = v === 'G' ? await demo.innerText() : ''
-  if (v === 'G') {
+  const baseline = hasClock ? await demo.innerText() : ''
+  if (hasClock) {
     assert.equal(await frame.locator('.alarm').count(), 1)
     assert.match(baseline, /Demo clock/i)
-    assert.match(baseline, /23:54:36/)
+    if (v === 'H') {
+      assert.doesNotMatch(baseline, /\d+:\d+/)
+      assert.equal(await frame.locator('.alarm').getAttribute('data-stage'), '2')
+    } else {
+      assert.match(baseline, /23:54:36/)
+      assert.match(baseline, /Synthetic data only/)
+    }
     assert.match(baseline, /36 seconds closer/)
-    assert.match(baseline, /Synthetic data only/)
     assert.match(baseline, /Midnight marks peak rhetoric/)
     assert.equal(await demo.locator('figure circle').count(), 7)
     assert.match(await frame.locator('.intro').innerText(), /Unscored paraphrases/)
@@ -185,7 +191,7 @@ async function feedJourney(v, width, studio) {
       const height = doc.documentElement.clientHeight
       return { height, count: titles.filter(title => title.getBoundingClientRect().bottom <= height).length }
     })
-    console.log('G first viewport', width, visible)
+    console.log(v, 'first viewport', width, visible)
     assert.ok(visible.count >= 2)
   } else assert.equal(await demo.count(), 0)
   if (indexed) assert.equal(await frame.locator('.item').count(), 10)
@@ -197,7 +203,7 @@ async function feedJourney(v, width, studio) {
     assert.equal(await get('select-' + target).getAttribute('aria-pressed'), 'true')
   }
   const action = (indexed && !wide ? 'item-' : 'open-') + 'pair/' + target
-  if (v === 'G') assert.equal(await demo.innerText(), baseline)
+  if (hasClock) assert.equal(await demo.innerText(), baseline)
   await get(action).focus()
   const y = await get(action).evaluate(el => el.ownerDocument.defaultView.scrollY)
   await page.keyboard.press('Enter')
@@ -210,7 +216,7 @@ async function feedJourney(v, width, studio) {
   assert.equal(await get('filter-Impact').getAttribute('aria-pressed'), 'true')
   assert.ok(await get(action).evaluate(el => el === el.ownerDocument.activeElement))
   assert.equal(await get(action).evaluate(el => el.ownerDocument.defaultView.scrollY), y)
-  if (v === 'G') assert.equal(await demo.innerText(), baseline)
+  if (hasClock) assert.equal(await demo.innerText(), baseline)
   await click('tab-sources')
   await check('sources')
   assert.equal(await frame.locator('.catalog a').count(), review.sources.length)
@@ -244,9 +250,45 @@ async function feedJourney(v, width, studio) {
   await page.close()
 }
 
+async function checkLevels(studio) {
+  const page = await browser.newPage({ viewport: { width: 1366, height: 844 }, reducedMotion: 'reduce' })
+  page.on('pageerror', e => errors.push(e.message))
+  page.setDefaultTimeout(5000)
+  const frame = studio ? page.frameLocator('iframe') : page
+  const clock = frame.getByTestId('demo-clock')
+  for (const [level, stage] of [[0,0],[25,0],[26,1],[50,1],[51,2],[64,2],[75,2],
+    [76,3],[90,3],[91,4],[100,4],[-1,2],[101,2],['bad',2]]) {
+    await page.goto(origin + '/' + (studio ? 'studio.html' : '') + '?v=H&level=' + level)
+    await clock.waitFor()
+    const value = Number.isInteger(level) && level >= 0 && level <= 100 ? level : 64
+    const seconds = 9 * (100 - value)
+    const time = new Date((86400 - seconds) * 1000).toISOString().slice(11,19)
+    const alarm = clock.locator('svg.alarm')
+    assert.equal(await alarm.getAttribute('data-stage'), String(stage))
+    assert.ok((await alarm.getAttribute('aria-label')).endsWith(time))
+    assert.equal(await alarm.locator('.cut').count(), [0,0,7,9,12][stage])
+    assert.equal(await alarm.evaluate(el => el.getAnimations({ subtree:true }).length), 0)
+    const copy = await clock.innerText()
+    assert.doesNotMatch(copy, /\d+:\d+/)
+    assert.ok(copy.includes(value === 0 ? 'No change' : Math.min(value,4)*9 + ' seconds closer'))
+    for (const [hand, unit] of [['minute', 10], ['hour', 120]]) {
+      const angle = await frame.getByTestId(hand).evaluate(el => el.transform.baseVal.getItem(0).angle)
+      assert.ok(Math.abs(angle - (360 - seconds/unit) % 360) < .001)
+    }
+    await page.emulateMedia({ reducedMotion:'no-preference' })
+    const animations = await alarm.evaluate(el => [...new Set(el.getAnimations({ subtree:true }).map(a => a.animationName))])
+    assert.equal(animations.includes('displace'), stage >= 2)
+    assert.equal(animations.includes('tremor'), stage === 4)
+    await page.emulateMedia({ reducedMotion:'reduce' })
+  }
+  console.log('H', studio ? 'Studio' : 'direct', '14 level cases, hand angles and motion')
+  await page.close()
+}
+
 try {
   checkResearch()
-  for (const v of ['G','E','F']) for (const width of [320,390,1366])
+  for (const studio of [false,true]) await checkLevels(studio)
+  for (const v of ['H','G','E','F']) for (const width of [320,390,1366])
     for (const studio of [false,true]) await feedJourney(v, width, studio)
   for (const v of ['A','B','C','D']) for (const width of [320,390,1366])
     for (const studio of [false,true]) await journey(v, width, studio)
