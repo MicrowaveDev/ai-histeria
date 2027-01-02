@@ -29,7 +29,7 @@
           ],
           "text": "Predictions and outcomes",
           "check": "Reject duplicate IDs, unknown predictions or documents, and definitive verdicts for untestable claims. Preserve conditional modality.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -44,7 +44,7 @@
           ],
           "text": "Verify the contract on synthetic data.",
           "check": "Reject duplicate IDs, unknown predictions or documents, and definitive verdicts for untestable claims. Preserve conditional modality.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -59,7 +59,7 @@
           ],
           "text": "Review failure cases and scope.",
           "check": "Reject duplicate IDs, unknown predictions or documents, and definitive verdicts for untestable claims. Preserve conditional modality.",
-          "done": false
+          "done": true
         }
       ]
     }
@@ -126,5 +126,12 @@
       "Keep one contract and test the failure reason. Separate local checks from archive-wide validation."
     ]
   },
-  "postReview": null
+  "postReview": {
+    "plan": "ec5f8ace1134a6167e281867df06c3d5ee912da2",
+    "commit": "9ff19e008a945ee409e47af1cc43d83fd4798b7a",
+    "verdict": "approved",
+    "evidence": {
+      "R1": "Independent review approved. npm ci --ignore-scripts and offline npm test exited 0. 17 tests passed. Both forecast branches accepted. Mixed criteria, uncited sources, broken links and definitive outcomes without criteria failed."
+    }
+  }
 }
