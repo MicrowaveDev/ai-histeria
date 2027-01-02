@@ -1,5 +1,5 @@
 import { lstatSync, readdirSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, sep } from 'node:path'
 import { readRecord, fail } from './json.js'
 import { rolesAt } from '../validation/registries.js'
 
@@ -37,7 +37,7 @@ export function readArchive(root = 'data') {
       fail(dir, 'unexpected-entry')
     }
     for (const file of files(dir)) {
-      const parts = file.slice(dir.length + 1).split('/')
+      const parts = file.slice(dir.length + 1).split(sep)
       const stem = parts.pop().slice(0, -5)
       if (name !== 'archive') {
         if (parts.length) fail(file, 'invalid-registry-path')
