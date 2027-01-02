@@ -1,0 +1,135 @@
+{
+  "title": "A2. Statements and source references",
+  "source": "https://github.com/MicrowaveDev/ai-histeria/issues/6 and docs/mvp.md A2",
+  "scope": "Define quotations, explicit passage languages and local document references. Share strict schema loading and locator checks with later stages.",
+  "stages": [
+    {
+      "kind": "requirements",
+      "owner": "coordinator",
+      "orchestration": "Review the owner request and file map against BASE.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Define quotations, explicit passage languages and local document references. Share strict schema loading and locator checks with later stages.",
+          "check": "Two speakers can cite one document. Reject missing local documents, non-participants, invalid intervals, empty references and zero paragraphs.",
+          "done": true
+        }
+      ]
+    },
+    {
+      "kind": "implementation",
+      "owner": "data",
+      "orchestration": "Start after the isolated approved PLAN commit. Use only mapped files.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Statements and source references",
+          "check": "Two speakers can cite one document. Reject missing local documents, non-participants, invalid intervals, empty references and zero paragraphs.",
+          "done": false
+        }
+      ]
+    },
+    {
+      "kind": "verification",
+      "owner": "coordinator",
+      "orchestration": "Run clean installation and offline tests at IMPL.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Verify the contract on synthetic data.",
+          "check": "Two speakers can cite one document. Reject missing local documents, non-participants, invalid intervals, empty references and zero paragraphs.",
+          "done": false
+        }
+      ]
+    },
+    {
+      "kind": "review",
+      "owner": "subagent",
+      "orchestration": "Check BASE through IMPL independently and repeat after fixes.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Review failure cases and scope.",
+          "check": "Two speakers can cite one document. Reject missing local documents, non-participants, invalid intervals, empty references and zero paragraphs.",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "preReview": {
+    "base": "f2242885a749caf7a00f5ed1c4df2fa946525ca1",
+    "verdict": "approved",
+    "files": [
+      {
+        "path": "planning/plans/statement-references.json",
+        "change": "Record scope and review evidence",
+        "check": "plan:ready and plan:done"
+      },
+      {
+        "path": "planning/roadmap.json",
+        "change": "Link the A2 plan",
+        "check": "Validate dependencies and unique plan links"
+      },
+      {
+        "path": "docs/mvp.md",
+        "change": "Record the A2 decision",
+        "check": "Compare with the module contract"
+      },
+      {
+        "path": "data/README.md",
+        "change": "Document the contract",
+        "check": "Review examples and links"
+      },
+      {
+        "path": "data/schemas/statement.schema.json",
+        "change": "Define strict v1 fields",
+        "check": "npm test for A2"
+      },
+      {
+        "path": "tools/src/validation/records.js",
+        "change": "Support statements and source references",
+        "check": "npm test for A2"
+      },
+      {
+        "path": "tests/event-contract.test.js",
+        "change": "Exercise positive and negative cases",
+        "check": "npm test for A2"
+      },
+      {
+        "path": "tests/statement.test.js",
+        "change": "Exercise positive and negative cases",
+        "check": "npm test for A2"
+      },
+      {
+        "path": "tests/fixtures/synthetic/2026/12-december/2026-12-01-example-interview/statements/agi-timeline.json",
+        "change": "Add synthetic example",
+        "check": "npm test for A2"
+      },
+      {
+        "path": "tests/fixtures/synthetic/2026/12-december/2026-12-01-example-interview/statements/jobs.json",
+        "change": "Add synthetic example",
+        "check": "npm test for A2"
+      },
+      {
+        "path": ".github/workflows/planning.yml",
+        "change": "Support statements and source references",
+        "check": "npm test for A2"
+      }
+    ],
+    "risks": [
+      "A shape check alone can miss invalid relationships."
+    ],
+    "recommendations": [
+      "Keep one contract and test the failure reason. Separate local checks from archive-wide validation."
+    ]
+  },
+  "postReview": null
+}
