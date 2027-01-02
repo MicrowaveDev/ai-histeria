@@ -29,7 +29,7 @@
           ],
           "text": "People, organizations, sources and topics",
           "check": "Resolve inclusive role dates. Reject reversed periods, missing participants, unknown organizations, topics and sources, or mismatched origins and types.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -44,7 +44,7 @@
           ],
           "text": "Verify the contract on synthetic data.",
           "check": "Resolve inclusive role dates. Reject reversed periods, missing participants, unknown organizations, topics and sources, or mismatched origins and types.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -59,7 +59,7 @@
           ],
           "text": "Review failure cases and scope.",
           "check": "Resolve inclusive role dates. Reject reversed periods, missing participants, unknown organizations, topics and sources, or mismatched origins and types.",
-          "done": false
+          "done": true
         }
       ]
     }
@@ -176,5 +176,12 @@
       "Keep one contract and test the failure reason. Separate local checks from archive-wide validation."
     ]
   },
-  "postReview": null
+  "postReview": {
+    "plan": "c63d5b60666baaf4cc0e037a5ac51a602473898f",
+    "commit": "ea4806c014b99b6fe197a6d3ddfbce254461ac95",
+    "verdict": "approved",
+    "evidence": {
+      "R1": "Independent review approved. npm ci --ignore-scripts and offline npm test exited 0. 12 tests passed. Inclusive and open-ended roles resolved. Bad role dates, unknown references, deceptive hosts, changed ports and forbidden types failed."
+    }
+  }
 }
