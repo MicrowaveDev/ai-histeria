@@ -54,7 +54,7 @@ npm test
 npm run preview
 ```
 
-Install dependencies and the matching browser before going offline. The preview serves website/dist on loopback port 4179. This directory is entirely synthetic and must never be deployed. Only src/ contains reusable presentation. The website lock pins the Studio package separately from root planning.
+Install dependencies and the matching browser before going offline. The preview serves website/dist on loopback port 4179. This directory contains synthetic examples and a separate unscored public reading list for local review only. Never deploy it. Only src/ contains reusable presentation. The website lock pins the Studio package separately from root planning.
 
 | Direction | Standalone | Studio |
 | --- | --- | --- |
@@ -82,3 +82,16 @@ The owner requested another exploration inspired by a robot explainer and [Codex
 Independent visual review saw the movement and robot pair first in C, and time and alarm in D. The initial D alarm obscured the year at 320 px and history dates wrapped unevenly at 390. Moving the alarm below the date and splitting month and day fixed both in Chromium. Independent UX review found the quote versus panel scores ambiguous. C now labels old and new quotes separately from the panel. D names the driver beside the quote action. Its three statistics are static. The clock in C may require scrolling on a phone.
 
 The outgoing score and individual averages in C illustrate the fixed reason text in this snapshot. They are editorial examples, not a general calculation. Future exports need structured contributions for arbitrary comparisons. No direction has been selected.
+
+### Evidence feed review
+
+The owner added two feed directions after the initial F1 comparison. Use the same build and server commands. The [research notes and page map](../docs/feed-research.md) explain the ten pairs, recurring sources and future archive mapping.
+
+| Direction | Standalone | Studio |
+| --- | --- | --- |
+| E · Paired cards | [Feed](http://127.0.0.1:4179/?v=E#feed) | [Review E](http://127.0.0.1:4179/studio.html?v=E#feed) |
+| F · Headline index | [Feed](http://127.0.0.1:4179/?v=F#feed) | [Review F](http://127.0.0.1:4179/studio.html?v=F#feed) |
+
+Use #pair/blood or #sources for a direct start. E shows both summaries inline. In F, selecting a desktop headline changes the adjacent preview. At 850 px and below a headline opens the comparison directly. Restrict the topic to Impact, open the second result and return. The filter and selection survive local navigation. Reload or Studio reset clears them. Only explicit outbound links open public pages. Real editorial paraphrases are review-only. They never enter the archive or the symbolic clock.
+
+The independent visual first pass found a compressed heading, a detached mobile alarm and wrapping row numbers. The UX reviewer expected row selection to update the right panel. Rechecked corrected type, masthead, nonwrapping numerals, selection and the contextual limits beside each comparison. Small screens require scrolling in E to reach the action. The index in F prioritizes scanning. No direction is approved.

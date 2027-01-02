@@ -59,7 +59,7 @@ function Bot({ color, happy }) {
   </svg>
 }
 
-function Alarm() {
+export function Alarm() {
   return <svg className="alarm" viewBox="-126 -119 252 239" aria-hidden="true">
     <g fill="#ff7145" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
       <path d="M-65 -74l20 30m110 -30L45 -44M0 -87v30M-13 -87h26"/>

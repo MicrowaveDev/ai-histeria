@@ -1,0 +1,118 @@
+.E,.F {
+  --ink:#302416; --paper:#fff3d8; --signal:#a43516; --yellow:#ffda50;
+  --display:'DM Sans Variable',sans-serif;
+  --line:2px solid var(--ink);
+  --lift:4px 5px 0 var(--ink);
+  background:var(--paper); color:var(--ink); min-height:100vh; padding:0 5vw 64px;
+  overflow-wrap:anywhere
+}
+.desk { max-width:940px; margin:auto }
+.desk header { padding:24px 0 18px; border-bottom:var(--line) }
+.desk .brand { white-space:nowrap; font-weight:1000; gap:14px }
+.desk .alarm { position:static; width:68px; margin:0 }
+.desk nav { gap:10px }
+.desk :is(.tab,.open,button) {
+  background:#fffdf6; color:inherit; border:var(--line); border-radius:32px;
+  box-shadow:2px 3px; padding:8px 18px; font-size:16px; font-weight:800
+}
+.desk :is(.tab[aria-current],button[aria-pressed=true]) { background:var(--yellow); text-decoration:underline 2px; text-underline-offset:4px }
+.desk :is(.tab,.open,button):hover { background:#ffbe95; text-decoration:none }
+.desk :is(.tab,.open,button):active { box-shadow:none; transform:translate(2px,2px) }
+.desk .intro,.topics,.byline,.credit,.catalog div { display:flex; flex-wrap:wrap; gap:12px; align-items:center }
+.desk .intro { justify-content:space-between; margin:26px 0 18px }
+.desk h1,.desk h2 { font-weight:950; letter-spacing:-.05em; line-height:1.04 }
+.desk h1 { font-size:clamp(34px,4vw,48px) }
+.intro h1 { margin:0 }
+.intro > span,.credit,.locator,.trail,.item time { font-size:14px; color:#614f39 }
+.topics { margin-bottom:26px }
+.topics small { margin-left:auto; letter-spacing:.3px }
+.sheet { border:var(--line); border-radius:21px; box-shadow:var(--lift); background:#fffef9;
+  padding:clamp(20px,2.4vw,32px); margin:0 0 26px; max-width:none }
+.sheet h2 { font-size:clamp(31px,3.2vw,44px); margin:16px 0 20px; text-wrap:initial }
+.byline { font:600 13px ui-monospace,monospace }
+.desk [data-topic] { display:inline-block; padding:5px 10px; font:bold 13px monospace; background:#a7dafa; border:1.5px solid; border-radius:7px; transform:rotate(-2deg) }
+.desk [data-topic="Models"] { background:#ffb8d0 }
+.desk [data-topic="Impact"] { background:#b9ebc4 }
+.evidence { display:grid; grid-template-columns:1fr 1fr; gap:16px }
+.evidence section { padding:18px; border-radius:14px; background:#fff1bf; display:flex; flex-direction:column }
+.evidence section+section { background:#d8edff }
+.sheet h3 { margin:0; font-size:19px; font-weight:900; letter-spacing:-.03em }
+.sheet p { margin:6px 0 16px; max-width:none }
+.credit { margin-top:auto; gap:4px 14px; justify-content:space-between }
+.desk :is(.credit,.limits,.catalog) a { font-size:15px; color:var(--ink); padding:3px 0; text-decoration:underline; text-underline-offset:3px }
+.locator { margin-top:8px }
+.desk .open { margin-top:20px; background:#ff9162 }
+.open:after { content:' →'; margin-left:12px }
+.limits { margin-top:22px; border-top:2px dashed #bda98f; padding-top:20px }
+.desk .context { font-size:16px; font-weight:600; letter-spacing:0; margin:6px 0 18px }
+.return { margin-top:12px }
+.catalog div { justify-content:space-between; border-top:1px solid #d5c6ad; padding:10px 0; font-size:15px }
+.F .desk { max-width:1220px }
+.F .intro { margin:20px 0 16px }
+.F .intro h1 { background:var(--yellow); padding:3px 12px 7px; border-radius:10px; transform:rotate(-1deg) }
+.columns { display:grid; grid-template-columns:43% 1fr; gap:30px; align-items:start }
+.feature { position:sticky; top:16px }
+.feature .sheet { background:#fffdf6; padding:24px }
+.feature .evidence { grid-template-columns:1fr; gap:12px }
+.feature .sheet h2 { font-size:34px }
+.feature .sheet p { margin:4px 0 8px; font-size:16px }
+.feature .evidence section { padding:14px 18px }
+.index { border-top:var(--line) }
+.desk .index .item { display:flex; font-weight:650; text-align:left; box-shadow:none; border-radius:0; border:0; background:none; width:100%; gap:20px; border-bottom:var(--line); padding:22px 4px; align-items:start }
+.desk .index .item:is(:hover,:active) { background:#ffe79e; transform:none; text-decoration:none }
+.item time { margin-left:6px; font-weight:500 }
+.serial { white-space:nowrap; flex:0 0 34px; font-variant-numeric:tabular-nums; font:900 26px/1.1 var(--display); letter-spacing:-1px }
+.item strong { display:block; font-size:clamp(22px,2vw,30px); letter-spacing:-.04em; font-weight:900; line-height:1.1; margin:10px 0 6px }
+@media(max-width:850px) {
+  .desk header { padding:14px 0; gap:14px }
+  .desk nav { width:auto; order:0 }
+  .desk .alarm { width:50px }
+  .desk .brand { gap:9px }
+  .columns { display:block }
+  .feature { display:none }
+  .topics small { margin:4px 0 0; width:100% }
+  .desk .intro { margin:18px 0 14px; gap:6px }
+  .desk .topics { gap:10px; margin-bottom:14px }
+  .desk :is(button,.tab) { font-size:15px; padding:7px 14px }
+  .desk .sheet { padding:18px }
+  .desk .index .item { padding:18px 0; gap:10px }
+}
+@media(max-width:680px) {
+  .evidence { grid-template-columns:1fr; gap:12px }
+  .evidence section { padding:13px }
+  .sheet p { font-size:16px; margin:4px 0 10px }
+  .desk h2 { font-size:29px; margin:14px 0 }
+  .desk .open { font-size:15px; margin-top:14px }
+  .desk .brand { font-size:24px; letter-spacing:-1.3px; gap:6px }
+  .desk .alarm { width:38px }
+  .desk nav { gap:6px }
+  .desk :is(button,.tab) { padding:8px 10px; font-size:14px }
+  .desk .credit { font-size:13px }
+  .desk .byline { gap:6px; font-size:12px }
+}
+@media(max-width:370px) {
+  .desk .brand { font-size:21px }
+  .desk .alarm { width:32px }
+  .desk :is(button,.tab) { padding:7px 8px; font-size:13px }
+  .desk .topics { gap:7px }
+  .desk .sheet { padding:13px }
+  .desk .open { padding:8px 11px }
+}
+
+.desk .index .item[aria-pressed=true] { background:#ffdf70; text-decoration:none }
+.desk .item:after { content:'→'; margin-left:auto; padding-right:6px; font-size:22px }
+.desk .item[aria-pressed=true]:after { content:'➜' }
+.desk .item span:nth-child(2) { flex:1 }
+.desk .item .serial { font-variant-numeric:tabular-nums }
+.desk .tab,.desk .open { line-height:1.35 }
+@media(max-width:680px) {
+  .desk .item .serial { flex-basis:23px; font-size:18px }
+  .desk .item:after { padding:0; font-size:18px }
+  .desk .intro { gap:8px; margin:14px 0 10px }
+  .intro > span { font-size:13px }
+  .desk .intro h1 { font-size:28px }
+  .desk .item strong { font-size:21px }
+}
+.desk .sheet .scope { margin:14px 0 0; font-size:15px; font-weight:700; line-height:1.35 }
+.qualifier { display:block; font-size:14px; margin-top:5px; line-height:1.35 }
+.desk .sheet .open { margin-top:12px }

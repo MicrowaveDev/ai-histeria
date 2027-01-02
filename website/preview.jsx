@@ -2,11 +2,13 @@ import React, { useEffect, useLayoutEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createMockReact } from '@microwavedev/app-master/react'
 import files from '../tests/fixtures/f1/snapshot.json'
+import review from './review.json'
+import Feed from './src/Feed.jsx'
 import Reader from './src/Reader.jsx'
 
 const { NetworkProvider, usePreview, useNetwork, useRead, useSave, useAction } = createMockReact(React)
 const params = new URLSearchParams(location.search)
-const variant = ['B', 'C', 'D'].includes(params.get('v')) ? params.get('v') : 'A'
+const variant = ['B', 'C', 'D', 'E', 'F'].includes(params.get('v')) ? params.get('v') : 'A'
 const studio = params.has('studio') && parent !== window && location.origin === parent.location.origin
   && typeof parent.register === 'function' ? parent : null
 const clock = files['clock.json']
@@ -15,14 +17,18 @@ const model = {
   clock, history: files['history.json'], event: files['events/' + clock.eventId + '.json'],
   statement: files['statements/' + key + '.json'], panel: files['manifest.json'].panel
 }
-const screens = {
+const isFeed = variant === 'E' || variant === 'F'
+const screens = isFeed ? {
+  feed: 'Feed', sources: 'Sources',
+  ...Object.fromEntries(review.pairs.map(row => ['pair/' + row.id, row.title]))
+} : {
   clock: 'Clock', ['quote/' + key]: 'Quotation', ['original/' + key]: 'Original',
   changes: 'Changes', compare: 'Comparison', correction: 'Correction', saved: 'Note'
 }
 const ids = [...Object.keys(screens), 'missing']
-const route = (value = location.hash.slice(1) || 'clock') => ids.includes(value) ? value : 'missing'
+const route = (value = location.hash.slice(1) || ids[0]) => ids.includes(value) ? value : 'missing'
 const initialId = route(studio?.register([['Reader', screens]]) || undefined)
-const seed = () => ({ draft: '', saved: '' })
+const seed = () => isFeed ? { topic: 'All' } : { draft: '', saved: '' }
 history.scrollRestoration = 'manual'
 
 function Page({ view, navigate, text }) {
@@ -36,11 +42,14 @@ function Page({ view, navigate, text }) {
   })
   useLayoutEffect(() => {
     if (!read.ready && !read.error) return
-    const { focus, y } = history.state || {}
+    const { focus, y } = (isFeed && id === 'feed' ? data.returnTo : history.state) || {}
     const target = [...document.links].find(a => a.dataset.testid === focus)
     ;(target || document.querySelector('main'))?.focus({ preventScroll: true })
     scrollTo(0, y || 0)
   }, [read.ready, read.error, id])
+  if (isFeed) return <Feed {...{ variant, review, read, id, text, navigate }} topic={data.topic}
+    selected={data.selected} choose={selected => setData({ topic: data.topic, selected })}
+    filter={topic => setData({ topic })}/>
   return <Reader selectDay={day => setData({ ...data, day })} {...{ variant, model, read, text, data, action, navigate }} screen={id.split('/')[0]}
     setDraft={draft => setData({ ...data, draft })} save={() => action.run(save)} />
 }
@@ -51,6 +60,9 @@ function Preview() {
     onModeChange: mode => studio?.networkChanged(mode) })
   const [copy, update] = useState({ changes: {}, editing: false })
   function navigate(next, focus) {
+    if (next === view.id) { scrollTo(0, 0); return }
+    if (isFeed && view.id === 'feed' && next !== 'feed')
+      view.setData(prev => ({ ...prev, returnTo: { focus, y: scrollY } }))
     if (!studio) {
       history.replaceState({ focus, y: scrollY }, '')
       history.pushState(null, '', '#' + next)

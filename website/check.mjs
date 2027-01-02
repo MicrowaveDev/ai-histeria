@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import review from './review.json' with { type: 'json' }
 import { chromium } from 'playwright'
 import { preview } from 'vite'
 
@@ -118,7 +119,111 @@ async function journey(v, width, studio) {
   await page.close()
 }
 
+function checkResearch() {
+  assert.equal(review.reviewOnly, true)
+  assert.equal(review.pairs.length, 10)
+  assert.equal(new Set(review.pairs.map(row => row.id)).size, 10)
+  assert.equal(new Set(review.sources.map(row => row.url)).size, 24)
+  for (const source of review.sources) {
+    assert.ok(source.name && source.role && source.focus)
+    assert.equal(new URL(source.url).protocol, 'https:')
+  }
+  for (const [index, pair] of review.pairs.entries()) {
+    assert.ok(pair.limit && pair.scope && pair.method && pair.title && pair.topic)
+    assert.match(pair.id, /^[a-z0-9-]+$/)
+    assert.notEqual(pair.claim.by, pair.check.by)
+    assert.notEqual(pair.claim.url, pair.check.url)
+    if (index) assert.ok(pair.check.date <= review.pairs[index - 1].check.date)
+    for (const item of [pair.claim, pair.check]) {
+      assert.equal(new URL(item.url).protocol, 'https:')
+      assert.ok(item.by && item.summary && item.location)
+      assert.equal(new Date(item.date).toISOString().slice(0,10), item.date)
+    }
+  }
+}
+
+async function feedJourney(v, width, studio) {
+  const page = await browser.newPage({ viewport: { width, height: 844 }, reducedMotion: 'reduce', hasTouch: width < 500 })
+  page.setDefaultTimeout(5000)
+  page.on('pageerror', e => errors.push(e.message))
+  await page.context().route('**/*', route => {
+    const url = route.request().url()
+    if (new URL(url).origin === origin && route.request().method() === 'GET') return route.continue()
+    errors.push(url)
+    return route.abort()
+  })
+  const url = origin + '/' + (studio ? 'studio.html' : '') + '?v=' + v
+  await page.goto(url)
+  const frame = studio ? page.frameLocator('iframe') : page
+  const get = id => frame.getByTestId(id)
+  const click = id => width < 500 ? get(id).tap() : get(id).click()
+  const check = async id => {
+    const main = get('page-' + id)
+    await main.waitFor()
+    assert.ok(await main.evaluate(el => el.ownerDocument.body.scrollWidth <= el.ownerDocument.documentElement.clientWidth))
+    assert.ok(!(await main.innerText()).includes('Mira Vale'))
+  }
+  await check('feed')
+  await frame.locator('.' + v + ' .desk').waitFor()
+  await frame.locator('body').evaluate(el => { el.style.filter = 'grayscale(1)' })
+  const wide = v === 'F' && width > 850
+  if (v === 'F') assert.equal(await frame.locator('.item').count(), 10)
+  else assert.equal(await frame.locator('.sheet').count(), 10)
+  await click('filter-Impact')
+  const target = 'office'
+  if (wide) {
+    await click('select-' + target)
+    assert.equal(await get('select-' + target).getAttribute('aria-pressed'), 'true')
+  }
+  const action = (v === 'F' && !wide ? 'item-' : 'open-') + 'pair/' + target
+  await get(action).focus()
+  const y = await get(action).evaluate(el => el.ownerDocument.defaultView.scrollY)
+  await page.keyboard.press('Enter')
+  await check('pair/' + target)
+  assert.match(page.url(), /#pair\/office$/)
+  if (studio) await click('return-feed')
+  else await page.goBack()
+  await check('feed')
+  assert.equal(await get('filter-Impact').getAttribute('aria-pressed'), 'true')
+  assert.ok(await get(action).evaluate(el => el === el.ownerDocument.activeElement))
+  assert.equal(await get(action).evaluate(el => el.ownerDocument.defaultView.scrollY), y)
+  await click('tab-sources')
+  await check('sources')
+  assert.equal(await frame.locator('.catalog a').count(), review.sources.length)
+  await click('return-feed')
+  await click('filter-All')
+  for (const pair of review.pairs) {
+    if (wide) await click('select-' + pair.id)
+    const prefix = v === 'F' && !wide ? 'item-' : 'open-'
+    await click(prefix + 'pair/' + pair.id)
+    await check('pair/' + pair.id)
+    assert.ok((await frame.locator('.limits').innerText()).includes(pair.limit))
+    for (const side of ['claim','check']) {
+      const anchor = get(side + '-' + pair.id)
+      assert.equal(await anchor.getAttribute('href'), pair[side].url)
+      assert.equal(await anchor.getAttribute('rel'), 'noopener noreferrer')
+      assert.equal(await anchor.getAttribute('target'), '_blank')
+    }
+    await click('bottom-feed')
+    await check('feed')
+  }
+  await page.goto(url + '&network=error#pair/blood')
+  if (!studio) await click('retry')
+  await check('pair/blood')
+  if (!studio) {
+    await page.goto(url + '#pair/missing')
+    await check('missing')
+    await click('return-feed')
+    await check('feed')
+  }
+  console.log(v, width, studio ? 'Studio' : 'direct', '10 pairs, filters, return, directory')
+  await page.close()
+}
+
 try {
+  checkResearch()
+  for (const v of ['E','F']) for (const width of [320,390,1366])
+    for (const studio of [false,true]) await feedJourney(v, width, studio)
   for (const v of ['A','B','C','D']) for (const width of [320,390,1366])
     for (const studio of [false,true]) await journey(v, width, studio)
   assert.deepEqual(errors, [])
