@@ -1,0 +1,145 @@
+{
+  "title": "B2. Archive integrity",
+  "source": "https://github.com/MicrowaveDev/ai-histeria/issues/6 and docs/mvp.md B2",
+  "scope": "Run the same complete offline file and graph checks for validate and validate --changed. Check identities and moves, registries, editorial and run links after deletions. Replace the test-only path checker. Share one assessment score definition.",
+  "stages": [
+    {
+      "kind": "requirements",
+      "owner": "coordinator",
+      "orchestration": "Review the owner request and file map against BASE.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Run the same complete offline file and graph checks for validate and validate --changed. Check identities and moves, registries, editorial and run links after deletions. Replace the test-only path checker. Share one assessment score definition.",
+          "check": "Both modes detect duplicates, missing documents, wrong months, orphaned records, unknown registry links, broken runs and missing or stale translations. Report stale assessments and potential duplicate quotes separately. Preserve local ID reuse and valid year corrections. Check CI and Markdown links.",
+          "done": true
+        }
+      ]
+    },
+    {
+      "kind": "implementation",
+      "owner": "tools",
+      "orchestration": "Start after the isolated approved PLAN commit. Use only mapped files.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Archive integrity",
+          "check": "Both modes detect duplicates, missing documents, wrong months, orphaned records, unknown registry links, broken runs and missing or stale translations. Report stale assessments and potential duplicate quotes separately. Preserve local ID reuse and valid year corrections. Check CI and Markdown links.",
+          "done": false
+        }
+      ]
+    },
+    {
+      "kind": "verification",
+      "owner": "coordinator",
+      "orchestration": "Run clean installation and offline tests at IMPL.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Verify the contract on synthetic data.",
+          "check": "Both modes detect duplicates, missing documents, wrong months, orphaned records, unknown registry links, broken runs and missing or stale translations. Report stale assessments and potential duplicate quotes separately. Preserve local ID reuse and valid year corrections. Check CI and Markdown links.",
+          "done": false
+        }
+      ]
+    },
+    {
+      "kind": "review",
+      "owner": "subagent",
+      "orchestration": "Check BASE through IMPL independently and repeat after fixes.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Review failure cases and scope.",
+          "check": "Both modes detect duplicates, missing documents, wrong months, orphaned records, unknown registry links, broken runs and missing or stale translations. Report stale assessments and potential duplicate quotes separately. Preserve local ID reuse and valid year corrections. Check CI and Markdown links.",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "preReview": {
+    "base": "b9d880258ec4c53501848032d3774c50b391f382",
+    "verdict": "approved",
+    "files": [
+      {
+        "path": "planning/plans/archive-integrity.json",
+        "change": "Record scope and review evidence",
+        "check": "plan:ready and plan:done"
+      },
+      {
+        "path": "planning/roadmap.json",
+        "change": "Link the B2 plan",
+        "check": "Validate dependencies and unique plan links"
+      },
+      {
+        "path": "docs/mvp.md",
+        "change": "Record the B2 decision",
+        "check": "Compare with the module contract"
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "change": "Document the contract",
+        "check": "Review examples and links"
+      },
+      {
+        "path": "tools/README.md",
+        "change": "Document the contract",
+        "check": "Review examples and links"
+      },
+      {
+        "path": "data/README.md",
+        "change": "Document the contract",
+        "check": "Review examples and links"
+      },
+      {
+        "path": "data/schemas/assessment.schema.json",
+        "change": "Define strict v1 fields",
+        "check": "npm test for B2"
+      },
+      {
+        "path": "tools/src/validation/archive.js",
+        "change": "Support archive integrity",
+        "check": "npm test for B2"
+      },
+      {
+        "path": "tools/src/repository/archive.js",
+        "change": "Support archive integrity",
+        "check": "npm test for B2"
+      },
+      {
+        "path": "tools/src/cli/hysteria.js",
+        "change": "Support archive integrity",
+        "check": "npm test for B2"
+      },
+      {
+        "path": "tests/event-contract.test.js",
+        "change": "Exercise positive and negative cases",
+        "check": "npm test for B2"
+      },
+      {
+        "path": "tests/integrity.test.js",
+        "change": "Exercise positive and negative cases",
+        "check": "npm test for B2"
+      },
+      {
+        "path": ".github/workflows/planning.yml",
+        "change": "Support archive integrity",
+        "check": "npm test for B2"
+      }
+    ],
+    "risks": [
+      "A shape check alone can miss invalid relationships."
+    ],
+    "recommendations": [
+      "Keep one contract and test the failure reason. Separate local checks from archive-wide validation."
+    ]
+  },
+  "postReview": null
+}
