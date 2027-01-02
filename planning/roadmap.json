@@ -90,7 +90,7 @@
       "dependsOn": [
         "A2"
       ],
-      "plan": null
+      "plan": "plans/prediction-outcomes.json"
     },
     {
       "id": "A6",

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "statementId": "agi-timeline",
+  "predictions": [
+    {
+      "id": "possible-agi",
+      "modality": "possible",
+      "horizon": "Within two years",
+      "documentId": "original",
+      "untestableReason": "The speaker does not define AGI or a measurable threshold."
+    }
+  ]
+}

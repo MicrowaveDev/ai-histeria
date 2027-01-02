@@ -141,3 +141,7 @@ Use one file per registry ID. Each role names an organization and includes its f
 Use the [v0 maxima](methodology/v0.json) and [scale endpoints](../docs/concept.md#pilot-methodology-v0). Every axis needs an integer value and a reason. The sum includes zeros. Omit the assessment when unscored. Review missing context manually.
 
 Compute lowercase SHA-256 over UTF-8 compact JSON with recursively sorted object keys (JavaScript default sort) and unchanged array order. A translation hashes the statement alone. The [assessment input](../tools/src/validation/editorial.js) includes the event, statement, documents in reference order, translation when present and methodology, prompt and model versions. Use the same event list defaults as the reader. Changes to other statements leave this hash intact. Compare only the active revision to current inputs. Older revisions retain their original hashes.
+
+### Predictions and manual outcomes
+
+Preserve the modality and horizon. Reference a document already cited by this statement. Provide either a criterion with a reviewDate or an untestableReason. Leave resolutions absent pending editorial review. Each local prediction may have one reviewed outcome with a date, evidence links and reviewUrl. An untestable prediction can only be inconclusive. No date or missed deadline automatically determines a verdict.

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "statementId": "agi-timeline",
+  "outcomes": [
+    {
+      "predictionId": "possible-agi",
+      "date": "2026-12-06",
+      "evidence": [
+        "https://example.org/episode-42"
+      ],
+      "verdict": "inconclusive",
+      "reviewUrl": "https://example.org/reviews/1"
+    }
+  ]
+}

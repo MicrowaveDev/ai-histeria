@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "statementId",
+    "outcomes"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "statementId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "outcomes": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "predictionId",
+          "date",
+          "evidence",
+          "verdict",
+          "reviewUrl"
+        ],
+        "properties": {
+          "predictionId": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "date": {
+            "$ref": "common.schema.json#/$defs/date"
+          },
+          "evidence": {
+            "type": "array",
+            "uniqueItems": true,
+            "minItems": 1,
+            "items": {
+              "$ref": "common.schema.json#/$defs/url"
+            }
+          },
+          "verdict": {
+            "enum": [
+              "met",
+              "failed",
+              "inconclusive"
+            ]
+          },
+          "reviewUrl": {
+            "$ref": "common.schema.json#/$defs/url"
+          }
+        }
+      }
+    }
+  }
+}
