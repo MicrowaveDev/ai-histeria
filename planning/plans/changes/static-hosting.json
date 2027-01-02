@@ -37,7 +37,7 @@
           ],
           "text": "Specify host-independent Astro dist with /data/v1/ and trusted GitHub Actions delivery via SSH/rsync to isolated releases.",
           "check": "Trace nginx atomic activation, failures and verified rollback, HTTPS and .fyi path/query redirect to aihysteria.org across guides.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -45,7 +45,7 @@
           ],
           "text": "Preserve H1, H2 and I1 dependencies. Defer Geesome to optional J1 after I1 and launch.",
           "check": "Compare research to base, check links and run npm test and roadmap commands. Only J1 outside pilot. No automatic migration.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -60,7 +60,7 @@
           ],
           "text": "Specify host-independent Astro dist with /data/v1/ and trusted GitHub Actions delivery via SSH/rsync to isolated releases.",
           "check": "Trace nginx atomic activation, failures and verified rollback, HTTPS and .fyi path/query redirect to aihysteria.org across guides.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -68,7 +68,7 @@
           ],
           "text": "Preserve H1, H2 and I1 dependencies. Defer Geesome to optional J1 after I1 and launch.",
           "check": "Compare research to base, check links and run npm test and roadmap commands. Only J1 outside pilot. No automatic migration.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -83,7 +83,7 @@
           ],
           "text": "Specify host-independent Astro dist with /data/v1/ and trusted GitHub Actions delivery via SSH/rsync to isolated releases.",
           "check": "Trace nginx atomic activation, failures and verified rollback, HTTPS and .fyi path/query redirect to aihysteria.org across guides.",
-          "done": false
+          "done": true
         },
         {
           "refs": [
@@ -91,7 +91,7 @@
           ],
           "text": "Preserve H1, H2 and I1 dependencies. Defer Geesome to optional J1 after I1 and launch.",
           "check": "Compare research to base, check links and run npm test and roadmap commands. Only J1 outside pilot. No automatic migration.",
-          "done": false
+          "done": true
         }
       ]
     }
@@ -158,5 +158,13 @@
       "Require actual launch before optional evaluation. Test pilot closure and J1 dependency. Check archive links and public versions."
     ]
   },
-  "postReview": null
+  "postReview": {
+    "plan": "21f3bb86ed4984bf6d7ef3bde2d7c9f382ffb3bb",
+    "commit": "c77b3919397f41e0ff87b0a7951a3b46afd375ba",
+    "verdict": "approved",
+    "evidence": {
+      "R1": "Independent review found matching build, SSH staging, atomic activation and HTTPS checks across publication, module guides and launch criteria. A delayed rollback must match the current release and confirm restored public files. No live operations tested.",
+      "R2": "Independent review confirmed the ten paths and optional launch gate. Node 22 npm ci and npm test passed (28 items, 3 tests). Compared all 27 prior items and archived research against BASE. Checked 77 relative links including anchors and git diff --check. Roadmap status blocks J1 on I1. Next and parallel list only A1. Adding J1 to I1 in memory failed cycle validation."
+    }
+  }
 }
