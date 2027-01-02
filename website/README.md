@@ -69,3 +69,16 @@ Replace the hash with any screen ID above. Use quote/2026-06-18-work-forum/desk-
 - Independent UX first pass mistook B for live UTC and looked to the chart for evidence. We labelled the symbolic reading and moved the quote action above the explanation on narrow B. At 390 and 1440 the reviewer traced both directions to the exact qualified wording and recovered the local note. Comparison now includes an expandable primary passage.
 - Self-check in Chromium at 320, 390 and 1366 px, 844 px high, covers both entries and both directions with grayscale and reduced motion. The initial empty Studio hash landed on an unavailable record. A clean open now starts at clock. The browser test checks direct Back focus and scroll, unknown records, failed reads, Studio save failure and reset during delay. Set CAPTURES to an absolute directory for standalone screenshots.
 - Small dial labels at 320 have a larger text equivalent. Short screens can require scrolling. No native keyboard, screen reader, real-reader study, production parity or live publishing check. A emphasizes the immediate story and B emphasizes the recent series. Owner choice pending.
+
+### Additional illustrated directions
+
+The owner requested another exploration inspired by a robot explainer and [Codex Resets](https://codex-resets.com/). Both reuse the reader map above. The clock scene now also supports selecting a history day in C and D. The choice changes the historical readout only. It survives the evidence round trip until reload or reset. Each Studio project has separate feedback. The original illustrations stay still.
+
+| Direction | Standalone | Studio |
+| --- | --- | --- |
+| C · Score explainer | [Clock](http://127.0.0.1:4179/?v=C#clock) | [Review C](http://127.0.0.1:4179/studio.html?v=C#clock) |
+| D · Daily tracker | [Clock](http://127.0.0.1:4179/?v=D#clock) | [Review D](http://127.0.0.1:4179/studio.html?v=D#clock) |
+
+Independent visual review saw the movement and robot pair first in C, and time and alarm in D. The initial D alarm obscured the year at 320 px and history dates wrapped unevenly at 390. Moving the alarm below the date and splitting month and day fixed both in Chromium. Independent UX review found the quote versus panel scores ambiguous. C now labels old and new quotes separately from the panel. D names the driver beside the quote action. Its three statistics are static. The clock in C may require scrolling on a phone.
+
+The outgoing score and individual averages in C illustrate the fixed reason text in this snapshot. They are editorial examples, not a general calculation. Future exports need structured contributions for arbitrary comparisons. No direction has been selected.

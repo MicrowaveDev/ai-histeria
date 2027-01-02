@@ -6,6 +6,7 @@ import Reader from './src/Reader.jsx'
 
 const { NetworkProvider, usePreview, useNetwork, useRead, useSave, useAction } = createMockReact(React)
 const params = new URLSearchParams(location.search)
+const variant = ['B', 'C', 'D'].includes(params.get('v')) ? params.get('v') : 'A'
 const studio = params.has('studio') && parent !== window && location.origin === parent.location.origin
   && typeof parent.register === 'function' ? parent : null
 const clock = files['clock.json']
@@ -40,7 +41,7 @@ function Page({ view, navigate, text }) {
     ;(target || document.querySelector('main'))?.focus({ preventScroll: true })
     scrollTo(0, y || 0)
   }, [read.ready, read.error, id])
-  return <Reader {...{ model, read, text, data, action, navigate }} screen={id.split('/')[0]}
+  return <Reader selectDay={day => setData({ ...data, day })} {...{ variant, model, read, text, data, action, navigate }} screen={id.split('/')[0]}
     setDraft={draft => setData({ ...data, draft })} save={() => action.run(save)} />
 }
 
@@ -79,7 +80,7 @@ function Preview() {
   function text(label) {
     return <span data-copy={label}>{copy.changes[label] ?? label}</span>
   }
-  return <div className={params.get('v') === 'B' ? 'B' : 'A'} onClickCapture={pick}
+  return <div className={variant} onClickCapture={pick}
     onKeyDownCapture={e => {
       if (e.key === 'Escape') studio?.exitEdit()
       if (copy.editing && e.key !== 'Tab') e.preventDefault()

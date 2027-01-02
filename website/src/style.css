@@ -122,3 +122,127 @@ button:disabled { opacity:.55; cursor:default }
   .dial { width:min(94%,310px) }
   .lead { padding-top:14px }
 }
+
+/* Illustrated editions share the same reading and evidence routes. */
+.C,.D {
+  --ink:#24252c; --paper:#edf0f5; --rule:#ccd0d8; --signal:#5841a5;
+  --display:'DM Sans Variable',sans-serif;
+  background:var(--paper); color:var(--ink); min-height:100vh; padding:0 5vw 44px;
+  overflow-wrap:anywhere; font-variant-numeric:tabular-nums
+}
+.C .wrap { max-width:1100px }
+:is(.C,.D) header { border:none; padding:26px 0 8px }
+:is(.C,.D) .brand { font-weight:950; letter-spacing:-1.6px }
+.C .brand svg { width:52px }
+:is(.C,.D) .strap { border:0; font-size:16px; padding:4px 0 20px }
+:is(.C,.D) .front { display:block }
+:is(.C,.D) h1,:is(.C,.D) h2 { font-weight:900; line-height:1.04 }
+:is(.C,.D) em { display:inline; font-style:normal; color:inherit }
+:is(.C,.D) .cta { border:3px solid var(--ink); color:var(--ink); background:#ffcf56; border-radius:14px; font-weight:850 }
+:is(.C,.D) .cta:hover { background:#fff }
+:is(.C,.D) article { background:white; padding:clamp(18px,4vw,48px); border-radius:24px; margin:24px auto }
+:is(.C,.D) aside { border-top:1px solid var(--rule); border-left:none; padding:22px 0 }
+.headline { margin:20px 0 30px }
+.headline small { background:var(--ink); color:white; padding:7px 14px; border-radius:24px }
+.headline h1 { font-size:clamp(42px,5.25vw,73px); margin:18px 0; letter-spacing:-.065em }
+.boards { display:grid; grid-template-columns:1fr 1fr; gap:20px }
+.boards section,.C .week { background:#fff; border:1px solid #d5d9e1; border-radius:25px; padding:28px; box-shadow:0 9px 22px #19224310 }
+.boards section { display:flex; flex-direction:column }
+.boards h2 { font-size:clamp(32px,3.8vw,48px); margin:0; letter-spacing:-.055em }
+.boards p { color:#555966; margin:6px 0 14px; font-size:19px; font-weight:550 }
+.boards .cta { text-align:center; font-size:18px }
+.boards section+section .cta { background:#79ccd0 }
+.boards section+section .cta:hover { background:#bdf2f4 }
+.relay,.meter { flex:1; display:flex; align-items:center; justify-content:center; padding:12px 0 26px; text-align:center }
+.relay div { width:31%; font-weight:700 }
+.relay svg { display:block; max-width:112px; margin:auto }
+.relay b { display:block; font-size:34px; letter-spacing:-1px }
+.relay span { width:25%; font-size:0; border-top:4px dashed; position:relative; margin-bottom:66px }
+.relay span:after { content:''; position:absolute; right:-3px; top:-11px; border:9px solid transparent; border-left:14px solid; border-right:0 }
+.meter { flex-direction:column }
+.meter strong { font-size:clamp(48px,6.6vw,88px); letter-spacing:-.065em; line-height:1.25 }
+.meter div { display:flex; gap:3px; width:90%; margin:8px 0 12px }
+.meter i { flex:1; height:30px; border-radius:3px; background:#e5e6ee }
+.meter .filled { background:#7862c8 }
+.story { margin:32px 0 }
+.story p { max-width:74ch; margin:8px 0; font-size:18px }
+.week { margin-bottom:24px }
+.week h2 { margin:0 0 20px }
+.days,.stickers { display:flex; gap:12px }
+.days button,.stickers div { flex:1; min-width:0; padding:12px 0; border-radius:14px; background:var(--paper); color:var(--ink); border:2px solid transparent }
+.days button:hover { border-color:currentColor }
+.days b,.stickers b { display:block; font-size:26px; letter-spacing:-1px }
+.days [aria-pressed=true] { border-color:currentColor; background:#b7d5ff }
+.days [aria-pressed=true] span { text-decoration:underline 2px; text-underline-offset:3px }
+.week output { display:block; margin-top:18px; font-weight:650 }
+.D { --ink:#302416; --paper:#fff3d8; --signal:#a43516; --rule:#aa9366; --shadow:5px 5px 0 var(--ink) }
+.D .wrap { max-width:880px }
+.D .brand svg { background:#ffdb54; border:2px solid; padding:4px; border-radius:50%; margin:0 }
+.D nav { gap:8px }
+.D nav a { border:2px solid; padding:6px 16px; border-radius:30px; box-shadow:2px 3px; background:#fffdf6 }
+.D nav [aria-current] { background:#ffdb54; text-decoration:none }
+.D :is(.poster,.week,article,.story),.D .stickers div { background:#fffdf6; border:2.5px solid; border-radius:18px; box-shadow:var(--shadow); padding:26px }
+.D .poster { display:flex; align-items:center; justify-content:space-between; margin:10px 0 24px;
+  background:radial-gradient(#d5c9b8 .85px,transparent 1px) 0 0/14px 14px,#fffdf6 }
+.poster strong { display:table; font-size:clamp(64px,9vw,100px); font-weight:1000; line-height:1.1; letter-spacing:-.06em;
+  background:#ffdb54; padding:0 14px; margin:13px 0 16px; border-radius:10px; transform:rotate(-2deg) }
+.poster p { margin:8px 0 16px }
+.poster h1 { font-size:clamp(22px,3vw,32px); margin:0; letter-spacing:-.04em }
+.D .cta { background:#ff8657; border-radius:28px; box-shadow:3px 3px; padding:10px 18px }
+.alarm { width:31%; transform:rotate(10deg); margin-right:3%; flex:none }
+.stickers { gap:18px; margin:0 0 26px }
+.D .stickers div { background:#ffd959; padding:13px 18px; transform:rotate(-1deg) }
+.D .stickers div:nth-child(2) { background:#ffb8d0; transform:rotate(1deg) }
+.D .stickers div:last-child { background:#a7dafa }
+.D .days button { border:2px solid; background:white }
+.D .days button:hover { box-shadow:2px 3px }
+.D .days [aria-pressed=true] { background:#ffdb54; box-shadow:2px 3px }
+.D .story .back { margin:0 }
+@media(max-width:850px) {
+  :is(.C,.D) header { padding-top:14px }
+  :is(.C,.D) .strap { font-size:14px; padding-bottom:12px }
+  .C .brand svg { width:38px }
+  .boards section,.C .week,.D :is(.poster,.week,.story,article) { padding:18px }
+  .boards p { font-size:16px }
+  .D nav { margin:10px 0 4px }
+  .D .stickers div { padding:10px 8px }
+  .days,.stickers { gap:6px }
+  .days button { font-size:13px }
+  .stickers b { font-size:clamp(17px,4.6vw,23px) }
+}
+@media(max-width:680px) {
+  .boards { grid-template-columns:1fr; gap:15px }
+  .headline { margin:15px 0 }
+  .headline h1 { font-size:clamp(35px,8.7vw,52px); text-wrap:initial }
+  .boards .cta { font-size:16px; padding:12px 4px }
+  .relay { padding:0 0 14px }
+  .relay svg { width:72px }
+  .relay b { font-size:26px }
+  .relay span { margin-bottom:54px; width:17% }
+  .relay div { width:40%; font-size:15px }
+  .meter strong { font-size:58px }
+  .poster { position:relative }
+  .poster p { font-size:15px }
+  .poster strong { font-size:10vw; padding:3px 8px }
+  .alarm { position:absolute; right:1%; top:20%; width:25% }
+  .poster h1 { max-width:74%; font-size:22px }
+  .D .cta { padding:10px 12px; font-size:15px }
+  :is(.C,.D) .cta:after { margin-left:12px }
+  .days { gap:4px }
+  .days button { line-height:1.2; font-size:12px; padding:9px 0; border-radius:9px }
+  .days span { white-space:pre-line }
+  .days b { font-size:18px; margin-top:6px }
+  .week output { font-size:14px }
+  .stickers { gap:9px }
+  .stickers small { font-size:10px; letter-spacing:0 }
+  .D .stickers div { padding:8px 3px; text-align:center; border-radius:12px }
+  .D { --shadow:3px 4px 0 var(--ink) }
+}
+
+@media(max-width:370px) {
+  :is(.C,.D) .brand { font-size:24px; gap:5px }
+  :is(.C,.D) .brand svg { width:28px; height:28px; flex:none }
+  :is(.C,.D) .week { padding:14px 10px }
+  .week output { font-size:13px }
+  .days { gap:3px }
+}

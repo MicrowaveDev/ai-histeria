@@ -46,7 +46,112 @@ function Trend({ rows }) {
   </section>
 }
 
-export default function Reader({ model, screen, read, data, setDraft, action, save, navigate, text }) {
+function Bot({ color, happy }) {
+  return <svg viewBox="0 0 124 105" aria-hidden="true">
+    <g stroke="currentColor" strokeWidth="5" strokeLinejoin="round" strokeLinecap="round" fill={color}>
+      <path d="M62 27V12"/><circle cx="62" cy="10" r="7" fill="#ff7664"/>
+      <rect x="4" y="46" width="116" height="31" rx="7"/>
+      <rect x="15" y="24" width="94" height="75" rx="25"/>
+      <rect x="30" y="40" width="64" height="45" rx="15" fill="#20354b" stroke="none"/>
+      <path d={happy ? 'M42 59q5 -10 10 0M72 59q5 -10 10 0M56 70q6 6 12 0' :
+        'M42 57h10 M72 57h10 M56 72h12'} stroke="#d4f7ff" fill="none"/>
+    </g>
+  </svg>
+}
+
+function Alarm() {
+  return <svg className="alarm" viewBox="-126 -119 252 239" aria-hidden="true">
+    <g fill="#ff7145" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M-65 -74l20 30m110 -30L45 -44M0 -87v30M-13 -87h26"/>
+      <path d="M-45 63l-18 37 39 -27M45 63l18 37 -39 -27" fill="#332616"/>
+      <path d="M-96 -56a36 36 0 0 1 61 -37ZM96 -56a36 36 0 0 0 -61 -37Z"/>
+      <circle cy="7" r="82" fill="#ffce39"/>
+      <circle cy="7" r="67" fill="#fffdf3"/>
+      {Array.from({ length: 12 }, (_, i) =>
+        <path key={i} d="M0 -51v6" transform={'rotate(' + i*30 + ' 0 7)'}/>)}
+      <path d="M-23 -29L0 7L-1.6 -25" strokeWidth="9" fill="none"/>
+      <circle cy="7" r="7"/>
+      <path d="M-24 26q24 30 48 0Z" fill="#ff997e"/>
+      <path d="M-115 -48l14 9m-19 10 13 3M115 -48l-14 9m19 10 -13 3" fill="none"/>
+    </g>
+  </svg>
+}
+
+function Week({ rows, selected, select }) {
+  const reading = rows[selected]
+  return <section className="week">
+    <h2>Clock history</h2>
+    <div className="days">
+      {rows.map((row,i) => <button key={row.date} aria-pressed={i === selected}
+        data-testid={'day-' + i} data-review-id={'day-' + i} onClick={() => select(i)}>
+        <span>{day(row.date).replace(' ', '\n')}</span><b>{row.intensity}</b>
+      </button>)}
+    </div>
+    <output>{day(reading.date)} · {reading.time} · Intensity {reading.intensity}/100</output>
+  </section>
+}
+
+function Illustrated({ model, variant, link, movement, date, data, selectDay }) {
+  const { clock, statement: s, history } = model
+  const prior = history.at(-2)
+  const open = link('quote', 'Read ' + s.speaker + '’s quote', 'cta')
+  const historyView = <Week rows={history} selected={data.day ?? history.length - 1} select={selectDay}/>
+  if (variant === 'D') return <>
+    <section className="poster">
+      <div>
+        <small>Symbolic clock · {date}</small>
+        <strong>{clock.time}</strong>
+        <h1>{movement}</h1>
+        <p>Driven by {s.speaker}’s forecast on desk jobs.</p>
+        {open}
+      </div>
+      <Alarm/>
+    </section>
+    <div className="stickers">
+      <div><small>Intensity</small><b>{clock.intensity}/100</b></div>
+      <div><small>Yesterday</small><b>{prior.time}</b></div>
+      <div><small>Speakers</small><b>{clock.speakers}</b></div>
+    </div>
+    {historyView}
+    <section className="story"><h2>What moved the clock?</h2><p>{clock.reason}</p>
+      {link('changes','See changes','back','story-changes')}
+    </section>
+  </>
+  return <>
+    <section className="headline">
+      <small>Daily reading · {date}</small>
+      <h1>{movement}</h1>
+    </section>
+    <div className="boards">
+      <section>
+        <h2>Quote scores</h2>
+        <p>Mira Vale’s weekly average rose from 50 to 70.</p>
+        <div className="relay">
+          <div><Bot color="#71c7ca"/><b>44</b>Old quote</div>
+          <span aria-hidden="true">→</span>
+          <div><Bot color="#ffce55" happy/><b>{s.assessment.total}</b>New quote</div>
+        </div>
+        {open}
+      </section>
+      <section>
+        <h2>Panel score</h2>
+        <p>Across five speakers, intensity rose by {clock.intensity - prior.intensity} points.</p>
+        <div className="meter">
+          <small>Symbolic clock</small>
+          <strong>{clock.time}</strong>
+          <div aria-hidden="true">{Array.from({length: 25}, (_,i) =>
+            <i key={i} className={i*4 < clock.intensity ? 'filled' : ''}/>)}</div>
+          <b>{prior.intensity} → {clock.intensity} out of 100</b>
+        </div>
+        {link('changes', 'Compare changes', 'cta', 'story-changes')}
+      </section>
+    </div>
+    <section className="story"><h2>Why it moved</h2><p>{clock.reason}</p></section>
+    {historyView}
+  </>
+}
+
+export default function Reader({ variant, selectDay, model, screen, read, data, setDraft, action, save, navigate, text }) {
   const { clock, history, statement: s, event, panel } = model
   const prior = history.at(-2)
   const key = s.eventId + '/' + s.id
@@ -70,8 +175,10 @@ export default function Reader({ model, screen, read, data, setDraft, action, sa
   const movement = <>{clock.deltaSeconds} seconds <em>closer to midnight.</em></>
   const date = day(clock.date) + ', ' + clock.date.slice(0,4)
   const comparison = <p className="numbers">{a.previous} → {a.total} <small>out of 100</small></p>
+  const illustrated = variant === 'C' || variant === 'D'
   const pages = {
     clock: <div className="front">
+      {illustrated ? <Illustrated {...{ model, variant, link, movement, date, data, selectDay }}/> : <>
       <section className="lead">
         <small>Daily reading &nbsp; / &nbsp; {date}</small>
         <h1>{movement}</h1>
@@ -84,6 +191,7 @@ export default function Reader({ model, screen, read, data, setDraft, action, sa
         <div className="legend">Yesterday {prior.time} · {prior.intensity} → {clock.intensity} points</div>
       </section>
       <Trend rows={history}/>
+      </>}
       <aside>
         <small>Monitoring window</small>
         <h2>{day(clock.from)} – {day(clock.date)} UTC</h2>
@@ -156,9 +264,9 @@ export default function Reader({ model, screen, read, data, setDraft, action, sa
   }
   return <div className="wrap">
     <header>
-      <div className="brand"><svg width="34" height="34" viewBox="-17 -17 34 34" aria-hidden="true">
+      <div className="brand">{variant === 'C' ? <Bot color="#8ab6ff" happy/> : <svg width="34" height="34" viewBox="-17 -17 34 34" aria-hidden="true">
         {Array.from({length: 12}, (_,i) => <path key={i} transform={'rotate('+ i*30 +')'} stroke="var(--signal)" strokeWidth="3" d="M0 -4V-16"/>)}
-      </svg>AI Hysteria</div>
+      </svg>}AI Hysteria</div>
       <nav>{link('clock','Clock','','nav-clock')}{link('changes','Changes','','nav-changes')}</nav>
       <small>Synthetic edition</small>
     </header>

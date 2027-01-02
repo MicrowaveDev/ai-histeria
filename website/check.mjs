@@ -33,6 +33,15 @@ async function journey(v, width, studio) {
   }
   await frame.locator('body').evaluate(el => { el.style.filter = 'grayscale(1)' })
   await check('clock', '36 seconds')
+  await frame.locator('.' + v + ' .front').waitFor()
+  if (v === 'C' || v === 'D') {
+    await frame.locator(v === 'C' ? '.relay' : '.poster').waitFor()
+    if (studio) assert.equal(await frame.locator('body').evaluate(el =>
+      el.ownerDocument.location.search), '?studio&v=' + v)
+    await click('day-1')
+    assert.match(await frame.locator('output').innerText(), /Jun 13 · 23:53:24 · Intensity 56/)
+    assert.equal(await get('day-1').getAttribute('aria-pressed'), 'true')
+  }
   console.log(v, width, studio ? 'Studio' : 'direct', await get('page-clock').evaluate(el => el.ownerDocument.documentElement.clientWidth))
   await frame.locator('summary').click()
   await frame.getByText(/Each speaker counts/).waitFor()
@@ -58,6 +67,11 @@ async function journey(v, width, studio) {
     assert.ok(await get('quote').evaluate(el => el === document.activeElement))
   }
   await check('clock', '36 seconds')
+  if (v === 'C' || v === 'D') {
+    assert.equal(await get('day-1').getAttribute('aria-pressed'), 'true')
+    await click('story-changes')
+    await click('nav-clock')
+  }
   await click('nav-changes')
   await check('changes', '23:54:00 → 23:54:36')
   await click('compare')
@@ -105,7 +119,7 @@ async function journey(v, width, studio) {
 }
 
 try {
-  for (const v of ['A','B']) for (const width of [320,390,1366])
+  for (const v of ['A','B','C','D']) for (const width of [320,390,1366])
     for (const studio of [false,true]) await journey(v, width, studio)
   assert.deepEqual(errors, [])
 } finally {
