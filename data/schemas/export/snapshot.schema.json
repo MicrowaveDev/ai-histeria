@@ -1,0 +1,340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest.json",
+    "clock.json",
+    "history.json"
+  ],
+  "properties": {
+    "manifest.json": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "synthetic",
+        "archiveSHA",
+        "date",
+        "methodology",
+        "panel",
+        "files"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "archiveSHA": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "date": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "methodology": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "panel": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "files": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "clock.json": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "from",
+        "time",
+        "intensity",
+        "deltaSeconds",
+        "speakers",
+        "statements",
+        "scheduled",
+        "missed",
+        "highPercent",
+        "reason",
+        "eventId",
+        "statementId"
+      ],
+      "properties": {
+        "date": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "from": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "time": {
+          "type": "string",
+          "pattern": "^(23:(4[5-9]|5[0-9]):[0-5][0-9]|00:00:00)$"
+        },
+        "intensity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "deltaSeconds": {
+          "type": "integer"
+        },
+        "speakers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "statements": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scheduled": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "highPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "reason": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "eventId": {
+          "$ref": "common.schema.json#/$defs/eventId"
+        },
+        "statementId": {
+          "$ref": "common.schema.json#/$defs/id"
+        }
+      }
+    },
+    "history.json": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "time",
+          "intensity"
+        ],
+        "properties": {
+          "date": {
+            "$ref": "common.schema.json#/$defs/date"
+          },
+          "time": {
+            "type": "string",
+            "pattern": "^(23:(4[5-9]|5[0-9]):[0-5][0-9]|00:00:00)$"
+          },
+          "intensity": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      }
+    }
+  },
+  "patternProperties": {
+    "^events/[a-z0-9-]+[.]json$": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "date",
+        "participants",
+        "statements",
+        "document"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/eventId"
+        },
+        "title": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "date": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          }
+        },
+        "statements": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          }
+        },
+        "document": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "title",
+            "url",
+            "primary",
+            "paragraphs"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "title": {
+              "$ref": "common.schema.json#/$defs/text"
+            },
+            "url": {
+              "$ref": "common.schema.json#/$defs/url"
+            },
+            "primary": {
+              "const": true
+            },
+            "paragraphs": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/text"
+              }
+            }
+          }
+        }
+      }
+    },
+    "^statements/[a-z0-9-]+/[a-z0-9-]+[.]json$": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "eventId",
+        "speakerId",
+        "speaker",
+        "role",
+        "language",
+        "quote",
+        "context",
+        "documentId",
+        "paragraph",
+        "assessment",
+        "pr",
+        "dispute"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "eventId": {
+          "$ref": "common.schema.json#/$defs/eventId"
+        },
+        "speakerId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "speaker": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "role": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "language": {
+          "$ref": "common.schema.json#/$defs/language"
+        },
+        "quote": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "translation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "language",
+            "text"
+          ],
+          "properties": {
+            "language": {
+              "const": "en"
+            },
+            "text": {
+              "$ref": "common.schema.json#/$defs/text"
+            }
+          }
+        },
+        "context": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "documentId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "paragraph": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "assessment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "previous",
+            "total",
+            "revision",
+            "reason"
+          ],
+          "properties": {
+            "previous": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "revision": {
+              "$ref": "common.schema.json#/$defs/id"
+            },
+            "reason": {
+              "$ref": "common.schema.json#/$defs/text"
+            }
+          }
+        },
+        "pr": {
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "dispute": {
+          "$ref": "common.schema.json#/$defs/url"
+        }
+      },
+      "if": {
+        "properties": {
+          "language": {
+            "type": "string",
+            "pattern": "^[Ee][Nn](-|$)"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "translation": false
+        }
+      },
+      "else": {
+        "properties": {
+          "translation": true
+        },
+        "required": [
+          "translation"
+        ]
+      }
+    }
+  }
+}

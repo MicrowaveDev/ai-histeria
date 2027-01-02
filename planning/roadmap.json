@@ -240,7 +240,7 @@
         "A2",
         "A3"
       ],
-      "plan": null
+      "plan": "plans/f1-reader.json"
     },
     {
       "id": "F2",

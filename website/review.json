@@ -1,0 +1,372 @@
+{
+  "reviewOnly": true,
+  "pairs": [
+    {
+      "id": "blood",
+      "topic": "Code",
+      "title": "Is Blood Browser really 10× faster?",
+      "method": "Replay and stress test",
+      "claim": {
+        "by": "Blood Browser",
+        "date": "2026-12-25",
+        "url": "https://github.com/context-dot-dev/blood-browser/blob/v0.1.14/docs/BENCHMARKS.md#our-own-test-pages",
+        "summary": "Blood reported a median 18 ms for a WebDriver session and shop checkout. Headless Chromium took 185 ms.",
+        "location": "Our own test pages · v0.1.1 measurements in v0.1.14"
+      },
+      "check": {
+        "by": "Steve Sewell · Agent-Native",
+        "date": "2026-12-31",
+        "url": "https://www.agent-native.com/articles/is-blood-really-faster-than-rust/",
+        "summary": "After setup, Blood still won the checkout, 13.9 ms to 100.2 ms. Chromium pulled ahead on a dashboard with a million orders.",
+        "location": "How we tested · Browsers and recordings"
+      },
+      "limit": "The 20-run shop benchmark included starting Chromium while Blood was already running. A different workload changes the result. Neither test isolates programming language speed.",
+      "companion": "https://youtu.be/OxbTAJZmtjg",
+      "scope": "Browser tasks, not language speed."
+    },
+    {
+      "id": "patches",
+      "topic": "Code",
+      "title": "Would maintainers accept passing patches?",
+      "method": "Maintainer review",
+      "claim": {
+        "by": "OpenAI",
+        "date": "2025-08-07",
+        "url": "https://openai.com/index/introducing-gpt-5/",
+        "summary": "OpenAI reported 74.9% for GPT-5 on SWE-bench Verified, using a fixed set of 477 tasks.",
+        "location": "Coding · benchmark notes"
+      },
+      "check": {
+        "by": "METR",
+        "date": "2026-03-10",
+        "url": "https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/",
+        "summary": "Four maintainers reviewed 296 agent patches across three repositories. Roughly half of passing submissions still needed changes.",
+        "location": "Summary and Agent Runs"
+      },
+      "limit": "The reviews pooled models including GPT-5 and allowed no iteration. They test what a passing score means, without revising the model’s score.",
+      "scope": "Passing tests and merge readiness differ."
+    },
+    {
+      "id": "clicks",
+      "topic": "Impact",
+      "title": "Do AI summaries send publishers more clicks?",
+      "method": "Traffic study",
+      "claim": {
+        "by": "Google Search",
+        "date": "2024-05-14",
+        "url": "https://blog.google/products-and-platforms/products/search/generative-ai-google-search-may-2024/",
+        "summary": "Google said a page linked in an AI Overview received more clicks than the same page would as a traditional result for that query.",
+        "location": "Section on publisher traffic"
+      },
+      "check": {
+        "by": "Pew Research Center",
+        "date": "2025-07-21",
+        "url": "https://www.pewresearch.org/short-reads/2025/07/21/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/",
+        "summary": "In March 2025, traditional results drew clicks on 8% of visits with summaries and 15% without.",
+        "location": "Analysis of browsing by 900 US adults"
+      },
+      "limit": "Pew compared visits across queries. Google compared a specific page for the same query. The two percentages cannot decide the page-level claim.",
+      "scope": "Same-page clicks versus visits across queries."
+    },
+    {
+      "id": "copilot",
+      "topic": "Code",
+      "title": "Does AI make developers faster?",
+      "method": "Field experiment",
+      "claim": {
+        "by": "Peng et al.",
+        "date": "2023-02-13",
+        "url": "https://arxiv.org/abs/2302.06590",
+        "summary": "In a controlled task, developers with Copilot built a JavaScript HTTP server 55.8% faster than the control group.",
+        "location": "Abstract"
+      },
+      "check": {
+        "by": "METR",
+        "date": "2025-07-10",
+        "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+        "summary": "Across 246 issues, 16 experienced contributors took 19% longer when allowed to use AI in their own repositories.",
+        "location": "Study summary"
+      },
+      "limit": "The tools, experience levels and work differed. The second study tests how far a speedup might generalize.",
+      "scope": "One coding task versus familiar repositories."
+    },
+    {
+      "id": "puzzles",
+      "topic": "Models",
+      "title": "Where does reasoning break down?",
+      "method": "Follow-up experiment",
+      "claim": {
+        "by": "Shojaee et al.",
+        "date": "2025-06-07",
+        "url": "https://arxiv.org/abs/2506.06941",
+        "summary": "The researchers reported that reasoning models reached zero accuracy beyond certain puzzle complexities.",
+        "location": "The Illusion of Thinking · Abstract"
+      },
+      "check": {
+        "by": "Dellibarda Varela et al.",
+        "date": "2025-07-01",
+        "url": "https://arxiv.org/abs/2507.01231",
+        "summary": "Hanoi failures persisted around eight disks with stepwise prompts. Some solvable river crossings worked even above 100 pairs.",
+        "location": "Abstract"
+      },
+      "limit": "The follow-up preprint changed prompts and puzzle configurations. Two tasks cannot establish a general reasoning ceiling.",
+      "scope": "The follow-up changed the prompts."
+    },
+    {
+      "id": "office",
+      "topic": "Impact",
+      "title": "How much time does Copilot save at work?",
+      "method": "User surveys",
+      "claim": {
+        "by": "Microsoft WorkLab",
+        "date": "2023-11-15",
+        "url": "https://www.microsoft.com/en-us/worklab/work-trend-index/copilots-earliest-users-teach-us-about-generative-ai-at-work/",
+        "summary": "Early Microsoft 365 Copilot users reported saving an average of 14 minutes per day.",
+        "location": "Early-user survey"
+      },
+      "check": {
+        "by": "UK Government Digital Service",
+        "date": "2025-06-02",
+        "url": "https://www.gov.uk/government/publications/microsoft-365-copilot-experiment-cross-government-findings-report/microsoft-365-copilot-experiment-cross-government-findings-report-html",
+        "summary": "Civil servants’ survey answers implied 26 minutes a day. The calculation used range midpoints and capped the highest category at 60 minutes.",
+        "location": "Time savings"
+      },
+      "limit": "Both estimates rely on self-reporting in different groups. Neither establishes net output or improvement between surveys.",
+      "scope": "Different surveys, both self-reported."
+    },
+    {
+      "id": "power",
+      "topic": "Impact",
+      "title": "How much power goes into a prompt?",
+      "method": "Earlier estimate",
+      "claim": {
+        "by": "Sam Altman",
+        "date": "2025-06-10",
+        "url": "https://blog.samaltman.com/the-gentle-singularity",
+        "summary": "Altman put the average electricity consumption of a ChatGPT query at about 0.34 watt-hours.",
+        "location": "The Gentle Singularity · paragraph on energy"
+      },
+      "check": {
+        "by": "Epoch AI",
+        "date": "2025-02-07",
+        "url": "https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use",
+        "summary": "Epoch estimated about 0.3 watt-hours for a typical GPT-4o text query. Longer inputs raised the estimate sharply.",
+        "location": "Discussion"
+      },
+      "limit": "The engineering estimate predates the statement. A typical short request and an average across all ChatGPT traffic are different quantities.",
+      "scope": "An earlier estimate for one model, not a fleet audit."
+    },
+    {
+      "id": "bar-exam",
+      "topic": "Models",
+      "title": "Top 10% of which exam takers?",
+      "method": "New comparison group",
+      "claim": {
+        "by": "OpenAI",
+        "date": "2023-03-15",
+        "url": "https://arxiv.org/abs/2303.08774",
+        "summary": "OpenAI placed GPT-4 near the top tenth of test takers on a simulated bar exam.",
+        "location": "GPT-4 Technical Report · Abstract"
+      },
+      "check": {
+        "by": "Eric Martínez",
+        "date": "2024-03-30",
+        "url": "https://link.springer.com/article/10.1007/s10506-024-09396-9",
+        "summary": "Using Illinois data from a July sitting, Martínez placed the overall result below the 69th percentile.",
+        "location": "Abstract"
+      },
+      "limit": "Changing the comparison group changes the rank. This analysis did not retest GPT-4 or overturn the passing score.",
+      "scope": "The reference group changes the rank."
+    },
+    {
+      "id": "whisper",
+      "topic": "Models",
+      "title": "Can an accurate transcript invent sentences?",
+      "method": "Error analysis",
+      "claim": {
+        "by": "Radford et al. · OpenAI",
+        "date": "2022-12-06",
+        "url": "https://arxiv.org/abs/2212.04356",
+        "summary": "Whisper approached human accuracy and robustness in the authors’ speech recognition evaluations.",
+        "location": "Abstract"
+      },
+      "check": {
+        "by": "Koenecke et al.",
+        "date": "2024-02-12",
+        "url": "https://arxiv.org/abs/2402.08021",
+        "summary": "About 1% of transcripts in this sample contained invented phrases or sentences.",
+        "location": "Abstract"
+      },
+      "limit": "The sample included speakers with aphasia and controls. This rate applies to the sample. Overall accuracy and invented phrases measure different things.",
+      "scope": "Overall accuracy can hide rare errors."
+    },
+    {
+      "id": "alphafold",
+      "topic": "Models",
+      "title": "How close are predictions to experiments?",
+      "method": "Independent comparison",
+      "claim": {
+        "by": "DeepMind",
+        "date": "2020-11-30",
+        "url": "https://deepmind.google/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/",
+        "summary": "DeepMind reported a median accuracy score of 92.4 GDT across CASP14 targets, above the informal 90 threshold for experimental competitiveness.",
+        "location": "Results from the CASP14 assessment"
+      },
+      "check": {
+        "by": "Terwilliger et al.",
+        "date": "2023-11-30",
+        "url": "https://www.nature.com/articles/s41592-023-02087-4",
+        "summary": "Many predictions closely matched experimental maps. Some high-confidence predictions still missed important details.",
+        "location": "Abstract"
+      },
+      "limit": "The authors used different data and measures. They did not recalculate the original competition score.",
+      "scope": "The studies used different accuracy measures."
+    }
+  ],
+  "sources": [
+    {
+      "role": "Original research",
+      "name": "OpenAI",
+      "url": "https://openai.com/news/research/",
+      "focus": "Model reports and releases"
+    },
+    {
+      "role": "Original research",
+      "name": "Google DeepMind",
+      "url": "https://deepmind.google/blog/",
+      "focus": "Research demonstrations"
+    },
+    {
+      "role": "Original research",
+      "name": "Apple Machine Learning",
+      "url": "https://machinelearning.apple.com/research/",
+      "focus": "Model and reasoning studies"
+    },
+    {
+      "role": "Original research",
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com/research",
+      "focus": "Capabilities and evaluations"
+    },
+    {
+      "role": "Original research",
+      "name": "GitHub",
+      "url": "https://github.blog/news-insights/research/",
+      "focus": "Developer surveys and experiments"
+    },
+    {
+      "role": "Original research",
+      "name": "Microsoft Research",
+      "url": "https://www.microsoft.com/en-us/research/blog/",
+      "focus": "Workplace and systems research"
+    },
+    {
+      "role": "Original research",
+      "name": "Google Search",
+      "url": "https://blog.google/products-and-platforms/products/search/",
+      "focus": "Product claims and traffic"
+    },
+    {
+      "role": "Original research",
+      "name": "Meta AI",
+      "url": "https://ai.meta.com/blog/",
+      "focus": "Model releases"
+    },
+    {
+      "role": "Evaluation",
+      "name": "METR",
+      "url": "https://metr.org/blog/",
+      "focus": "Agent studies"
+    },
+    {
+      "role": "Evaluation",
+      "name": "Epoch AI",
+      "url": "https://epoch.ai/gradient-updates",
+      "focus": "Compute and adoption estimates"
+    },
+    {
+      "role": "Evaluation",
+      "name": "ARC Prize",
+      "url": "https://arcprize.org/blog",
+      "focus": "Benchmark methods"
+    },
+    {
+      "role": "Evaluation",
+      "name": "Ai2",
+      "url": "https://allenai.org/research",
+      "focus": "Open model evaluations"
+    },
+    {
+      "role": "Evaluation",
+      "name": "Agent-Native",
+      "url": "https://www.agent-native.com/articles/",
+      "focus": "Developer field tests"
+    },
+    {
+      "role": "Evaluation",
+      "name": "Stanford HAI",
+      "url": "https://hai.stanford.edu/news",
+      "focus": "AI Index and social impacts"
+    },
+    {
+      "role": "Evaluation",
+      "name": "Pew Research Center",
+      "url": "https://www.pewresearch.org/topic/internet-technology/artificial-intelligence/",
+      "focus": "Surveys and browsing data"
+    },
+    {
+      "role": "Evaluation",
+      "name": "UK AI Security Institute",
+      "url": "https://www.aisi.gov.uk/blog",
+      "focus": "Capability assessments"
+    },
+    {
+      "role": "Discovery",
+      "name": "arXiv · AI",
+      "url": "https://arxiv.org/list/cs.AI/recent",
+      "focus": "AI preprints"
+    },
+    {
+      "role": "Discovery",
+      "name": "arXiv · Language",
+      "url": "https://arxiv.org/list/cs.CL/recent",
+      "focus": "Speech and language preprints"
+    },
+    {
+      "role": "Discovery",
+      "name": "Hugging Face Papers",
+      "url": "https://huggingface.co/papers",
+      "focus": "Daily paper leads"
+    },
+    {
+      "role": "Evaluation",
+      "name": "IEA",
+      "url": "https://www.iea.org/topics/artificial-intelligence",
+      "focus": "Energy demand analysis"
+    },
+    {
+      "role": "Discovery",
+      "name": "MIT News",
+      "url": "https://news.mit.edu/topic/artificial-intelligence2",
+      "focus": "University research leads"
+    },
+    {
+      "role": "Discovery",
+      "name": "IEEE Spectrum",
+      "url": "https://spectrum.ieee.org/topic/artificial-intelligence/",
+      "focus": "Engineering reporting"
+    },
+    {
+      "role": "Original research",
+      "name": "Microsoft WorkLab",
+      "url": "https://www.microsoft.com/en-us/worklab/",
+      "focus": "Workplace surveys"
+    },
+    {
+      "role": "Discovery",
+      "name": "Simon Willison",
+      "url": "https://simonwillison.net/tags/ai/",
+      "focus": "Tool experiments"
+    }
+  ]
+}
