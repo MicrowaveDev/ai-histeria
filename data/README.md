@@ -133,3 +133,5 @@ Append assessment revisions and explicitly select the active one. Retain stale a
 Store names, dated roles and organization references in `people`. Record publishers, channels, allowed URLs and material types in `sources`. Keep stable topic IDs and labels in `topics` and versioned formulas and scales in `methodology`. Version panel membership, sources, periods and schedules in `panels`. Record dates, panel versions, each crawl outcome and verified statement keys in `runs`. Repeat crawls reuse the same statement.
 
 Contributors cannot assign scores or panel membership. Editors can link an accepted contribution to a run. See the [methodology](../docs/concept.md) and [PR rules](../docs/mvp.md#review).
+
+Use one file per registry ID. Each role names an organization and includes its first and optional last calendar day, both inclusive. A source represents a publication or channel. Its publisherId resolves to an organization. List exact HTTPS origins without a trailing slash and the allowed document types. Event and statement tags resolve to topic IDs. See the [synthetic registries](../tests/fixtures/synthetic/).

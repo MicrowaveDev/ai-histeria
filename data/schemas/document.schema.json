@@ -17,35 +17,22 @@
       "const": 1
     },
     "id": {
-      "type": "string",
-      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      "$ref": "common.schema.json#/$defs/id"
     },
     "type": {
-      "enum": [
-        "video",
-        "audio",
-        "article",
-        "transcript",
-        "post",
-        "reprint"
-      ]
+      "$ref": "common.schema.json#/$defs/material"
     },
     "sourceId": {
-      "type": "string",
-      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      "$ref": "common.schema.json#/$defs/id"
     },
     "url": {
-      "type": "string",
-      "format": "uri",
-      "pattern": "^https://[^/?#\\s@]+(?:[/?#]|$)"
+      "$ref": "common.schema.json#/$defs/url"
     },
     "publishedAt": {
-      "type": "string",
-      "format": "date"
+      "$ref": "common.schema.json#/$defs/date"
     },
     "language": {
-      "type": "string",
-      "pattern": "^[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{1,8})*$"
+      "$ref": "common.schema.json#/$defs/language"
     },
     "primary": {
       "type": "boolean"

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "example-guest",
+  "name": "Example Guest",
+  "roles": [
+    {
+      "title": "Researcher",
+      "organizationId": "example-lab",
+      "start": "2026-01-01"
+    }
+  ]
+}

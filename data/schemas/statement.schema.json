@@ -16,24 +16,19 @@
       "const": 1
     },
     "id": {
-      "type": "string",
-      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      "$ref": "common.schema.json#/$defs/id"
     },
     "speakerId": {
-      "type": "string",
-      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      "$ref": "common.schema.json#/$defs/id"
     },
     "language": {
-      "type": "string",
-      "pattern": "^[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{1,8})*$"
+      "$ref": "common.schema.json#/$defs/language"
     },
     "quote": {
-      "type": "string",
-      "pattern": "\\S"
+      "$ref": "common.schema.json#/$defs/text"
     },
     "context": {
-      "type": "string",
-      "pattern": "\\S"
+      "$ref": "common.schema.json#/$defs/text"
     },
     "references": {
       "type": "array",
@@ -48,8 +43,7 @@
         ],
         "properties": {
           "documentId": {
-            "type": "string",
-            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            "$ref": "common.schema.json#/$defs/id"
           },
           "locator": {
             "oneOf": [
@@ -102,8 +96,7 @@
       "uniqueItems": true,
       "minItems": 0,
       "items": {
-        "type": "string",
-        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        "$ref": "common.schema.json#/$defs/id"
       }
     }
   }

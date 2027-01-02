@@ -70,7 +70,7 @@
       "dependsOn": [
         "A1"
       ],
-      "plan": null
+      "plan": "plans/archive-registries.json"
     },
     {
       "id": "A4",

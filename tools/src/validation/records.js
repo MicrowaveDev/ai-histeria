@@ -4,6 +4,9 @@ import addFormats from 'ajv-formats'
 
 const ajv = addFormats(new Ajv({ strict: true }))
 
+const common = new URL('../../../data/schemas/common.schema.json', import.meta.url)
+ajv.addSchema(JSON.parse(readFileSync(common, 'utf8')), 'common.schema.json')
+
 // Callers select a schema by record kind, never by a submitted path.
 export function validator(kind) {
   if (!ajv.getSchema(kind)) {
