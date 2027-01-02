@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "id": "example-run",
+  "panelId": "example-panel",
+  "revisionId": "pilot",
+  "date": "2026-12-04",
+  "checks": [
+    {
+      "sourceId": "example-podcast",
+      "status": "found",
+      "statementKeys": [
+        "2026-12-01-example-interview/agi-timeline"
+      ]
+    }
+  ]
+}

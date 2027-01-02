@@ -101,7 +101,7 @@
         "A2",
         "A3"
       ],
-      "plan": null
+      "plan": "plans/panel-runs.json"
     },
     {
       "id": "B1",

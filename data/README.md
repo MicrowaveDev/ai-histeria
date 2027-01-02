@@ -145,3 +145,7 @@ Compute lowercase SHA-256 over UTF-8 compact JSON with recursively sorted object
 ### Predictions and manual outcomes
 
 Preserve the modality and horizon. Reference a document already cited by this statement. Provide either a criterion with a reviewDate or an untestableReason. Leave resolutions absent pending editorial review. Each local prediction may have one reviewed outcome with a date, evidence links and reviewUrl. An untestable prediction can only be inconclusive. No date or missed deadline automatically determines a verdict.
+
+### Panel coverage
+
+A panel revision defines membership, sources, selection criteria and a daily UTC schedule over inclusive dates. Append revisions with distinct IDs. A run names one revision and records exactly one result per scheduled source. Use found with verified statement keys, empty after a successful check without findings, or failed or missed with a reason. Keep retries under new run IDs. Count the union of verified keys across the selected runs. A finding must cite that source and belong to a panel speaker.
