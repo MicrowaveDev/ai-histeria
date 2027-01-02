@@ -1,0 +1,124 @@
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/newsreader';
+@import '@fontsource-variable/newsreader/wght-italic.css';
+
+* { box-sizing:border-box }
+body { margin:0; font: 17px/1.5 'DM Sans Variable', sans-serif }
+.A,.B {
+  --signal:#cc351b; --paper:#f8f6ee; --ink:#24221e; --rule:#c5c2b8;
+  --display:'Newsreader Variable',Georgia,serif;
+  background:var(--paper); color:var(--ink); min-height:100vh; padding:0 6vw 64px;
+  overflow-wrap:anywhere; font-variant-numeric:tabular-nums
+}
+.wrap { max-width:1200px; margin:auto }
+header,.brand,nav,.trend h2 { display:flex; align-items:center }
+header { padding:24px 0; gap:5%; border-bottom:2px solid }
+.brand { gap:10px; font:bold 36px/.95 var(--display); letter-spacing:-2px; margin-right:auto }
+.brand svg { margin-top:-6px }
+nav { gap:26px }
+a,button,summary { color:inherit; font-weight:650; cursor:pointer; font-size:16px }
+a { text-decoration:none; padding:10px 0; display:inline-block }
+a:hover,nav [aria-current] { text-decoration:underline 2px var(--signal); text-underline-offset:6px }
+.strap { padding:11px 0; border-bottom:1px solid var(--rule); font-size:15px }
+small,.legend { font: bold 12px/1.4 ui-monospace,monospace; text-transform:uppercase; letter-spacing:1px }
+header small,.lead small,article small { color:var(--signal) }
+.front { display:grid; grid-template-columns: 55% 45%; align-items:center }
+.lead { padding:48px 0 }
+h1,h2,blockquote,.numbers { font:500 clamp(54px,6.6vw,94px)/.95 var(--display); letter-spacing:-.055em; margin:24px 0 16px; text-wrap:balance }
+em { color:var(--signal); display:block }
+p { max-width:50ch; margin:16px 0 24px }
+.cta,button {
+  background:var(--ink); color:var(--paper); border:0; padding:14px 22px;
+  font:650 16px 'DM Sans Variable',sans-serif; border-radius:3px
+}
+.cta:after { content:'→'; margin-left:26px }
+.cta:hover,button:hover { background:var(--signal); text-decoration:none }
+:focus-visible { outline:3px solid var(--signal); outline-offset:4px }
+main:focus { outline:none }
+.instrument { text-align:center; padding:24px 0 }
+.dial { max-width:465px; width:100%; display:block; margin:auto }
+.dial text { text-anchor:middle; font:bold 13px monospace; fill:currentColor }
+.dial .digital { font:600 52px 'DM Sans Variable'; letter-spacing:-3px }
+.dial .caption { letter-spacing:2px }
+.readout { display:none }
+h2 { font-size:30px; letter-spacing:-.035em; margin:12px 0; line-height:1.15 }
+.trend,aside { border-top:2px solid; align-self:stretch; padding:24px 0 }
+.trend { padding-right:8% }
+.trend h2 { justify-content:space-between; margin:0; gap:10px; flex-wrap:wrap }
+.plot { position:relative; margin:32px 22px; height:120px; border-bottom:1px solid var(--rule) }
+.plot svg,.plot div { position:absolute; width:100%; height:100% }
+.plot div { width:0; border-left:1px dashed var(--rule) }
+.plot b,.plot time { position:absolute; white-space:nowrap; transform:translateX(-50%); font:bold 14px monospace }
+.plot time { top:110%; font:12px monospace }
+.plot b { margin-top:-25px; padding:2px; background:var(--paper) }
+.plot b:after { content:''; display:block; background:currentColor; width:8px; height:8px; border-radius:50%; margin:3px auto }
+.plot div:last-child b { color:var(--signal) }
+aside { padding-left:10%; border-left:1px solid var(--rule) }
+aside p { font-size:16px; margin:10px 0 }
+article { max-width:730px; margin:60px auto }
+article h1 { font-size:clamp(42px,5vw,68px) }
+blockquote,.numbers { font-size:clamp(30px,3vw,44px); line-height:1.16; letter-spacing:-.035em }
+.marked { padding:16px; border-left:4px solid var(--signal); background:color-mix(in srgb,var(--signal) 9%,transparent) }
+hr { border:0; border-top:1px solid var(--rule); margin:30px 0 }
+.back { margin:12px 24px; text-decoration:underline }
+label { display:block; font-weight:700; margin:24px 0 10px }
+textarea { width:100%; font:inherit; min-height:100px; padding:12px }
+button:disabled { opacity:.55; cursor:default }
+.B {
+  --paper:#151e30; --ink:#eef3fa; --signal:#c6fa75; --rule:#465068;
+  --display:'DM Sans Variable',sans-serif
+}
+.B .brand { letter-spacing:-1.8px }
+.B .brand svg { margin:0 }
+.B .front { grid-template-columns:56% 44%; align-items:start; padding-top:48px }
+.B .lead { grid-area:1/2/3/3; padding:0 0 36px 10%; border-left:1px solid var(--rule) }
+.B h1 { font-size:clamp(42px,4.6vw,68px); font-weight:650; line-height:1.04 }
+.B em { font-style:normal }
+.B .instrument { text-align:left; padding:0 0 32px }
+.B .readout { display:block }
+.B .readout strong { display:block; font:550 min(10vw,138px)/1.2 var(--display); letter-spacing:-.07em; color:var(--signal) }
+.B .dial { display:none }
+.B .trend { grid-area:2/1; border:none; padding-top:0 }
+.B aside { grid-column:1/-1; border-left:0; padding-left:0; border-color:var(--rule) }
+.B article { margin-left:0; border-left:3px solid var(--signal); padding-left:4% }
+.B .cta { background:var(--signal); border-radius:40px }
+.B .cta:hover { background:var(--ink) }
+@media(max-width:850px) {
+  .A,.B { padding:0 5vw 36px }
+  .front,.B .front { display:flex; flex-direction:column; align-items:stretch; padding:0 }
+  .instrument { order:-1; padding:18px 0 0 }
+  .dial { width:min(80%,320px) }
+  .lead,.B .lead { padding:24px 0 30px; border:none }
+  .B .instrument { padding:28px 0 }
+  .B .readout strong { font-size:min(19vw,108px) }
+  .B .trend { order:-1 }
+  .trend,aside { border-left:0; padding:20px 0 }
+  h1,.B h1 { font-size:clamp(42px,11vw,66px); margin:12px 0 }
+  article { margin:32px auto }
+  header { flex-wrap:wrap; gap:6px; justify-content:space-between; padding:16px 0 6px }
+  .brand { font-size:28px }
+  .brand svg { width:26px }
+  header small { order:1; font-size:10px }
+  nav { order:2; width:100% }
+  .strap { font-size:14px }
+  small,.legend { font-size:11px; letter-spacing:.4px }
+  .plot { height:95px; margin:26px 18px }
+  .plot time { font-size:10px }
+  .plot div:nth-child(odd) time { top:125% }
+  .trend { padding-bottom:40px }
+  .B article { padding-left:0; border:none }
+  .back { margin:12px 0; display:block }
+}
+.dial .digital { font-size:48px }
+.dial .caption { font-size:13px }
+.dial text:not([class]) { font-size:15px }
+@media(max-width:850px) {
+  .B .instrument { padding:18px 0 }
+  .B .trend { padding-bottom:18px }
+  .B .plot { height:70px }
+  .B .lead { display:flex; flex-direction:column; align-items:start; padding-top:12px }
+  .B .lead p { order:1 }
+  .B .lead h1 { margin-bottom:18px }
+  .dial { width:min(94%,310px) }
+  .lead { padding-top:14px }
+}

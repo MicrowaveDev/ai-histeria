@@ -1,0 +1,92 @@
+import React, { useEffect, useLayoutEffect, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { createMockReact } from '@microwavedev/app-master/react'
+import files from '../tests/fixtures/f1/snapshot.json'
+import Reader from './src/Reader.jsx'
+
+const { NetworkProvider, usePreview, useNetwork, useRead, useSave, useAction } = createMockReact(React)
+const params = new URLSearchParams(location.search)
+const studio = params.has('studio') && parent !== window && location.origin === parent.location.origin
+  && typeof parent.register === 'function' ? parent : null
+const clock = files['clock.json']
+const key = clock.eventId + '/' + clock.statementId
+const model = {
+  clock, history: files['history.json'], event: files['events/' + clock.eventId + '.json'],
+  statement: files['statements/' + key + '.json'], panel: files['manifest.json'].panel
+}
+const screens = {
+  clock: 'Clock', ['quote/' + key]: 'Quotation', ['original/' + key]: 'Original',
+  changes: 'Changes', compare: 'Comparison', correction: 'Correction', saved: 'Note'
+}
+const ids = [...Object.keys(screens), 'missing']
+const route = (value = location.hash.slice(1) || 'clock') => ids.includes(value) ? value : 'missing'
+const initialId = route(studio?.register([['Reader', screens]]) || undefined)
+const seed = () => ({ draft: '', saved: '' })
+history.scrollRestoration = 'manual'
+
+function Page({ view, navigate, text }) {
+  const { id, data, setData } = view
+  const read = useRead(id)
+  const wrap = useSave(id, data.draft)
+  const action = useAction('Could not save your note. Try again.')
+  const save = wrap(() => {
+    setData({ ...data, saved: data.draft.trim() })
+    navigate('saved')
+  })
+  useLayoutEffect(() => {
+    if (!read.ready && !read.error) return
+    const { focus, y } = history.state || {}
+    const target = [...document.links].find(a => a.dataset.testid === focus)
+    ;(target || document.querySelector('main'))?.focus({ preventScroll: true })
+    scrollTo(0, y || 0)
+  }, [read.ready, read.error, id])
+  return <Reader {...{ model, read, text, data, action, navigate }} screen={id.split('/')[0]}
+    setDraft={draft => setData({ ...data, draft })} save={() => action.run(save)} />
+}
+
+function Preview() {
+  const view = usePreview({ ids, initialId, seed })
+  const network = useNetwork({ initialMode: params.get('network') || 'instant',
+    onModeChange: mode => studio?.networkChanged(mode) })
+  const [copy, update] = useState({ changes: {}, editing: false })
+  function navigate(next, focus) {
+    if (!studio) {
+      history.replaceState({ focus, y: scrollY }, '')
+      history.pushState(null, '', '#' + next)
+    }
+    view.select(route(next))
+  }
+  useEffect(() => {
+    function back() { view.select(route()) }
+    addEventListener('popstate', back)
+    return () => removeEventListener('popstate', back)
+  }, [view.select])
+  useLayoutEffect(() => {
+    if (!studio) return
+    window.jump = id => view.reset(id)
+    window.selectNetwork = network.select
+    window.setCopy = (changes, editing) => update({ changes, editing })
+    studio.networkChanged(network.mode)
+    studio.scene(view.id)
+  }, [view.id, view.revision])
+  function pick(e) {
+    if (!copy.editing) return
+    e.preventDefault()
+    e.stopPropagation()
+    const label = e.target.closest('[data-copy]')?.dataset.copy
+    if (label) studio.pick(label)
+  }
+  function text(label) {
+    return <span data-copy={label}>{copy.changes[label] ?? label}</span>
+  }
+  return <div className={params.get('v') === 'B' ? 'B' : 'A'} onClickCapture={pick}
+    onKeyDownCapture={e => {
+      if (e.key === 'Escape') studio?.exitEdit()
+      if (copy.editing && e.key !== 'Tab') e.preventDefault()
+    }}>
+    <NetworkProvider request={network.request}>
+      <Page key={view.id + view.revision} {...{ view, navigate, text }} />
+    </NetworkProvider>
+  </div>
+}
+createRoot(document.getElementById('root')).render(<Preview />)

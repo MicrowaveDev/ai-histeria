@@ -22,3 +22,50 @@ Test navigation from a clock change to its source and back, direct links by stab
 H1 will build a portable Astro `dist/` with static pages, assets and the snapshot under `/data/v1/`. Verify the same files locally and on staging without server credentials during the build.
 
 Use `https://aihysteria.org/` as the canonical origin. In H2, verify the HTTPS redirect from `aihysteria.fyi` preserving paths and queries. Include index.html at the root of dist and in each nested page directory. Test asset loading by domain, `/data/v1/clock.json` and a tab left open during an update. See the [delivery architecture](../docs/publication.md#architecture).
+
+## F1 reader map
+
+A reader following a change in the rhetoric of selected speakers wants to check exactly what someone said. A returning reader needs the grounds for a revision and a way to challenge it. There are no existing product views. Both directions share the same public evidence, route components, labels and actions. A leads with an instrument and story, B with a time series and reading column. No accounts, permissions, filters or concurrent writes.
+
+| Screen ID | Entry and purpose | Action and recovery |
+| --- | --- | --- |
+| clock | First visit, dated signal and coverage | Follow the quote or inspect changes. Retry a failed read |
+| quote/{eventId}/{statementId} | Exact statement, role, context and score | Inspect original or return to reading |
+| original/{eventId}/{statementId} | Verify speaker and qualifications in the numbered passage | Back to the quote |
+| changes | Returning visitor, daily shift and editorial update | Compare revisions or return to clock |
+| compare | What changed and why | Prepare a correction or return to changes |
+| correction | Check the target and enter grounds | Save locally, retry with text intact, or return to comparison |
+| saved | Inspect retained note | Edit or return to comparison |
+
+Hash routes restore on reload. Unknown records show a recovery link. The preview adapter owns history and transient note state. Navigation retains drafts in the mounted reader. Reload or Studio reset clears them. No network submission. The original is a fictional local transcript. Studio owns review notes separately.
+
+### Run the offline review
+
+Use Node 22.21 or later in the 22 series. From the repository root run
+
+```sh
+npm ci
+npm test
+cd website
+npm ci
+npx playwright install chromium
+npm run build
+npm test
+npm run preview
+```
+
+Install dependencies and the matching browser before going offline. The preview serves website/dist on loopback port 4179. This directory is entirely synthetic and must never be deployed. Only src/ contains reusable presentation. The website lock pins the Studio package separately from root planning.
+
+| Direction | Standalone | Studio |
+| --- | --- | --- |
+| A | [Clock](http://127.0.0.1:4179/?v=A#clock) | [Review A](http://127.0.0.1:4179/studio.html?v=A#clock) |
+| B | [Clock](http://127.0.0.1:4179/?v=B#clock) | [Review B](http://127.0.0.1:4179/studio.html?v=B#clock) |
+
+Replace the hash with any screen ID above. Use quote/2026-06-18-work-forum/desk-jobs or original/2026-06-18-work-forum/desk-jobs for the featured statement. Append &network=error before the hash for one failed read. In Studio use network simulation after entering correction for a failed save. Review each direction separately at matched widths. The stock Studio shell uses Russian controls outside the English viewport. Use its feedback panel to download JSON for each project before rebuilding. Retain the revision and screen IDs with the owner's explicit decision. Neither tests nor imported notes authorize a selection.
+
+### Evidence and limits
+
+- Independent visual first pass at 320, 390 and 1440 px saw headline, instrument and quote in A and time, chart and story in B on phones. A's needle and labels initially collided. A wider gap in the scale and a split dashed needle cleared all three marks on recheck.
+- Independent UX first pass mistook B for live UTC and looked to the chart for evidence. We labelled the symbolic reading and moved the quote action above the explanation on narrow B. At 390 and 1440 the reviewer traced both directions to the exact qualified wording and recovered the local note. Comparison now includes an expandable primary passage.
+- Self-check in Chromium at 320, 390 and 1366 px, 844 px high, covers both entries and both directions with grayscale and reduced motion. The initial empty Studio hash landed on an unavailable record. A clean open now starts at clock. The browser test checks direct Back focus and scroll, unknown records, failed reads, Studio save failure and reset during delay. Set CAPTURES to an absolute directory for standalone screenshots.
+- Small dial labels at 320 have a larger text equivalent. Short screens can require scrolling. No native keyboard, screen reader, real-reader study, production parity or live publishing check. A emphasizes the immediate story and B emphasizes the recent series. Owner choice pending.

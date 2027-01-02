@@ -1,0 +1,111 @@
+{
+  "manifest.json": {
+    "version": 1,
+    "synthetic": true,
+    "archiveSHA": "1bd94e2b2867e74f69578d03547f8bced29e02b5",
+    "date": "2026-06-18",
+    "methodology": "v0",
+    "panel": "pilot-1",
+    "files": {
+      "clock.json": "2e9c48d87d841e6f0e91bba5e67fbf8cc2cf00ccb738fd9c22732a87890e24aa",
+      "history.json": "7be35ac6fc09bc7f01e0c71ff02f0a19eb7939ca0e0e99d67817975a690e33cc",
+      "events/2026-06-18-work-forum.json": "95d6ffb44ea0f4e3ee0fadb5f7d6999bff7609e95d820b3e9eaf15482388af09",
+      "statements/2026-06-18-work-forum/desk-jobs.json": "41f9ab0dacdec97f9158d7ab484e7f13390d9c3606cbe7144509d47ef1012a8d"
+    }
+  },
+  "clock.json": {
+    "date": "2026-06-18",
+    "from": "2026-06-12",
+    "time": "23:54:36",
+    "intensity": 64,
+    "deltaSeconds": 36,
+    "speakers": 5,
+    "statements": 10,
+    "scheduled": 14,
+    "missed": 1,
+    "highPercent": 20,
+    "reason": "Mira Vale’s forecast on desk jobs scored 84. An older statement worth 44 dropped out of the week, lifting her average from 50 to 70. The other four speakers held steady.",
+    "eventId": "2026-06-18-work-forum",
+    "statementId": "desk-jobs"
+  },
+  "history.json": [
+    {
+      "date": "2026-06-12",
+      "time": "23:52:48",
+      "intensity": 52
+    },
+    {
+      "date": "2026-06-13",
+      "time": "23:53:24",
+      "intensity": 56
+    },
+    {
+      "date": "2026-06-14",
+      "time": "23:53:06",
+      "intensity": 54
+    },
+    {
+      "date": "2026-06-15",
+      "time": "23:54:09",
+      "intensity": 61
+    },
+    {
+      "date": "2026-06-16",
+      "time": "23:53:42",
+      "intensity": 58
+    },
+    {
+      "date": "2026-06-17",
+      "time": "23:54:00",
+      "intensity": 60
+    },
+    {
+      "date": "2026-06-18",
+      "time": "23:54:36",
+      "intensity": 64
+    }
+  ],
+  "events/2026-06-18-work-forum.json": {
+    "id": "2026-06-18-work-forum",
+    "title": "Work Forum",
+    "date": "2026-06-18",
+    "participants": [
+      "mira-vale"
+    ],
+    "statements": [
+      "desk-jobs"
+    ],
+    "document": {
+      "id": "interview",
+      "primary": true,
+      "url": "https://forum.example/interview",
+      "title": "Who will work at the desk?",
+      "paragraphs": [
+        "Host — What would a successful pilot mean for office workers?",
+        "Mira Vale — If the trials hold up, AI will replace half of all desk jobs within two years.",
+        "Host — How many companies are taking part?",
+        "Mira Vale — Three so far. We still need the results from two of them."
+      ]
+    }
+  },
+  "statements/2026-06-18-work-forum/desk-jobs.json": {
+    "id": "desk-jobs",
+    "eventId": "2026-06-18-work-forum",
+    "speakerId": "mira-vale",
+    "speaker": "Mira Vale",
+    "role": "Director, Drift Lab",
+    "language": "en",
+    "quote": "If the trials hold up, AI will replace half of all desk jobs within two years.",
+    "context": "Vale was asked about a successful pilot. Two of three companies had yet to report results.",
+    "documentId": "interview",
+    "paragraph": 2,
+    "assessment": {
+      "previous": 90,
+      "total": 84,
+      "revision": "r2",
+      "reason": "The first review missed “If the trials hold up”. Editors lowered certainty by six points before the daily reading."
+    },
+    "pr": "https://archive.example/pull/42",
+    "dispute": "https://archive.example/corrections/2026-06-18-work-forum/desk-jobs"
+  }
+}
