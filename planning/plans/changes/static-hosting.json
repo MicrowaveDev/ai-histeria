@@ -1,0 +1,162 @@
+{
+  "title": "Static hosting decision",
+  "source": "https://github.com/MicrowaveDev/ai-histeria/issues/4",
+  "scope": "Documentation and planning only. No product, deployment, DNS or historical report edits. This plan completes no roadmap item.",
+  "stages": [
+    {
+      "kind": "requirements",
+      "owner": "coordinator",
+      "orchestration": "Review issue 4 against 80ba044 and the proposed map.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Specify host-independent Astro dist with /data/v1/ and trusted GitHub Actions delivery via SSH/rsync to isolated releases.",
+          "check": "Trace nginx atomic activation, failures and verified rollback, HTTPS and .fyi path/query redirect to aihysteria.org across guides.",
+          "done": true
+        },
+        {
+          "refs": [
+            "R2"
+          ],
+          "text": "Preserve H1, H2 and I1 dependencies. Defer Geesome to optional J1 after I1 and launch.",
+          "check": "Compare research to base, check links and run npm test and roadmap commands. Only J1 outside pilot. No automatic migration.",
+          "done": true
+        }
+      ]
+    },
+    {
+      "kind": "implementation",
+      "owner": "coordinator",
+      "orchestration": "After approval freeze this plan, update publication and module contracts, then align roadmap and MVP.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Specify host-independent Astro dist with /data/v1/ and trusted GitHub Actions delivery via SSH/rsync to isolated releases.",
+          "check": "Trace nginx atomic activation, failures and verified rollback, HTTPS and .fyi path/query redirect to aihysteria.org across guides.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R2"
+          ],
+          "text": "Preserve H1, H2 and I1 dependencies. Defer Geesome to optional J1 after I1 and launch.",
+          "check": "Compare research to base, check links and run npm test and roadmap commands. Only J1 outside pilot. No automatic migration.",
+          "done": false
+        }
+      ]
+    },
+    {
+      "kind": "verification",
+      "owner": "coordinator",
+      "orchestration": "Check paths and anchors, planning tests, graph and Git diff. Record observations.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Specify host-independent Astro dist with /data/v1/ and trusted GitHub Actions delivery via SSH/rsync to isolated releases.",
+          "check": "Trace nginx atomic activation, failures and verified rollback, HTTPS and .fyi path/query redirect to aihysteria.org across guides.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R2"
+          ],
+          "text": "Preserve H1, H2 and I1 dependencies. Defer Geesome to optional J1 after I1 and launch.",
+          "check": "Compare research to base, check links and run npm test and roadmap commands. Only J1 outside pilot. No automatic migration.",
+          "done": false
+        }
+      ]
+    },
+    {
+      "kind": "review",
+      "owner": "subagent",
+      "orchestration": "Independently compare the diff to issue 4 and review failure cases and scope.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Specify host-independent Astro dist with /data/v1/ and trusted GitHub Actions delivery via SSH/rsync to isolated releases.",
+          "check": "Trace nginx atomic activation, failures and verified rollback, HTTPS and .fyi path/query redirect to aihysteria.org across guides.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R2"
+          ],
+          "text": "Preserve H1, H2 and I1 dependencies. Defer Geesome to optional J1 after I1 and launch.",
+          "check": "Compare research to base, check links and run npm test and roadmap commands. Only J1 outside pilot. No automatic migration.",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "preReview": {
+    "base": "80ba04454f407b3a7b91a59a50384add5daa56a2",
+    "verdict": "approved",
+    "files": [
+      {
+        "path": "planning/plans/changes/static-hosting.json",
+        "change": "Track this documentation change",
+        "check": "plan:done"
+      },
+      {
+        "path": "README.md",
+        "change": "Route to static publication",
+        "check": "Check links"
+      },
+      {
+        "path": "docs/mvp.md",
+        "change": "Align criteria and log",
+        "check": "Compare table"
+      },
+      {
+        "path": "docs/publication.md",
+        "change": "Define server delivery",
+        "check": "Check failure paths"
+      },
+      {
+        "path": "docs/research/geesome-publication.md",
+        "change": "Preserve deferred research",
+        "check": "Compare original and links"
+      },
+      {
+        "path": "tools/README.md",
+        "change": "Separate deployment",
+        "check": "Check release boundary"
+      },
+      {
+        "path": "website/README.md",
+        "change": "Specify static artifact",
+        "check": "Check URLs"
+      },
+      {
+        "path": "planning/README.md",
+        "change": "Link change and explain optional work",
+        "check": "Check eligibility"
+      },
+      {
+        "path": "planning/roadmap.json",
+        "change": "Update H and append J1",
+        "check": "Validate graph"
+      },
+      {
+        "path": "planning/roadmap.test.js",
+        "change": "Protect pilot closure",
+        "check": "npm test"
+      }
+    ],
+    "risks": [
+      "I1 may defer launch. Stale jobs and caches may mask rollback."
+    ],
+    "recommendations": [
+      "Require actual launch before optional evaluation. Test pilot closure and J1 dependency. Check archive links and public versions."
+    ]
+  },
+  "postReview": null
+}
