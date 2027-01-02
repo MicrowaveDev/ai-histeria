@@ -29,7 +29,7 @@
           ],
           "text": "Assessments, translations and methodology v0",
           "check": "Recompute totals. Detect missing or stale pairs, altered cited inputs, unknown active IDs, duplicate revisions and invalid scores. Ignore unrelated statements.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -44,7 +44,7 @@
           ],
           "text": "Verify the contract on synthetic data.",
           "check": "Recompute totals. Detect missing or stale pairs, altered cited inputs, unknown active IDs, duplicate revisions and invalid scores. Ignore unrelated statements.",
-          "done": false
+          "done": true
         }
       ]
     },
@@ -59,7 +59,7 @@
           ],
           "text": "Review failure cases and scope.",
           "check": "Recompute totals. Detect missing or stale pairs, altered cited inputs, unknown active IDs, duplicate revisions and invalid scores. Ignore unrelated statements.",
-          "done": false
+          "done": true
         }
       ]
     }
@@ -131,5 +131,12 @@
       "Keep one contract and test the failure reason. Separate local checks from archive-wide validation."
     ]
   },
-  "postReview": null
+  "postReview": {
+    "plan": "f1e7fb495412b8ade4bac21d14a30bad59e242e4",
+    "commit": "569cc0f71fad724160ff12b3ce0d20a923c69625",
+    "verdict": "approved",
+    "evidence": {
+      "R1": "Independent review approved. npm ci --ignore-scripts and offline npm test exited 0. 15 tests passed. Recomputed six scores, caught mismatched totals, stale translations, changed cited inputs and invalid active IDs. Normalized omitted event lists after detecting hash drift."
+    }
+  }
 }
