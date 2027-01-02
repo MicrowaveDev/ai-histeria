@@ -1,0 +1,271 @@
+{
+  "title": "F1. Snapshot and reader prototypes",
+  "source": "https://github.com/MicrowaveDev/ai-histeria/issues/8 and docs/mvp.md F1",
+  "scope": "Only synthetic local prototypes. Preserve root planning pin. No E3 exporter, F2/F3 integration, tracking, publishing, external writes or selection.",
+  "stages": [
+    {
+      "kind": "requirements",
+      "owner": "Coordinator",
+      "orchestration": "Compare the request with current behavior. Agree on acceptance criteria. Assign an independent review using the pre-implementation review guide. Show the approved file map and commit it in preReview before coding.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Agree Tools and Website data/v1 slice first with manifest, clock, history, event and composite statements.",
+          "check": "Root tests reject checksum, version, reference and language errors. Synthetic fixture excluded from production.",
+          "done": true
+        },
+        {
+          "refs": [
+            "R2"
+          ],
+          "text": "Map screens before mockups. Two distinct English React compositions on identical data with static clock, movement and reason.",
+          "check": "Trace movement to conditional quote and located original and back. Verify return through changes, comparison and local correction with grounds and retained context.",
+          "done": true
+        },
+        {
+          "refs": [
+            "R3"
+          ],
+          "text": "Separate standalone previews and Review Studio.",
+          "check": "Browser checks at 320, 390 and desktop include keyboard, direct links, grayscale, reduced motion, retry, reset and blocked external traffic.",
+          "done": true
+        },
+        {
+          "refs": [
+            "R4"
+          ],
+          "text": "Record independent impressions before guided checks and document decisions.",
+          "check": "Verify build, links, diff and plan, report observations and gaps. Leave choice open.",
+          "done": true
+        }
+      ]
+    },
+    {
+      "kind": "implementation",
+      "owner": "Website integrator",
+      "orchestration": "Contract then screen map then previews. Independent visual and UX review in parallel after build. Stop on contract conflict. Only mapped files.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Define and test contract",
+          "check": "Root tests reject checksum, version, reference and language errors. Synthetic fixture excluded from production.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R2"
+          ],
+          "text": "Document routes then build shared views",
+          "check": "Trace movement to conditional quote and located original and back. Verify return through changes, comparison and local correction with grounds and retained context.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R3"
+          ],
+          "text": "Bind mock adapters and Studio",
+          "check": "Browser checks at 320, 390 and desktop include keyboard, direct links, grayscale, reduced motion, retry, reset and blocked external traffic.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R4"
+          ],
+          "text": "Link roadmap and record findings",
+          "check": "Verify build, links, diff and plan, report observations and gaps. Leave choice open.",
+          "done": false
+        }
+      ]
+    },
+    {
+      "kind": "verification",
+      "owner": "Coordinator",
+      "orchestration": "Integrate the changes and verify the same revision against the requirements. Return failures to the implementer and rerun checks.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Verify Agree Tools and Website data/v1 slice first with manifest, clock, history, event and composite statements.",
+          "check": "Root tests reject checksum, version, reference and language errors. Synthetic fixture excluded from production.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R2"
+          ],
+          "text": "Verify Map screens before mockups. Two distinct English React compositions on identical data with static clock, movement and reason.",
+          "check": "Trace movement to conditional quote and located original and back. Verify return through changes, comparison and local correction with grounds and retained context.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R3"
+          ],
+          "text": "Verify Separate standalone previews and Review Studio.",
+          "check": "Browser checks at 320, 390 and desktop include keyboard, direct links, grayscale, reduced motion, retry, reset and blocked external traffic.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R4"
+          ],
+          "text": "Verify Record independent impressions before guided checks and document decisions.",
+          "check": "Verify build, links, diff and plan, report observations and gaps. Leave choice open.",
+          "done": false
+        }
+      ]
+    },
+    {
+      "kind": "review",
+      "owner": "subagent",
+      "orchestration": "Give an independent reviewer the post-implementation review guide, the request, plan, and BASE, PLAN, and IMPL SHAs. Check the diff against the requirements and file map. Verify tests and safety. Record postReview and publish the report in the PR.",
+      "tasks": [
+        {
+          "refs": [
+            "R1"
+          ],
+          "text": "Independently check Agree Tools and Website data/v1 slice first with manifest, clock, history, event and composite statements.",
+          "check": "Root tests reject checksum, version, reference and language errors. Synthetic fixture excluded from production.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R2"
+          ],
+          "text": "Independently check Map screens before mockups. Two distinct English React compositions on identical data with static clock, movement and reason.",
+          "check": "Trace movement to conditional quote and located original and back. Verify return through changes, comparison and local correction with grounds and retained context.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R3"
+          ],
+          "text": "Independently check Separate standalone previews and Review Studio.",
+          "check": "Browser checks at 320, 390 and desktop include keyboard, direct links, grayscale, reduced motion, retry, reset and blocked external traffic.",
+          "done": false
+        },
+        {
+          "refs": [
+            "R4"
+          ],
+          "text": "Independently check Record independent impressions before guided checks and document decisions.",
+          "check": "Verify build, links, diff and plan, report observations and gaps. Leave choice open.",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "preReview": {
+    "base": "1bd94e2b2867e74f69578d03547f8bced29e02b5",
+    "verdict": "approved",
+    "files": [
+      {
+        "path": "planning/plans/f1-reader.json",
+        "change": "Record plan, link and decisions",
+        "check": "Verify build, links, diff and plan, report observations and gaps. Leave choice open."
+      },
+      {
+        "path": "planning/roadmap.json",
+        "change": "Record plan, link and decisions",
+        "check": "Verify build, links, diff and plan, report observations and gaps. Leave choice open."
+      },
+      {
+        "path": "docs/mvp.md",
+        "change": "Record plan, link and decisions",
+        "check": "Verify build, links, diff and plan, report observations and gaps. Leave choice open."
+      },
+      {
+        "path": "data/schemas/export/snapshot.schema.json",
+        "change": "Specify and test virtual data/v1 files",
+        "check": "Root tests reject checksum, version, reference and language errors. Synthetic fixture excluded from production."
+      },
+      {
+        "path": "tests/fixtures/f1/snapshot.json",
+        "change": "Specify and test virtual data/v1 files",
+        "check": "Root tests reject checksum, version, reference and language errors. Synthetic fixture excluded from production."
+      },
+      {
+        "path": "tests/snapshot.test.js",
+        "change": "Specify and test virtual data/v1 files",
+        "check": "Root tests reject checksum, version, reference and language errors. Synthetic fixture excluded from production."
+      },
+      {
+        "path": "tools/README.md",
+        "change": "Specify and test virtual data/v1 files",
+        "check": "Root tests reject checksum, version, reference and language errors. Synthetic fixture excluded from production."
+      },
+      {
+        "path": "website/README.md",
+        "change": "Map and implement reader journeys",
+        "check": "Trace movement to conditional quote and located original and back. Verify return through changes, comparison and local correction with grounds and retained context."
+      },
+      {
+        "path": "website/src/Reader.jsx",
+        "change": "Map and implement reader journeys",
+        "check": "Trace movement to conditional quote and located original and back. Verify return through changes, comparison and local correction with grounds and retained context."
+      },
+      {
+        "path": "website/src/style.css",
+        "change": "Map and implement reader journeys",
+        "check": "Trace movement to conditional quote and located original and back. Verify return through changes, comparison and local correction with grounds and retained context."
+      },
+      {
+        "path": "website/package.json",
+        "change": "Isolate preview dependencies, host and tests",
+        "check": "Browser checks at 320, 390 and desktop include keyboard, direct links, grayscale, reduced motion, retry, reset and blocked external traffic."
+      },
+      {
+        "path": "website/package-lock.json",
+        "change": "Isolate preview dependencies, host and tests",
+        "check": "Browser checks at 320, 390 and desktop include keyboard, direct links, grayscale, reduced motion, retry, reset and blocked external traffic."
+      },
+      {
+        "path": "website/.gitignore",
+        "change": "Isolate preview dependencies, host and tests",
+        "check": "Browser checks at 320, 390 and desktop include keyboard, direct links, grayscale, reduced motion, retry, reset and blocked external traffic."
+      },
+      {
+        "path": "website/index.html",
+        "change": "Isolate preview dependencies, host and tests",
+        "check": "Browser checks at 320, 390 and desktop include keyboard, direct links, grayscale, reduced motion, retry, reset and blocked external traffic."
+      },
+      {
+        "path": "website/studio.html",
+        "change": "Isolate preview dependencies, host and tests",
+        "check": "Browser checks at 320, 390 and desktop include keyboard, direct links, grayscale, reduced motion, retry, reset and blocked external traffic."
+      },
+      {
+        "path": "website/preview.jsx",
+        "change": "Isolate preview dependencies, host and tests",
+        "check": "Browser checks at 320, 390 and desktop include keyboard, direct links, grayscale, reduced motion, retry, reset and blocked external traffic."
+      },
+      {
+        "path": "website/studio.jsx",
+        "change": "Isolate preview dependencies, host and tests",
+        "check": "Browser checks at 320, 390 and desktop include keyboard, direct links, grayscale, reduced motion, retry, reset and blocked external traffic."
+      },
+      {
+        "path": "website/vite.config.js",
+        "change": "Isolate preview dependencies, host and tests",
+        "check": "Browser checks at 320, 390 and desktop include keyboard, direct links, grayscale, reduced motion, retry, reset and blocked external traffic."
+      },
+      {
+        "path": "website/check.mjs",
+        "change": "Isolate preview dependencies, host and tests",
+        "check": "Browser checks at 320, 390 and desktop include keyboard, direct links, grayscale, reduced motion, retry, reset and blocked external traffic."
+      }
+    ],
+    "risks": [
+      "Broken evidence links, misleading sampling and preview leakage."
+    ],
+    "recommendations": [
+      "Check stable IDs and coverage, isolate preview and use an explicit synthetic marker."
+    ]
+  },
+  "postReview": null
+}
