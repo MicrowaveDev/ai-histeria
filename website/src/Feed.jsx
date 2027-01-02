@@ -62,7 +62,41 @@ function Catalog({ sources }) {
   </>
 }
 
-export default function Feed({ variant, review, read, id, text, navigate, topic, filter, selected, choose }) {
+function DemoClock({ time, deltaSeconds, history }) {
+  const previous = history.at(-2)
+  const period = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
+    .formatRange(new Date(history[0].date), new Date(history.at(-1).date))
+  const day = value => new Date(value).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+  const values = history.map(row => row.intensity)
+  const low = Math.min(...values)
+  const range = Math.max(...values) - low || 1
+  const points = values.map((value, i) => [10 + 35 * i, 50 - 40 * (value - low) / range])
+  return <section className="demo-clock" aria-label="Demo clock" data-testid="demo-clock">
+    <Alarm/>
+    <div className="sample">
+      <small>Demo clock</small>
+      <strong>{time}</strong>
+    </div>
+    <div className="movement">
+      <b>{deltaSeconds} seconds closer to midnight</b>
+      <span>{day(previous.date)} at {previous.time} · Synthetic data only</span>
+      <span>Midnight marks peak rhetoric, not risk.</span>
+    </div>
+    <figure>
+      <svg viewBox="0 0 230 62" role="img"
+        aria-label={'Daily demo readings. ' + history.map(row => date(row.date) + ' ' + row.time).join(', ')}>
+        <polygon points={'10,58 ' + points.join(' ') + ' 220,58'} fill="#b9e2ff"/>
+        <polyline points={points.join(' ')} stroke="currentColor" strokeWidth="3" fill="none"/>
+        {points.map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy}
+          r={i === points.length-1 ? 7 : 4} fill={i === points.length-1 ? '#ff8657' : 'white'}
+          stroke="currentColor" strokeWidth="2.5"/>)}
+      </svg>
+      <figcaption>{period}</figcaption>
+    </figure>
+  </section>
+}
+
+export default function Feed({ variant, demo, review, read, id, text, navigate, topic, filter, selected, choose }) {
   const { pairs, sources } = review
   const rows = pairs.filter(row => topic === 'All' || row.topic === topic)
   const pair = pairs.find(row => id === 'pair/' + row.id)
@@ -77,7 +111,7 @@ export default function Feed({ variant, review, read, id, text, navigate, topic,
       }}>{typeof label === 'string' ? text(label) : label}</a>
   }
   const back = link('feed', '← Back to feed', 'return')
-  const compact = variant === 'F'
+  const compact = variant === 'F' || variant === 'G'
   const active = rows.find(row => row.id === selected) || rows[0]
   const [wide, setWide] = React.useState(() => matchMedia('(min-width:851px)').matches)
   React.useEffect(() => {
@@ -91,7 +125,7 @@ export default function Feed({ variant, review, read, id, text, navigate, topic,
       <span className="serial">{String(i+1).padStart(2,'0')}</span>
       <span><b data-topic={row.topic}>{row.topic}</b> <time>{date(row.check.date)}</time>
         <strong>{row.title}</strong>
-        <span className="trail">{row.claim.by} → {row.check.by}</span>
+        <span className="trail">{row.claim.by} → {demo ? row.check.by.replaceAll('-', '‑') : row.check.by}</span>
         {!wide && <span className="qualifier">{row.scope}</span>}
       </span>
     </>
@@ -101,13 +135,14 @@ export default function Feed({ variant, review, read, id, text, navigate, topic,
   }
   return <div className="desk">
     <header>
-      <div className="brand"><Alarm/>AI Hysteria</div>
+      <div className="brand">{(!demo || !feed) && <Alarm/>}AI Hysteria</div>
       <nav>{link('feed', 'Feed', 'tab')}{link('sources', 'Sources', 'tab')}</nav>
     </header>
     <main tabIndex="-1" data-testid={read.ready ? 'page-' + id : 'pending'}>
       {read.error ? <p role="alert">Could not load this page. <button data-testid="retry" onClick={read.retry}>Retry</button></p>
         : !read.ready ? <p role="status">Loading…</p>
         : feed ? <>
+          {demo && <DemoClock {...demo}/>}
           <div className="intro">
             <h1>{text('Claims & checks')}</h1>
             <span>Public sources · Unscored paraphrases</span>

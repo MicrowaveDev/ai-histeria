@@ -8,7 +8,7 @@ import Reader from './src/Reader.jsx'
 
 const { NetworkProvider, usePreview, useNetwork, useRead, useSave, useAction } = createMockReact(React)
 const params = new URLSearchParams(location.search)
-const variant = ['B', 'C', 'D', 'E', 'F'].includes(params.get('v')) ? params.get('v') : 'A'
+const variant = ['B', 'C', 'D', 'E', 'F', 'G'].includes(params.get('v')) ? params.get('v') : 'A'
 const studio = params.has('studio') && parent !== window && location.origin === parent.location.origin
   && typeof parent.register === 'function' ? parent : null
 const clock = files['clock.json']
@@ -17,7 +17,10 @@ const model = {
   clock, history: files['history.json'], event: files['events/' + clock.eventId + '.json'],
   statement: files['statements/' + key + '.json'], panel: files['manifest.json'].panel
 }
-const isFeed = variant === 'E' || variant === 'F'
+const isFeed = ['E', 'F', 'G'].includes(variant)
+const demo = variant === 'G' ? {
+  time: clock.time, deltaSeconds: clock.deltaSeconds, history: model.history
+} : null
 const screens = isFeed ? {
   feed: 'Feed', sources: 'Sources',
   ...Object.fromEntries(review.pairs.map(row => ['pair/' + row.id, row.title]))
@@ -47,7 +50,7 @@ function Page({ view, navigate, text }) {
     ;(target || document.querySelector('main'))?.focus({ preventScroll: true })
     scrollTo(0, y || 0)
   }, [read.ready, read.error, id])
-  if (isFeed) return <Feed {...{ variant, review, read, id, text, navigate }} topic={data.topic}
+  if (isFeed) return <Feed {...{ variant, demo, review, read, id, text, navigate }} topic={data.topic}
     selected={data.selected} choose={selected => setData({ topic: data.topic, selected })}
     filter={topic => setData({ topic })}/>
   return <Reader selectDay={day => setData({ ...data, day })} {...{ variant, model, read, text, data, action, navigate }} screen={id.split('/')[0]}

@@ -85,13 +85,20 @@ The outgoing score and individual averages in C illustrate the fixed reason text
 
 ### Evidence feed review
 
-The owner added two feed directions after the initial F1 comparison. Use the same build and server commands. The [research notes and page map](../docs/feed-research.md) explain the ten pairs, recurring sources and future archive mapping.
+The owner added three feed directions after the initial F1 comparison. Use the same build and server commands. The [research notes and page map](../docs/feed-research.md) explain the ten pairs, recurring sources and future archive mapping.
 
 | Direction | Standalone | Studio |
 | --- | --- | --- |
 | E · Paired cards | [Feed](http://127.0.0.1:4179/?v=E#feed) | [Review E](http://127.0.0.1:4179/studio.html?v=E#feed) |
 | F · Headline index | [Feed](http://127.0.0.1:4179/?v=F#feed) | [Review F](http://127.0.0.1:4179/studio.html?v=F#feed) |
+| G · Compact demo clock and headline index | [Feed](http://127.0.0.1:4179/?v=G#feed) | [Review G](http://127.0.0.1:4179/studio.html?v=G#feed) |
 
-Use #pair/blood or #sources for a direct start. E shows both summaries inline. In F, selecting a desktop headline changes the adjacent preview. At 850 px and below a headline opens the comparison directly. Restrict the topic to Impact, open the second result and return. The filter and selection survive local navigation. Reload or Studio reset clears them. Only explicit outbound links open public pages. Real editorial paraphrases are review-only. They never enter the archive or the symbolic clock.
+Use #pair/blood or #sources for a direct start. E shows both summaries inline. In F and G, selecting a desktop headline changes the adjacent preview. At 850 px and below a headline opens the comparison directly. Restrict the topic to Impact, open the second result and return. The filter and selection survive local navigation. Reload or Studio reset clears them. Only explicit outbound links open public pages. Real editorial paraphrases are review-only. They never enter the archive or the symbolic clock.
 
 The independent visual first pass found a compressed heading, a detached mobile alarm and wrapping row numbers. The UX reviewer expected row selection to update the right panel. Rechecked corrected type, masthead, nonwrapping numerals, selection and the contextual limits beside each comparison. Small screens require scrolling in E to reach the action. The index in F prioritizes scanning. No direction is approved.
+
+### G review
+
+The compact clock uses D's alarm and synthetic June 12–18 sample above F's feed. The sparkline shows the relative movement of seven readings, with the exact times available in its accessible description. The demo remains unchanged when readers filter or select news. It is absent from the source directory and pair details. Feedback belongs to the separate hysteria-f1-G project.
+
+Independent visual and UX first impressions separated the clock from the public comparisons. The relative label “Yesterday” confused readers alongside later publication dates. The revision gives the previous date and explains midnight. Mobile checks also led to a shorter chart caption and more room for its type. The independent walkthrough verified Impact → second comparison → return at 390 and 1440 px. At 320, 390 and 1366 px, the browser check requires two complete headlines in the initial viewport, including the shorter Studio iframe. Shorter screens may show fewer headlines. No design has been selected.

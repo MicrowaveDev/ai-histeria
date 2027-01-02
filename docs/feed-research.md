@@ -2,15 +2,15 @@
 
 ## Scope and reader map
 
-The owner's follow-up to issue #8 adds a separate opt-in real reading list to the existing F1 review. It supersedes the synthetic-only restriction for these two local compositions alone. A–D retain the synthetic snapshot. E and F use English editorial paraphrases of public materials. Neither speakers nor findings receive a score. The alarm is a masthead illustration. No calculated clock, enrollment, ingestion, publication or tracking.
+The owner's follow-up to issue #8 adds a separate opt-in real reading list to the existing F1 review. It supersedes the synthetic-only restriction for the local feed comparisons alone. A–D retain the synthetic snapshot. E, F and G use English editorial paraphrases of public materials. Neither speakers nor findings receive a score. E and F use the alarm in the masthead. G uses it once in a separate synthetic clock above the feed. None of the public evidence contributes to the reading. No enrollment, ingestion, publication or tracking.
 
 | Screen | Purpose | Recovery |
 | --- | --- | --- |
-| feed | Scan a stream of paired summaries in E or a compact index with an adjacent reading pane in F. Filter by topic. | All restores the list. A failed local read has a retry action. |
+| feed | Scan a stream of paired summaries in E or a compact index with an adjacent reading pane in F and G. G also shows the fixed demo reading, daily change and seven-day trend. Filter by topic. | All restores the list. A failed local read has a retry action. |
 | pair/{id} | Review both dated sources, method and limits. Open either publication in a separate tab. | Back retains the selected topic and reading position. A missing ID offers a route to the feed. |
 | sources | Inspect the recurring discovery list and its distinct roles. | Return to the same feed. |
 
-Both directions reuse the same records, evidence components, local navigation, network simulator, original alarm illustration and review bridge. Studio storage is separate per direction. External links require a reader action. The prototype performs no remote requests on entry.
+All three directions reuse the same records, evidence components, local navigation, network simulator, original alarm illustration and review bridge. Studio storage is separate per direction. External links require a reader action. The prototype performs no remote requests on entry.
 
 ## Fit with the existing archive
 

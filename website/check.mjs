@@ -166,8 +166,29 @@ async function feedJourney(v, width, studio) {
   await check('feed')
   await frame.locator('.' + v + ' .desk').waitFor()
   await frame.locator('body').evaluate(el => { el.style.filter = 'grayscale(1)' })
-  const wide = v === 'F' && width > 850
-  if (v === 'F') assert.equal(await frame.locator('.item').count(), 10)
+  const indexed = v === 'F' || v === 'G'
+  const wide = indexed && width > 850
+  const demo = get('demo-clock')
+  const baseline = v === 'G' ? await demo.innerText() : ''
+  if (v === 'G') {
+    assert.equal(await frame.locator('.alarm').count(), 1)
+    assert.match(baseline, /Demo clock/i)
+    assert.match(baseline, /23:54:36/)
+    assert.match(baseline, /36 seconds closer/)
+    assert.match(baseline, /Synthetic data only/)
+    assert.match(baseline, /Midnight marks peak rhetoric/)
+    assert.equal(await demo.locator('figure circle').count(), 7)
+    assert.match(await frame.locator('.intro').innerText(), /Unscored paraphrases/)
+    const visible = await frame.locator('.item strong').evaluateAll(async titles => {
+      const doc = titles[0].ownerDocument
+      await doc.fonts.ready
+      const height = doc.documentElement.clientHeight
+      return { height, count: titles.filter(title => title.getBoundingClientRect().bottom <= height).length }
+    })
+    console.log('G first viewport', width, visible)
+    assert.ok(visible.count >= 2)
+  } else assert.equal(await demo.count(), 0)
+  if (indexed) assert.equal(await frame.locator('.item').count(), 10)
   else assert.equal(await frame.locator('.sheet').count(), 10)
   await click('filter-Impact')
   const target = 'office'
@@ -175,11 +196,13 @@ async function feedJourney(v, width, studio) {
     await click('select-' + target)
     assert.equal(await get('select-' + target).getAttribute('aria-pressed'), 'true')
   }
-  const action = (v === 'F' && !wide ? 'item-' : 'open-') + 'pair/' + target
+  const action = (indexed && !wide ? 'item-' : 'open-') + 'pair/' + target
+  if (v === 'G') assert.equal(await demo.innerText(), baseline)
   await get(action).focus()
   const y = await get(action).evaluate(el => el.ownerDocument.defaultView.scrollY)
   await page.keyboard.press('Enter')
   await check('pair/' + target)
+  assert.equal(await demo.count(), 0)
   assert.match(page.url(), /#pair\/office$/)
   if (studio) await click('return-feed')
   else await page.goBack()
@@ -187,6 +210,7 @@ async function feedJourney(v, width, studio) {
   assert.equal(await get('filter-Impact').getAttribute('aria-pressed'), 'true')
   assert.ok(await get(action).evaluate(el => el === el.ownerDocument.activeElement))
   assert.equal(await get(action).evaluate(el => el.ownerDocument.defaultView.scrollY), y)
+  if (v === 'G') assert.equal(await demo.innerText(), baseline)
   await click('tab-sources')
   await check('sources')
   assert.equal(await frame.locator('.catalog a').count(), review.sources.length)
@@ -194,7 +218,7 @@ async function feedJourney(v, width, studio) {
   await click('filter-All')
   for (const pair of review.pairs) {
     if (wide) await click('select-' + pair.id)
-    const prefix = v === 'F' && !wide ? 'item-' : 'open-'
+    const prefix = indexed && !wide ? 'item-' : 'open-'
     await click(prefix + 'pair/' + pair.id)
     await check('pair/' + pair.id)
     assert.ok((await frame.locator('.limits').innerText()).includes(pair.limit))
@@ -222,7 +246,7 @@ async function feedJourney(v, width, studio) {
 
 try {
   checkResearch()
-  for (const v of ['E','F']) for (const width of [320,390,1366])
+  for (const v of ['G','E','F']) for (const width of [320,390,1366])
     for (const studio of [false,true]) await feedJourney(v, width, studio)
   for (const v of ['A','B','C','D']) for (const width of [320,390,1366])
     for (const studio of [false,true]) await journey(v, width, studio)
