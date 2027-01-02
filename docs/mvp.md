@@ -125,6 +125,7 @@ Validate these proposed thresholds during the pilot.
 | Stage | Decision or evidence | Next check |
 | --- | --- | --- |
 | [A1](https://github.com/MicrowaveDev/ai-histeria/issues/6) | Data owns event and document schemas. Keep original IDs and URLs across date corrections and access loss. Distinguish editions by locator changes. | Run npm test against the synthetic interview. Check the linked plan for verified results. |
+| [A2](https://github.com/MicrowaveDev/ai-histeria/issues/6) | Require the language of every excerpt and local document IDs. Seconds may be fractional. Paragraph numbers start at one. | Run npm test. See the linked A2 plan for evidence. |
 | Start | Empty repository followed by concept and plan. No live services | Agree on licences, sources and budget in A. Test scales in D and thresholds in I |
 | [Architecture #1](https://github.com/MicrowaveDev/ai-histeria/issues/1) | Three modules, event archive, JSON, local IDs and PR paths defined. Product code, schemas and benchmarks pending | Start with A1. After pilot evaluate semantic search, Knowledge Pack export and generated event READMEs |
 | [Planning #3](https://github.com/MicrowaveDev/ai-histeria/issues/3) | Dependency graph and draft A1 added. Former B2 split into B2–B4. Plan history determines progress | After this branch lands, identify BASE for A1 and request independent review |

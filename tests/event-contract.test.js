@@ -1,13 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
-import Ajv from 'ajv/dist/2020.js'
-import addFormats from 'ajv-formats'
+import { validator } from '../tools/src/validation/records.js'
 
 const read = path => JSON.parse(readFileSync(path, 'utf8'))
-const ajv = addFormats(new Ajv({ strict: true }))
-const validEvent = ajv.compile(read('data/schemas/event.schema.json'))
-const validDocument = ajv.compile(read('data/schemas/document.schema.json'))
+const validEvent = validator('event')
+const validDocument = validator('document')
 const path = '2026/12-december/2026-12-01-example-interview'
 const root = 'tests/fixtures/synthetic/' + path
 const event = read(root + '/event.json')

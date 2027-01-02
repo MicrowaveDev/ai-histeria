@@ -60,7 +60,7 @@
       "dependsOn": [
         "A1"
       ],
-      "plan": null
+      "plan": "plans/statement-references.json"
     },
     {
       "id": "A3",

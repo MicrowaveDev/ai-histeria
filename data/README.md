@@ -99,6 +99,7 @@ Store metadata and a link. Avoid copying entire articles or transcripts. Set `pr
   "version": 1,
   "id": "agi-timeline",
   "speakerId": "example-guest",
+  "language": "en",
   "quote": "We may see AGI within two years.",
   "context": "Answer to a question about timelines.",
   "references": [
@@ -112,9 +113,9 @@ Keep the original wording and qualifications. The speaker must appear in partici
 
 ## Translations
 
-Follow the [language policy](../README.md#language-policy). Record the original language on events and documents. When a passage differs from its document, identify the language at statement level. Keep `quote` verbatim and write `context` in English. Use English editorial titles. If reproducing a non-English source title, keep it alongside its English translation.
+Follow the [language policy](../README.md#language-policy). Record the original language on events and documents. Always identify the passage language explicitly on the statement, including when it matches the document. Keep `quote` verbatim and write `context` in English. Use English editorial titles. If reproducing a non-English source title, keep it alongside its English translation.
 
-For each non-English quotation, submit `statements/{statementId}.json` and `translations/en/{statementId}.json` together. In the tree, jobs is a non-English statement. The English agi-timeline example needs no companion file. Bind each translation to the original revision by hash. A source change requires a fresh check. A translation shares the statement ID and never adds a vote, event or prediction.
+For each non-English quotation, submit `statements/{statementId}.json` and `translations/en/{statementId}.json` together. In the illustrative tree, jobs is a non-English statement. The separate synthetic test interview uses English for both speakers. The English agi-timeline example needs no companion file. Bind each translation to the original revision by hash. A source change requires a fresh check. A translation shares the statement ID and never adds a vote, event or prediction.
 
 ## Editorial records
 

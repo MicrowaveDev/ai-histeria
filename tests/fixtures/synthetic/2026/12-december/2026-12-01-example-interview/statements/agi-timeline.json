@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "agi-timeline",
+  "speakerId": "example-guest",
+  "language": "en",
+  "quote": "We may see AGI within two years.",
+  "context": "Answer to a question about timelines.",
+  "references": [
+    {
+      "documentId": "original",
+      "locator": {
+        "type": "timestamp",
+        "start": 1540,
+        "end": 1552
+      }
+    }
+  ],
+  "tags": [
+    "agi"
+  ]
+}
