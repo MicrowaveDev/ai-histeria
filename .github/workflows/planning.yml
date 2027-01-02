@@ -1,4 +1,4 @@
-name: MVP planning
+name: MVP planning and archive
 on:
   pull_request:
     paths:
@@ -33,3 +33,6 @@ jobs:
           node-version: 22
       - run: npm ci --ignore-scripts
       - run: npm test
+        env:
+          npm_config_offline: true
+      - run: npm run --silent hysteria -- validate --changed

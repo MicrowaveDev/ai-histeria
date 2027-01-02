@@ -83,106 +83,22 @@
             ],
             "properties": {
               "scope": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "value",
-                  "reason"
-                ],
-                "properties": {
-                  "value": {
-                    "type": "integer",
-                    "minimum": 0
-                  },
-                  "reason": {
-                    "$ref": "common.schema.json#/$defs/text"
-                  }
-                }
+                "$ref": "#/$defs/score"
               },
               "magnitude": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "value",
-                  "reason"
-                ],
-                "properties": {
-                  "value": {
-                    "type": "integer",
-                    "minimum": 0
-                  },
-                  "reason": {
-                    "$ref": "common.schema.json#/$defs/text"
-                  }
-                }
+                "$ref": "#/$defs/score"
               },
               "urgency": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "value",
-                  "reason"
-                ],
-                "properties": {
-                  "value": {
-                    "type": "integer",
-                    "minimum": 0
-                  },
-                  "reason": {
-                    "$ref": "common.schema.json#/$defs/text"
-                  }
-                }
+                "$ref": "#/$defs/score"
               },
               "certainty": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "value",
-                  "reason"
-                ],
-                "properties": {
-                  "value": {
-                    "type": "integer",
-                    "minimum": 0
-                  },
-                  "reason": {
-                    "$ref": "common.schema.json#/$defs/text"
-                  }
-                }
+                "$ref": "#/$defs/score"
               },
               "lackOfSupport": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "value",
-                  "reason"
-                ],
-                "properties": {
-                  "value": {
-                    "type": "integer",
-                    "minimum": 0
-                  },
-                  "reason": {
-                    "$ref": "common.schema.json#/$defs/text"
-                  }
-                }
+                "$ref": "#/$defs/score"
               },
               "emotionalIntensity": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "value",
-                  "reason"
-                ],
-                "properties": {
-                  "value": {
-                    "type": "integer",
-                    "minimum": 0
-                  },
-                  "reason": {
-                    "$ref": "common.schema.json#/$defs/text"
-                  }
-                }
+                "$ref": "#/$defs/score"
               }
             }
           },
@@ -191,6 +107,25 @@
             "minimum": 0,
             "maximum": 100
           }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "reason"
+      ],
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reason": {
+          "$ref": "common.schema.json#/$defs/text"
         }
       }
     }

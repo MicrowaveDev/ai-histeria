@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { readRecord, fail } from './json.js'
 import { rolesAt } from '../validation/registries.js'
 
-const registries = {
+export const registries = {
   people: 'person', organizations: 'organization', sources: 'source', topics: 'topic',
   methodology: 'methodology', panels: 'panel', runs: 'run'
 }
@@ -32,7 +32,7 @@ export function readArchive(root = 'data') {
   for (const entry of readdirSync(root, { withFileTypes: true })) {
     const name = entry.name
     const dir = join(root, name)
-    if (name === 'README.md' && entry.isFile() || name === 'schemas' && entry.isDirectory()) continue
+    if ((name === 'README.md' && entry.isFile()) || (name === 'schemas' && entry.isDirectory())) continue
     if (!entry.isDirectory() || !(Object.hasOwn(registries, name) || name === 'archive')) {
       fail(dir, 'unexpected-entry')
     }

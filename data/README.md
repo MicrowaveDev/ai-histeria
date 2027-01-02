@@ -1,6 +1,6 @@
 # Data · Event archive v1
 
-[Tools](../tools/README.md) will validate this archive and build exports. All examples are synthetic and excluded from publication.
+[Tools](../tools/README.md) validates this archive and will build exports. All examples are synthetic and excluded from publication.
 
 ## Layout
 
@@ -39,7 +39,7 @@ An event groups a single speech, interview, post or publication with its transcr
 
 ## Addresses and dates
 
-- Use UTF-8 JSON with integer version 1. Reject duplicate keys, unknown fields and empty required strings. Stage A adds schemas and error examples. Version the methodology independently.
+- Use UTF-8 JSON with integer version 1. Reject duplicate keys, unknown fields and empty required strings. See the [schemas](schemas/) and [negative tests](../tests/). Version the methodology independently.
 - Name registry files by global ID. Use lowercase Latin letters, digits and single hyphens between parts. Create globally unique `YYYY-MM-DD-slug` event IDs with a distinguishing suffix for collisions.
 - Derive the year and month (`01-january` through `12-december`) from the event date. Use the UTC date of delivery when the time is known, otherwise the confirmed calendar date. If unknown, use the earliest confirmed publication with `dateBasis = publication`. Ignore Git submission dates.
 - The directory name equals the event ID. A date correction moves the directory to the correct month while retaining the original ID and prefix. Resolve paths through the ID registry and recalculate both periods.
@@ -52,7 +52,7 @@ With Node.js 22 run `npm ci` and then `npm test` from the root. Tests use local 
 
 Use the fields below. Only organizations, tags and relatedEventIds are optional on events. Read omitted lists as empty. Participants may be empty for leads. List document files in the directory only. Use one or more documents, with no limit on primary documents. The flag describes provenance independently of type. An unavailable original keeps its ID and original URL for manual review in D1. A different cut or pagination needs a separate document ID so old locators retain their meaning.
 
-Use calendar dates for both date and publishedAt. Confirm publication evidence before selecting a fallback date. Use explicit language tags with a two- or three-letter language and optional hyphenated subtags such as en-GB. Use absolute HTTPS links. Schema checks do not establish availability or authenticity.
+Use calendar dates for both date and publishedAt. A publication fallback must match a linked document date. Editors confirm which publication is the earliest verified one. Use explicit language tags with a two- or three-letter language and optional hyphenated subtags such as en-GB. Use absolute HTTPS links. Schema checks do not establish availability or authenticity.
 
 ## Linked example
 

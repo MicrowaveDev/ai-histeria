@@ -1,11 +1,19 @@
 import { readArchive, show } from '../repository/archive.js'
+import { validateArchive } from '../validation/archive.js'
 
-const args = process.argv.slice(2).filter(arg => arg !== '--json')
-try {
-  if (args.length !== 2 || args[0] !== 'show' || args[1].startsWith('-')) {
-    throw new Error('Usage: hysteria show EVENT_ID [--json]')
+function run([command, option, ...extra]) {
+  if (!extra.length && command === 'show' && option && !option.startsWith('-')) {
+    return show(readArchive(), option)
   }
-  console.log(JSON.stringify(show(readArchive(), args[1]), null, 2))
+  if (!extra.length && command === 'validate' && (!option || option === '--changed')) {
+    // At pilot size a full pass also catches dependencies of removed files.
+    return validateArchive(readArchive())
+  }
+  throw new Error('Usage: hysteria show EVENT_ID | validate [--changed] [--json]')
+}
+
+try {
+  console.log(JSON.stringify(run(process.argv.slice(2).filter(arg => arg !== '--json')), null, 2))
 } catch (error) {
   const { path, code, field, message } = error
   console.error(JSON.stringify({ path, code: code ?? 'usage', field, message }))

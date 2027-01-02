@@ -125,7 +125,7 @@
         "A5",
         "A6"
       ],
-      "plan": null
+      "plan": "plans/archive-integrity.json"
     },
     {
       "id": "B3",
