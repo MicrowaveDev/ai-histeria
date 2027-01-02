@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'planning/**'
+      - 'data/**'
+      - 'tests/**'
       - 'docs/mvp.md'
       - 'package*.json'
       - '.github/workflows/planning.yml'
@@ -10,6 +12,8 @@ on:
     branches: [main]
     paths:
       - 'planning/**'
+      - 'data/**'
+      - 'tests/**'
       - 'docs/mvp.md'
       - 'package*.json'
       - '.github/workflows/planning.yml'

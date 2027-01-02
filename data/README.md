@@ -46,6 +46,14 @@ An event groups a single speech, interview, post or publication with its transcr
 - Document and statement IDs match file stems and are unique within each type and event. Use stable keys `eventId/statementId` and `eventId/documents/documentId`. Resolve local references inside the event. Reordering, corrections and translations preserve IDs.
 - Validate files, then the reference graph. Reject missing registry entries, unknown participants, cross-event document references, incompatible versions and duplicate IDs. Check duplicate quotations separately.
 
+## Event and document checks
+
+With Node.js 22 run `npm ci` and then `npm test` from the root. Tests use local English examples in `tests/fixtures/synthetic/` and require no network after installation. Keep fixtures outside the production tree. The [event](schemas/event.schema.json) and [document](schemas/document.schema.json) schemas use Draft 2020-12.
+
+Use the fields below. Only organizations, tags and relatedEventIds are optional on events. Read omitted lists as empty. Participants may be empty for leads. List document files in the directory only. Use one or more documents, with no limit on primary documents. The flag describes provenance independently of type. An unavailable original keeps its ID and original URL for manual review in D1. A different cut or pagination needs a separate document ID so old locators retain their meaning.
+
+Use calendar dates for both date and publishedAt. Confirm publication evidence before selecting a fallback date. Use explicit language tags with a two- or three-letter language and optional hyphenated subtags such as en-GB. Use absolute HTTPS links. Schema checks do not establish availability or authenticity.
+
 ## Linked example
 
 This example follows one branch of the tree and assumes fixture entries for example-host, example-guest, example-podcast and agi.

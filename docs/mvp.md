@@ -29,18 +29,18 @@
 
 [Roadmap v1](../planning/roadmap.json) defines nine MVP milestones (A–I) and optional post-launch research (J). The [workflow](../planning/README.md) covers commands and reviews. Each module implementer owns its deliverables. Before implementation the coordinator records the exact files and assigns independent reviewers in the change plan.
 
-**Start with [A1](../planning/plans/data-event-contract.json).** Its four requirements cover events, documents, moves and reproducibility. It remains an unapproved draft without implementation results. Prepare other plans just before work against the current base.
+**Archive delivery.** The owner authorized one combined PR for A1 through B2. For this change only, each package starts from the preceding independently checked report on the branch. Keep separate plan, implementation and report commits and run plan:done before moving on. Preserve commits at merge. The [roadmap](../planning/roadmap.json) remains authoritative for dependencies and landing.
 
 | ID | Deliverable | Change area | Acceptance check |
 | --- | --- | --- | --- |
-| A1 | Events and documents | data/schemas/ and tests/fixtures/ | One event holds two documents. Reject invalid dates and duplicate IDs. Moves preserve links. |
-| A2 | Statements and source references | data/schemas/statement* and fixtures | Two speakers reference one document. Reject invalid locators. Identify passage language. |
-| A3 | People, organizations, sources and topics | data/schemas/ and registries | Resolve roles at event date. Reject unknown participants. |
-| A4 | Assessments, translations and methodology v0 | data/methodology/ and schemas | Reproduce the six-axis total. Detect missing or stale English translations and stale assessments. |
-| A5 | Predictions and outcomes | data/schemas/ and prediction examples | A conditional claim without a criterion cannot automatically fail. |
-| A6 | Panel and run log | data/panels/, data/runs/ and schemas | Distinguish empty results, errors and missed checks. Repeat runs preserve counts. |
-| B1 | Archive reader and CLI | tools/src/repository/ and cli/ | show returns linked records. Duplicate JSON keys produce a path and error code. |
-| B2 | Archive integrity | tools/src/validation/ and CONTRIBUTING.md | validate and validate --changed catch lost documents, wrong months, duplicate global IDs and broken translation links. |
+| A1 | Events and documents | data/schemas/ and tests/fixtures/ | Keep explicit stable IDs across a year correction. Validate separate originals and editions, optional lists and real calendar dates offline. |
+| A2 | Statements and source references | data/schemas/statement* and fixtures | Two speakers cite one document. Resolve local references, validate seconds or paragraph numbers and identify the passage language. |
+| A3 | People, organizations, sources and topics | data/schemas/ and registries | Resolve people and their dated roles at the event date. Check organizations, source URL and material rules, participants and topics. |
+| A4 | Assessments, translations and methodology v0 | data/methodology/ and schemas | Recompute all six axes. Keep revision history and detect stale assessments and missing or stale English translations. |
+| A5 | Predictions and outcomes | data/schemas/ and prediction examples | Link outcomes to local predictions. Require a criterion or an explicit reason a claim cannot be tested. Prevent unsupported verdicts. |
+| A6 | Panel and run log | data/panels/, data/runs/ and schemas | Version panels and schedules. Link each crawl outcome to its panel and verified statements. Distinguish empty, failed and missed checks and deduplicate repeats. |
+| B1 | Archive reader and CLI | tools/src/repository/ and cli/ | Read UTF-8 files offline. Report duplicate keys with path and code. Resolve show by stable ID with linked records and empty list defaults. |
+| B2 | Archive integrity | tools/src/validation/ and CONTRIBUTING.md | Check schemas before the graph. Both validate modes must catch broken references, deletions, wrong paths, duplicate IDs and stale translations. |
 | B3 | Local SQLite and incremental indexing | tools/src/indexing/ | Full and partial builds agree after edits, deletions and moves. Restore a lost cache. |
 | B4 | Full-text search | tools/src/search/ | FTS5 filters by topic, date and speaker with stable tie-breaking. |
 | C1 | Material import | tools/src/ingest/ and Issue templates | Two imports yield one interview. Leads without originals stay queued. |
@@ -124,6 +124,7 @@ Validate these proposed thresholds during the pilot.
 
 | Stage | Decision or evidence | Next check |
 | --- | --- | --- |
+| [A1](https://github.com/MicrowaveDev/ai-histeria/issues/6) | Data owns event and document schemas. Keep original IDs and URLs across date corrections and access loss. Distinguish editions by locator changes. | Run npm test against the synthetic interview. Check the linked plan for verified results. |
 | Start | Empty repository followed by concept and plan. No live services | Agree on licences, sources and budget in A. Test scales in D and thresholds in I |
 | [Architecture #1](https://github.com/MicrowaveDev/ai-histeria/issues/1) | Three modules, event archive, JSON, local IDs and PR paths defined. Product code, schemas and benchmarks pending | Start with A1. After pilot evaluate semantic search, Knowledge Pack export and generated event READMEs |
 | [Planning #3](https://github.com/MicrowaveDev/ai-histeria/issues/3) | Dependency graph and draft A1 added. Former B2 split into B2–B4. Plan history determines progress | After this branch lands, identify BASE for A1 and request independent review |
